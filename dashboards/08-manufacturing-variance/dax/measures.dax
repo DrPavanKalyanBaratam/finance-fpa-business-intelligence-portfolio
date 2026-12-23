@@ -1,0 +1,35 @@
+// Manufacturing Variance Analysis — DAX measure library
+// Paste into Power BI Desktop (Modeling > New measure) or TMDL. Table: FactData, Date: DimDate.
+
+Variance Amount = SUM ( FactData[Variance Amount] )
+
+Standard Cost = SUM ( FactData[Standard Cost] )
+
+Actual Cost = SUM ( FactData[Actual Cost] )
+
+Variance Amount PY = CALCULATE ( [Variance Amount], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+
+Variance Amount YoY % = DIVIDE ( [Variance Amount] - [Variance Amount PY], [Variance Amount PY] )
+
+Variance Amount YTD = TOTALYTD ( [Variance Amount], DimDate[Date] )
+
+Variance Amount Rolling 12M =
+    CALCULATE ( [Variance Amount], DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -12, MONTH ) )
+
+Variance Amount Share % = DIVIDE ( [Variance Amount], CALCULATE ( [Variance Amount], ALLSELECTED ( FactData[Variance Type] ) ) )
+
+Selected Period Label =
+    FORMAT ( MIN ( DimDate[Date] ), "mmm yyyy" ) & " – " & FORMAT ( MAX ( DimDate[Date] ), "mmm yyyy" )
+
+Dynamic Title =
+    "Manufacturing Variance Analysis | " & [Selected Period Label]
+
+RAG Status =
+    IF ( [Variance Amount YoY %] >= 0.05, "🟢 On Track", IF ( [Variance Amount YoY %] >= 0, "🟠 Watch", "🔴 Action" ) )
+
+// KPI measures showcased on the scorecard page:
+//   • Total Variance
+//   • Variance % of Standard
+//   • Adverse Variances
+//   • Top 5 Drivers
+//   • Variance Trend

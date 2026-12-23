@@ -1,0 +1,35 @@
+// Cash Flow and Liquidity Analytics — DAX measure library
+// Paste into Power BI Desktop (Modeling > New measure) or TMDL. Table: FactData, Date: DimDate.
+
+Cash Inflow = SUM ( FactData[Cash Inflow] )
+
+Cash Outflow = SUM ( FactData[Cash Outflow] )
+
+Closing Cash = SUM ( FactData[Closing Cash] )
+
+Cash Inflow PY = CALCULATE ( [Cash Inflow], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+
+Cash Inflow YoY % = DIVIDE ( [Cash Inflow] - [Cash Inflow PY], [Cash Inflow PY] )
+
+Cash Inflow YTD = TOTALYTD ( [Cash Inflow], DimDate[Date] )
+
+Cash Inflow Rolling 12M =
+    CALCULATE ( [Cash Inflow], DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -12, MONTH ) )
+
+Cash Inflow Share % = DIVIDE ( [Cash Inflow], CALCULATE ( [Cash Inflow], ALLSELECTED ( FactData[Cash Flow Category] ) ) )
+
+Selected Period Label =
+    FORMAT ( MIN ( DimDate[Date] ), "mmm yyyy" ) & " – " & FORMAT ( MAX ( DimDate[Date] ), "mmm yyyy" )
+
+Dynamic Title =
+    "Cash Flow and Liquidity Analytics | " & [Selected Period Label]
+
+RAG Status =
+    IF ( [Cash Inflow YoY %] >= 0.05, "🟢 On Track", IF ( [Cash Inflow YoY %] >= 0, "🟠 Watch", "🔴 Action" ) )
+
+// KPI measures showcased on the scorecard page:
+//   • Free Cash Flow
+//   • Cash Conversion %
+//   • Liquidity Headroom
+//   • Net Debt
+//   • 13-Week Forecast

@@ -1,0 +1,35 @@
+// Rolling Forecast & Forecast Accuracy — DAX measure library
+// Paste into Power BI Desktop (Modeling > New measure) or TMDL. Table: FactData, Date: DimDate.
+
+Forecast Revenue = SUM ( FactData[Forecast Revenue] )
+
+Actual Revenue = SUM ( FactData[Actual Revenue] )
+
+Forecast EBITDA = SUM ( FactData[Forecast EBITDA] )
+
+Forecast Revenue PY = CALCULATE ( [Forecast Revenue], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+
+Forecast Revenue YoY % = DIVIDE ( [Forecast Revenue] - [Forecast Revenue PY], [Forecast Revenue PY] )
+
+Forecast Revenue YTD = TOTALYTD ( [Forecast Revenue], DimDate[Date] )
+
+Forecast Revenue Rolling 12M =
+    CALCULATE ( [Forecast Revenue], DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -12, MONTH ) )
+
+Forecast Revenue Share % = DIVIDE ( [Forecast Revenue], CALCULATE ( [Forecast Revenue], ALLSELECTED ( FactData[Forecast Vintage] ) ) )
+
+Selected Period Label =
+    FORMAT ( MIN ( DimDate[Date] ), "mmm yyyy" ) & " – " & FORMAT ( MAX ( DimDate[Date] ), "mmm yyyy" )
+
+Dynamic Title =
+    "Rolling Forecast & Forecast Accuracy | " & [Selected Period Label]
+
+RAG Status =
+    IF ( [Forecast Revenue YoY %] >= 0.05, "🟢 On Track", IF ( [Forecast Revenue YoY %] >= 0, "🟠 Watch", "🔴 Action" ) )
+
+// KPI measures showcased on the scorecard page:
+//   • MAPE %
+//   • Forecast Bias %
+//   • Accuracy Score
+//   • Vintage Drift
+//   • Outlook vs Budget

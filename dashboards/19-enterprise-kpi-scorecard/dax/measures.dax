@@ -1,0 +1,35 @@
+// Enterprise KPI and Performance Scorecard — DAX measure library
+// Paste into Power BI Desktop (Modeling > New measure) or TMDL. Table: FactData, Date: DimDate.
+
+KPI Score = SUM ( FactData[KPI Score] )
+
+Target Score = SUM ( FactData[Target Score] )
+
+Prior Score = SUM ( FactData[Prior Score] )
+
+KPI Score PY = CALCULATE ( [KPI Score], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+
+KPI Score YoY % = DIVIDE ( [KPI Score] - [KPI Score PY], [KPI Score PY] )
+
+KPI Score YTD = TOTALYTD ( [KPI Score], DimDate[Date] )
+
+KPI Score Rolling 12M =
+    CALCULATE ( [KPI Score], DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -12, MONTH ) )
+
+KPI Score Share % = DIVIDE ( [KPI Score], CALCULATE ( [KPI Score], ALLSELECTED ( FactData[KPI Pillar] ) ) )
+
+Selected Period Label =
+    FORMAT ( MIN ( DimDate[Date] ), "mmm yyyy" ) & " – " & FORMAT ( MAX ( DimDate[Date] ), "mmm yyyy" )
+
+Dynamic Title =
+    "Enterprise KPI and Performance Scorecard | " & [Selected Period Label]
+
+RAG Status =
+    IF ( [KPI Score YoY %] >= 0.05, "🟢 On Track", IF ( [KPI Score YoY %] >= 0, "🟠 Watch", "🔴 Action" ) )
+
+// KPI measures showcased on the scorecard page:
+//   • Overall Score
+//   • KPIs On Track %
+//   • Red KPIs
+//   • Trend Arrow
+//   • Pillar Ranking

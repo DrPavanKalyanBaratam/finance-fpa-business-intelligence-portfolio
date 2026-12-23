@@ -1,0 +1,37 @@
+// Plant Productivity & Operational Efficiency — DAX measure library
+// Paste into Power BI Desktop (Modeling > New measure) or TMDL. Table: FactData, Date: DimDate.
+
+Output Units = SUM ( FactData[Output Units] )
+
+Planned Units = SUM ( FactData[Planned Units] )
+
+Downtime Hours = SUM ( FactData[Downtime Hours] )
+
+Energy kWh = SUM ( FactData[Energy kWh] )
+
+Output Units PY = CALCULATE ( [Output Units], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+
+Output Units YoY % = DIVIDE ( [Output Units] - [Output Units PY], [Output Units PY] )
+
+Output Units YTD = TOTALYTD ( [Output Units], DimDate[Date] )
+
+Output Units Rolling 12M =
+    CALCULATE ( [Output Units], DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -12, MONTH ) )
+
+Output Units Share % = DIVIDE ( [Output Units], CALCULATE ( [Output Units], ALLSELECTED ( FactData[Production Line] ) ) )
+
+Selected Period Label =
+    FORMAT ( MIN ( DimDate[Date] ), "mmm yyyy" ) & " – " & FORMAT ( MAX ( DimDate[Date] ), "mmm yyyy" )
+
+Dynamic Title =
+    "Plant Productivity & Operational Efficiency | " & [Selected Period Label]
+
+RAG Status =
+    IF ( [Output Units YoY %] >= 0.05, "🟢 On Track", IF ( [Output Units YoY %] >= 0, "🟠 Watch", "🔴 Action" ) )
+
+// KPI measures showcased on the scorecard page:
+//   • OEE %
+//   • Throughput
+//   • Downtime Hours
+//   • Energy per Unit
+//   • First Pass Yield %

@@ -1,0 +1,35 @@
+// Procurement & Supplier Analytics — DAX measure library
+// Paste into Power BI Desktop (Modeling > New measure) or TMDL. Table: FactData, Date: DimDate.
+
+Spend = SUM ( FactData[Spend] )
+
+Savings = SUM ( FactData[Savings] )
+
+Purchase Orders = SUM ( FactData[Purchase Orders] )
+
+Spend PY = CALCULATE ( [Spend], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+
+Spend YoY % = DIVIDE ( [Spend] - [Spend PY], [Spend PY] )
+
+Spend YTD = TOTALYTD ( [Spend], DimDate[Date] )
+
+Spend Rolling 12M =
+    CALCULATE ( [Spend], DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -12, MONTH ) )
+
+Spend Share % = DIVIDE ( [Spend], CALCULATE ( [Spend], ALLSELECTED ( FactData[Category] ) ) )
+
+Selected Period Label =
+    FORMAT ( MIN ( DimDate[Date] ), "mmm yyyy" ) & " – " & FORMAT ( MAX ( DimDate[Date] ), "mmm yyyy" )
+
+Dynamic Title =
+    "Procurement & Supplier Analytics | " & [Selected Period Label]
+
+RAG Status =
+    IF ( [Spend YoY %] >= 0.05, "🟢 On Track", IF ( [Spend YoY %] >= 0, "🟠 Watch", "🔴 Action" ) )
+
+// KPI measures showcased on the scorecard page:
+//   • Spend Under Management %
+//   • Savings %
+//   • Price Inflation %
+//   • Supplier OTIF %
+//   • Tail Spend %

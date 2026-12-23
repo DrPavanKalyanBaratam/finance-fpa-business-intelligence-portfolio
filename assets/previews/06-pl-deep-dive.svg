@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#0B1F3A"/><stop offset="1" stop-color="#123B6D"/></linearGradient></defs>
+<style>.t{font:700 34px 'Segoe UI',Arial;fill:#fff}.s{font:400 16px 'Segoe UI',Arial;fill:#B9C8DE}
+.kpilbl{font:600 12px 'Segoe UI',Arial;fill:#5B6B82}.kpival{font:700 30px 'Segoe UI',Arial;fill:#0B1F3A}
+.lbl{font:400 13px 'Segoe UI',Arial;fill:#5B6B82}.val{font:600 13px 'Segoe UI',Arial;fill:#0B1F3A}
+.h{font:600 16px 'Segoe UI',Arial;fill:#0B1F3A}</style>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<text x="40" y="52" class="t">Profit &amp; Loss Deep-Dive Analytics</text>
+<text x="40" y="78" class="s">A. FP&amp;A and Corporate Finance  •  Synthetic showcase data  •  Preview mock-up (not a Power BI screenshot)</text>
+<rect x="40" y="96" width="272" height="84" rx="14" fill="#FFFFFF"/><rect x="40" y="96" width="272" height="6" rx="3" fill="#0FB5A8"/><text x="60" y="128" class="kpilbl">GROSS MARGIN %</text><text x="60" y="162" class="kpival">124,272</text><rect x="340" y="96" width="272" height="84" rx="14" fill="#FFFFFF"/><rect x="340" y="96" width="272" height="6" rx="3" fill="#2E7CF6"/><text x="360" y="128" class="kpilbl">EBIT MARGIN %</text><text x="360" y="162" class="kpival">41,424</text><rect x="640" y="96" width="272" height="84" rx="14" fill="#FFFFFF"/><rect x="640" y="96" width="272" height="6" rx="3" fill="#F5B544"/><text x="660" y="128" class="kpilbl">NET MARGIN %</text><text x="660" y="162" class="kpival">31,068</text><rect x="940" y="96" width="272" height="84" rx="14" fill="#FFFFFF"/><rect x="940" y="96" width="272" height="6" rx="3" fill="#FF6B6B"/><text x="960" y="128" class="kpilbl">MARGIN BRIDGE</text><text x="960" y="162" class="kpival">24,854</text>
+<rect x="40" y="204" width="800" height="300" rx="14" fill="#FFFFFF"/>
+<text x="64" y="236" class="h">Actual — last 12 months</text>
+<polygon points="70,340 70,195 132,189 194,186 256,181 318,189 380,180 442,196 504,200 566,201 628,199 690,190 752,199 752,340" fill="#0FB5A8" opacity="0.18"/>
+<polyline points="70,195 132,189 194,186 256,181 318,189 380,180 442,196 504,200 566,201 628,199 690,190 752,199" fill="none" stroke="#0FB5A8" stroke-width="4" stroke-linejoin="round"/>
+<rect x="864" y="204" width="376" height="300" rx="14" fill="#FFFFFF"/>
+<text x="880" y="196" class="h"></text><text x="880" y="218" class="lbl">SG&amp;A</text><rect x="880" y="226" width="300" height="16" rx="8" fill="#0FB5A8"/><text x="1190" y="239" class="val">21,677</text><text x="880" y="260" class="lbl">Gross Profit</text><rect x="880" y="268" width="292" height="16" rx="8" fill="#2E7CF6"/><text x="1182" y="281" class="val">21,081</text><text x="880" y="302" class="lbl">COGS</text><rect x="880" y="310" width="285" height="16" rx="8" fill="#F5B544"/><text x="1175" y="323" class="val">20,585</text><text x="880" y="344" class="lbl">EBIT</text><rect x="880" y="352" width="230" height="16" rx="8" fill="#FF6B6B"/><text x="1120" y="365" class="val">16,636</text><text x="880" y="386" class="lbl">D&amp;A</text><rect x="880" y="394" width="186" height="16" rx="8" fill="#8B5CF6"/><text x="1076" y="407" class="val">13,444</text>
+<rect x="40" y="528" width="1200" height="140" rx="14" fill="#FFFFFF"/>
+<text x="64" y="562" class="h">Insights &amp; actions</text>
+<text x="64" y="592" class="lbl">• Dynamic slicers: Year · Quarter · P&amp;L Line · Scenario — every visual cross-filters.</text>
+<text x="64" y="618" class="lbl">• DAX: YoY, YTD, rolling 12M, share %, RAG status and dynamic titles.</text>
+<text x="64" y="644" class="lbl">• Drill-through to detail page with full transaction-level table and conditional formatting.</text>
+<text x="40" y="700" class="s">Dr Pavan Kalyan Baratam — Finance FP&amp;A Business Intelligence Portfolio</text>
+</svg>

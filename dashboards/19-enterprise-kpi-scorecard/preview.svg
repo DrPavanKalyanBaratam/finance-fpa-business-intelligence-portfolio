@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#0B1F3A"/><stop offset="1" stop-color="#123B6D"/></linearGradient></defs>
+<style>.t{font:700 34px 'Segoe UI',Arial;fill:#fff}.s{font:400 16px 'Segoe UI',Arial;fill:#B9C8DE}
+.kpilbl{font:600 12px 'Segoe UI',Arial;fill:#5B6B82}.kpival{font:700 30px 'Segoe UI',Arial;fill:#0B1F3A}
+.lbl{font:400 13px 'Segoe UI',Arial;fill:#5B6B82}.val{font:600 13px 'Segoe UI',Arial;fill:#0B1F3A}
+.h{font:600 16px 'Segoe UI',Arial;fill:#0B1F3A}</style>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<text x="40" y="52" class="t">Enterprise KPI and Performance Scorecard</text>
+<text x="40" y="78" class="s">D. Enterprise Analytics  •  Synthetic showcase data  •  Preview mock-up (not a Power BI screenshot)</text>
+<rect x="40" y="96" width="272" height="84" rx="14" fill="#FFFFFF"/><rect x="40" y="96" width="272" height="6" rx="3" fill="#0FB5A8"/><text x="60" y="128" class="kpilbl">OVERALL SCORE</text><text x="60" y="162" class="kpival">17,961</text><rect x="340" y="96" width="272" height="84" rx="14" fill="#FFFFFF"/><rect x="340" y="96" width="272" height="6" rx="3" fill="#2E7CF6"/><text x="360" y="128" class="kpilbl">KPIS ON TRACK %</text><text x="360" y="162" class="kpival">5,987</text><rect x="640" y="96" width="272" height="84" rx="14" fill="#FFFFFF"/><rect x="640" y="96" width="272" height="6" rx="3" fill="#F5B544"/><text x="660" y="128" class="kpilbl">RED KPIS</text><text x="660" y="162" class="kpival">4,490</text><rect x="940" y="96" width="272" height="84" rx="14" fill="#FFFFFF"/><rect x="940" y="96" width="272" height="6" rx="3" fill="#FF6B6B"/><text x="960" y="128" class="kpilbl">TREND ARROW</text><text x="960" y="162" class="kpival">3,592</text>
+<rect x="40" y="204" width="800" height="300" rx="14" fill="#FFFFFF"/>
+<text x="64" y="236" class="h">KPI Score — last 12 months</text>
+<polygon points="70,340 70,195 132,194 194,186 256,190 318,180 380,184 442,184 504,195 566,198 628,205 690,202 752,192 752,340" fill="#0FB5A8" opacity="0.18"/>
+<polyline points="70,195 132,194 194,186 256,190 318,180 380,184 442,184 504,195 566,198 628,205 690,202 752,192" fill="none" stroke="#0FB5A8" stroke-width="4" stroke-linejoin="round"/>
+<rect x="864" y="204" width="376" height="300" rx="14" fill="#FFFFFF"/>
+<text x="880" y="196" class="h"></text><text x="880" y="218" class="lbl">Customer</text><rect x="880" y="226" width="300" height="16" rx="8" fill="#0FB5A8"/><text x="1190" y="239" class="val">4,462</text><text x="880" y="260" class="lbl">People</text><rect x="880" y="268" width="274" height="16" rx="8" fill="#2E7CF6"/><text x="1164" y="281" class="val">4,070</text><text x="880" y="302" class="lbl">Financial</text><rect x="880" y="310" width="236" height="16" rx="8" fill="#F5B544"/><text x="1126" y="323" class="val">3,507</text><text x="880" y="344" class="lbl">Sustainability</text><rect x="880" y="352" width="220" height="16" rx="8" fill="#FF6B6B"/><text x="1110" y="365" class="val">3,266</text><text x="880" y="386" class="lbl">Operations</text><rect x="880" y="394" width="179" height="16" rx="8" fill="#8B5CF6"/><text x="1069" y="407" class="val">2,657</text>
+<rect x="40" y="528" width="1200" height="140" rx="14" fill="#FFFFFF"/>
+<text x="64" y="562" class="h">Insights &amp; actions</text>
+<text x="64" y="592" class="lbl">• Dynamic slicers: Year · Quarter · KPI Pillar · Scenario — every visual cross-filters.</text>
+<text x="64" y="618" class="lbl">• DAX: YoY, YTD, rolling 12M, share %, RAG status and dynamic titles.</text>
+<text x="64" y="644" class="lbl">• Drill-through to detail page with full transaction-level table and conditional formatting.</text>
+<text x="40" y="700" class="s">Dr Pavan Kalyan Baratam — Finance FP&amp;A Business Intelligence Portfolio</text>
+</svg>

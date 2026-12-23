@@ -1,0 +1,37 @@
+// Workforce and Headcount Planning — DAX measure library
+// Paste into Power BI Desktop (Modeling > New measure) or TMDL. Table: FactData, Date: DimDate.
+
+Headcount = SUM ( FactData[Headcount] )
+
+Payroll Cost = SUM ( FactData[Payroll Cost] )
+
+Open Roles = SUM ( FactData[Open Roles] )
+
+Attrition = SUM ( FactData[Attrition] )
+
+Headcount PY = CALCULATE ( [Headcount], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+
+Headcount YoY % = DIVIDE ( [Headcount] - [Headcount PY], [Headcount PY] )
+
+Headcount YTD = TOTALYTD ( [Headcount], DimDate[Date] )
+
+Headcount Rolling 12M =
+    CALCULATE ( [Headcount], DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -12, MONTH ) )
+
+Headcount Share % = DIVIDE ( [Headcount], CALCULATE ( [Headcount], ALLSELECTED ( FactData[Function] ) ) )
+
+Selected Period Label =
+    FORMAT ( MIN ( DimDate[Date] ), "mmm yyyy" ) & " – " & FORMAT ( MAX ( DimDate[Date] ), "mmm yyyy" )
+
+Dynamic Title =
+    "Workforce and Headcount Planning | " & [Selected Period Label]
+
+RAG Status =
+    IF ( [Headcount YoY %] >= 0.05, "🟢 On Track", IF ( [Headcount YoY %] >= 0, "🟠 Watch", "🔴 Action" ) )
+
+// KPI measures showcased on the scorecard page:
+//   • Headcount vs Plan
+//   • Cost per FTE
+//   • Attrition %
+//   • Vacancy Rate %
+//   • Span of Control

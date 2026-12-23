@@ -1,0 +1,35 @@
+// Regional and Country Performance — DAX measure library
+// Paste into Power BI Desktop (Modeling > New measure) or TMDL. Table: FactData, Date: DimDate.
+
+Revenue (USD m) = SUM ( FactData[Revenue (USD m)] )
+
+EBITDA (USD m) = SUM ( FactData[EBITDA (USD m)] )
+
+FX Impact = SUM ( FactData[FX Impact] )
+
+Revenue (USD m) PY = CALCULATE ( [Revenue (USD m)], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+
+Revenue (USD m) YoY % = DIVIDE ( [Revenue (USD m)] - [Revenue (USD m) PY], [Revenue (USD m) PY] )
+
+Revenue (USD m) YTD = TOTALYTD ( [Revenue (USD m)], DimDate[Date] )
+
+Revenue (USD m) Rolling 12M =
+    CALCULATE ( [Revenue (USD m)], DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -12, MONTH ) )
+
+Revenue (USD m) Share % = DIVIDE ( [Revenue (USD m)], CALCULATE ( [Revenue (USD m)], ALLSELECTED ( FactData[Country] ) ) )
+
+Selected Period Label =
+    FORMAT ( MIN ( DimDate[Date] ), "mmm yyyy" ) & " – " & FORMAT ( MAX ( DimDate[Date] ), "mmm yyyy" )
+
+Dynamic Title =
+    "Regional and Country Performance | " & [Selected Period Label]
+
+RAG Status =
+    IF ( [Revenue (USD m) YoY %] >= 0.05, "🟢 On Track", IF ( [Revenue (USD m) YoY %] >= 0, "🟠 Watch", "🔴 Action" ) )
+
+// KPI measures showcased on the scorecard page:
+//   • Constant Currency Growth %
+//   • EBITDA Margin %
+//   • FX Impact
+//   • Market Share %
+//   • Country Ranking

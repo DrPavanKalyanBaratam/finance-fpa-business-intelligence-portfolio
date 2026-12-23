@@ -1,0 +1,35 @@
+// Budget vs Actual Analysis — DAX measure library
+// Paste into Power BI Desktop (Modeling > New measure) or TMDL. Table: FactData, Date: DimDate.
+
+Actual = SUM ( FactData[Actual] )
+
+Budget = SUM ( FactData[Budget] )
+
+Forecast = SUM ( FactData[Forecast] )
+
+Actual PY = CALCULATE ( [Actual], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+
+Actual YoY % = DIVIDE ( [Actual] - [Actual PY], [Actual PY] )
+
+Actual YTD = TOTALYTD ( [Actual], DimDate[Date] )
+
+Actual Rolling 12M =
+    CALCULATE ( [Actual], DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -12, MONTH ) )
+
+Actual Share % = DIVIDE ( [Actual], CALCULATE ( [Actual], ALLSELECTED ( FactData[P&L Line] ) ) )
+
+Selected Period Label =
+    FORMAT ( MIN ( DimDate[Date] ), "mmm yyyy" ) & " – " & FORMAT ( MAX ( DimDate[Date] ), "mmm yyyy" )
+
+Dynamic Title =
+    "Budget vs Actual Analysis | " & [Selected Period Label]
+
+RAG Status =
+    IF ( [Actual YoY %] >= 0.05, "🟢 On Track", IF ( [Actual YoY %] >= 0, "🟠 Watch", "🔴 Action" ) )
+
+// KPI measures showcased on the scorecard page:
+//   • Variance $
+//   • Variance %
+//   • Favourable / (Adverse)
+//   • YTD Variance
+//   • Variance Bridge

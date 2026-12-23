@@ -1,0 +1,35 @@
+// Profit & Loss Deep-Dive Analytics — DAX measure library
+// Paste into Power BI Desktop (Modeling > New measure) or TMDL. Table: FactData, Date: DimDate.
+
+Actual = SUM ( FactData[Actual] )
+
+Prior Year = SUM ( FactData[Prior Year] )
+
+Budget = SUM ( FactData[Budget] )
+
+Actual PY = CALCULATE ( [Actual], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+
+Actual YoY % = DIVIDE ( [Actual] - [Actual PY], [Actual PY] )
+
+Actual YTD = TOTALYTD ( [Actual], DimDate[Date] )
+
+Actual Rolling 12M =
+    CALCULATE ( [Actual], DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -12, MONTH ) )
+
+Actual Share % = DIVIDE ( [Actual], CALCULATE ( [Actual], ALLSELECTED ( FactData[P&L Line] ) ) )
+
+Selected Period Label =
+    FORMAT ( MIN ( DimDate[Date] ), "mmm yyyy" ) & " – " & FORMAT ( MAX ( DimDate[Date] ), "mmm yyyy" )
+
+Dynamic Title =
+    "Profit & Loss Deep-Dive Analytics | " & [Selected Period Label]
+
+RAG Status =
+    IF ( [Actual YoY %] >= 0.05, "🟢 On Track", IF ( [Actual YoY %] >= 0, "🟠 Watch", "🔴 Action" ) )
+
+// KPI measures showcased on the scorecard page:
+//   • Gross Margin %
+//   • EBIT Margin %
+//   • Net Margin %
+//   • Margin Bridge
+//   • Cost Ratio %

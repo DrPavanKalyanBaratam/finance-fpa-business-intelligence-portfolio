@@ -1,0 +1,37 @@
+// Cost of Goods Manufactured (COGM) — DAX measure library
+// Paste into Power BI Desktop (Modeling > New measure) or TMDL. Table: FactData, Date: DimDate.
+
+Material Cost = SUM ( FactData[Material Cost] )
+
+Labour Cost = SUM ( FactData[Labour Cost] )
+
+Overhead Cost = SUM ( FactData[Overhead Cost] )
+
+Units Produced = SUM ( FactData[Units Produced] )
+
+Material Cost PY = CALCULATE ( [Material Cost], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+
+Material Cost YoY % = DIVIDE ( [Material Cost] - [Material Cost PY], [Material Cost PY] )
+
+Material Cost YTD = TOTALYTD ( [Material Cost], DimDate[Date] )
+
+Material Cost Rolling 12M =
+    CALCULATE ( [Material Cost], DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -12, MONTH ) )
+
+Material Cost Share % = DIVIDE ( [Material Cost], CALCULATE ( [Material Cost], ALLSELECTED ( FactData[Plant] ) ) )
+
+Selected Period Label =
+    FORMAT ( MIN ( DimDate[Date] ), "mmm yyyy" ) & " – " & FORMAT ( MAX ( DimDate[Date] ), "mmm yyyy" )
+
+Dynamic Title =
+    "Cost of Goods Manufactured (COGM) | " & [Selected Period Label]
+
+RAG Status =
+    IF ( [Material Cost YoY %] >= 0.05, "🟢 On Track", IF ( [Material Cost YoY %] >= 0, "🟠 Watch", "🔴 Action" ) )
+
+// KPI measures showcased on the scorecard page:
+//   • COGM per Unit
+//   • Material % of COGM
+//   • Conversion Cost
+//   • Yield %
+//   • Cost Variance
