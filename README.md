@@ -10,7 +10,7 @@
 > 27,684 fact rows). Previews are generated mock-ups from that data, not screenshots.
 > No binary `.pbix` is committed — each dashboard ships a PBIP/PBIR/TMDL project +
 > `report-design.json`; open in Power BI Desktop and Save As `.pbix`
-> ([how to open](docs/how-to-open-in-power-bi.md)).
+> ([how to open](docs/how-to-open-in-power-bi.md) · [Use your own data](docs/use-your-own-data.md)).
 
 ## The 20 dashboards
 | # | Dashboard | Domain | Visual signature | Headline KPI | Preview |
@@ -112,5 +112,5 @@ dashboards/<nn>-<slug>/
 
 ## Design & architecture
 - [Design system](docs/design-system.md) · [Architecture](docs/architecture.md) ·
-  [Data dictionary](docs/data-dictionary.md) · [How to open / save .pbix](docs/how-to-open-in-power-bi.md)
+  [Data dictionary](docs/data-dictionary.md) · [How to open / save .pbix](docs/how-to-open-in-power-bi.md) · [Use your own data](docs/use-your-own-data.md)
 - Regenerate deterministically: `python scripts/build_portfolio.py`
