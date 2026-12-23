@@ -1,0 +1,81 @@
+table FactWorkforce
+
+	column Date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Month
+
+	column YearMonth
+		dataType: string
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column Function
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Function
+
+	column Location
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Location
+
+	column Level
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Level
+
+	column Headcount
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Headcount
+
+	column PlannedHC
+		dataType: double
+		summarizeBy: none
+		sourceColumn: PlannedHC
+
+	column Joiners
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Joiners
+
+	column Leavers
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Leavers
+
+	column PeopleCost
+		dataType: double
+		summarizeBy: none
+		sourceColumn: PeopleCost
+
+	measure 'Headcount' = AVERAGE ( FactWorkforce[Headcount] )
+		formatString: #,##0
+
+	measure 'HC vs Plan %' = DIVIDE ( [Headcount], AVERAGE ( FactWorkforce[PlannedHC] ) )
+		formatString: 0.0%
+
+	measure 'Attrition %' = DIVIDE ( SUM ( FactWorkforce[Leavers] ) * 12, [Headcount] * DISTINCTCOUNT ( DimDate[YearMonth] ) )
+		formatString: 0.0%
+
+	measure 'Cost per FTE' = DIVIDE ( SUM ( FactWorkforce[PeopleCost] ) * 1000000, [Headcount] )
+		formatString: $#,##0
+
+	measure 'Net Movement' = SUM ( FactWorkforce[Joiners] ) - SUM ( FactWorkforce[Leavers] )
+		formatString: #,##0
+
+	partition FactWorkforce = m
+		mode: import
+		source =
+			let Source = Csv.Document(File.Contents("..\\..\\data\\fact_data.csv"),[Delimiter=",", Encoding=65001]) in Table.PromoteHeaders(Source)

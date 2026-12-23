@@ -1,0 +1,71 @@
+table FactSales
+
+	column Date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Month
+
+	column YearMonth
+		dataType: string
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column Region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Region
+
+	column ProductGroup
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ProductGroup
+
+	column Channel
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Channel
+
+	column Revenue
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Revenue
+
+	column VolumeUnits
+		dataType: double
+		summarizeBy: none
+		sourceColumn: VolumeUnits
+
+	column TargetRevenue
+		dataType: double
+		summarizeBy: none
+		sourceColumn: TargetRevenue
+
+	measure 'Revenue' = SUM ( FactSales[Revenue] )
+		formatString: $#,##0.0,,"m"
+
+	measure 'Growth YoY %' = DIVIDE ( [Revenue] - CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( DimDate[Date] ) ), CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( DimDate[Date] ) ) )
+		formatString: 0.0%
+
+	measure 'Target Achievement %' = DIVIDE ( [Revenue], SUM ( FactSales[TargetRevenue] ) )
+		formatString: 0.0%
+
+	measure 'Price Realisation' = DIVIDE ( [Revenue] * 1000, SUM ( FactSales[VolumeUnits] ) )
+		formatString: $#,##0.00
+
+	measure 'Share %' = DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( FactSales[Region] ) ) )
+		formatString: 0.0%
+
+	partition FactSales = m
+		mode: import
+		source =
+			let Source = Csv.Document(File.Contents("..\\..\\data\\fact_data.csv"),[Delimiter=",", Encoding=65001]) in Table.PromoteHeaders(Source)

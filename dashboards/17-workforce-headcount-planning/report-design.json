@@ -1,0 +1,180 @@
+{
+  "dashboard": "Workforce and Headcount Planning",
+  "grain": "Month x Function x Location x Level",
+  "factTable": "FactWorkforce",
+  "dimensions": [
+    "Function",
+    "Location",
+    "Level"
+  ],
+  "measures": [
+    "Headcount",
+    "HC vs Plan %",
+    "Attrition %",
+    "Cost per FTE",
+    "Net Movement"
+  ],
+  "pages": [
+    {
+      "page": "Workforce Overview",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Headcount pyramid by level",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Headcount",
+            "PlannedHC"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "HC vs plan trend",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Headcount",
+            "PlannedHC"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "KPI cards",
+          "x": 656,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Headcount",
+            "PlannedHC"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Function",
+        "Location",
+        "Level"
+      ]
+    },
+    {
+      "page": "Attrition",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Attrition heatmap function x location",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Headcount",
+            "PlannedHC"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Regretted loss trend",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Headcount",
+            "PlannedHC"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Function",
+        "Location"
+      ]
+    },
+    {
+      "page": "Cost & Productivity",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Cost/FTE ranking",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Headcount",
+            "PlannedHC"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Revenue per FTE",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Headcount",
+            "PlannedHC"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Function",
+        "Location"
+      ]
+    },
+    {
+      "page": "Hiring Plan",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Joiners/leavers waterfall",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Headcount",
+            "PlannedHC"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Requisition ageing",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Headcount",
+            "PlannedHC"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Function",
+        "Location"
+      ]
+    }
+  ],
+  "whatIfAndParameters": "What-if attrition/hiring pace -> year-end HC & cost.",
+  "drillthroughAndTooltips": "Drillthrough function -> location detail.",
+  "bookmarks": [
+    "Reset filters",
+    "Executive view",
+    "Detail view"
+  ],
+  "accessibility": "Alt text per visual; colour + label RAG (not colour alone); tab order left-to-right"
+}

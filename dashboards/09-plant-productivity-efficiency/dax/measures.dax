@@ -1,37 +1,24 @@
-// Plant Productivity & Operational Efficiency — DAX measure library
-// Paste into Power BI Desktop (Modeling > New measure) or TMDL. Table: FactData, Date: DimDate.
+// Plant Productivity & Operational Efficiency — tailored DAX (paste into FactPlantOps / _Measures table)
 
-Output Units = SUM ( FactData[Output Units] )
+OEE % =
+    AVERAGE ( FactPlantOps[Availability] ) * AVERAGE ( FactPlantOps[Performance] ) * AVERAGE ( FactPlantOps[Quality] )
+    // format: 0.0%
 
-Planned Units = SUM ( FactData[Planned Units] )
+Availability % =
+    AVERAGE ( FactPlantOps[Availability] )
+    // format: 0.0%
 
-Downtime Hours = SUM ( FactData[Downtime Hours] )
+Downtime Hours =
+    SUM ( FactPlantOps[DowntimeHours] )
+    // format: #,##0" h"
 
-Energy kWh = SUM ( FactData[Energy kWh] )
+Throughput =
+    SUM ( FactPlantOps[ThroughputUnits] )
+    // format: #,##0"k"
 
-Output Units PY = CALCULATE ( [Output Units], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+OEE vs World Class =
+     [OEE %] - 0.85
+    // format: 0.0%
 
-Output Units YoY % = DIVIDE ( [Output Units] - [Output Units PY], [Output Units PY] )
-
-Output Units YTD = TOTALYTD ( [Output Units], DimDate[Date] )
-
-Output Units Rolling 12M =
-    CALCULATE ( [Output Units], DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -12, MONTH ) )
-
-Output Units Share % = DIVIDE ( [Output Units], CALCULATE ( [Output Units], ALLSELECTED ( FactData[Production Line] ) ) )
-
-Selected Period Label =
-    FORMAT ( MIN ( DimDate[Date] ), "mmm yyyy" ) & " – " & FORMAT ( MAX ( DimDate[Date] ), "mmm yyyy" )
-
-Dynamic Title =
-    "Plant Productivity & Operational Efficiency | " & [Selected Period Label]
-
-RAG Status =
-    IF ( [Output Units YoY %] >= 0.05, "🟢 On Track", IF ( [Output Units YoY %] >= 0, "🟠 Watch", "🔴 Action" ) )
-
-// KPI measures showcased on the scorecard page:
-//   • OEE %
-//   • Throughput
-//   • Downtime Hours
-//   • Energy per Unit
-//   • First Pass Yield %
+// Dynamic title example
+Report Title = "Plant Productivity & Operational Efficiency — " & SELECTEDVALUE ( DimDate[Year], "All years" )

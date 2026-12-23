@@ -1,35 +1,24 @@
-// Rolling Forecast & Forecast Accuracy — DAX measure library
-// Paste into Power BI Desktop (Modeling > New measure) or TMDL. Table: FactData, Date: DimDate.
+// Rolling Forecast & Forecast Accuracy — tailored DAX (paste into FactForecast / _Measures table)
 
-Forecast Revenue = SUM ( FactData[Forecast Revenue] )
+Abs % Error =
+    DIVIDE ( ABS ( SUM ( FactForecast[ForecastRevenue] ) - SUM ( FactForecast[ActualRevenue] ) ), SUM ( FactForecast[ActualRevenue] ) )
+    // format: 0.0%
 
-Actual Revenue = SUM ( FactData[Actual Revenue] )
+MAPE % =
+    AVERAGEX ( VALUES ( FactForecast[TargetMonth] ), [Abs % Error] )
+    // format: 0.0%
 
-Forecast EBITDA = SUM ( FactData[Forecast EBITDA] )
+Bias % =
+    DIVIDE ( SUM ( FactForecast[ForecastRevenue] ) - SUM ( FactForecast[ActualRevenue] ), SUM ( FactForecast[ActualRevenue] ) )
+    // format: 0.0%
 
-Forecast Revenue PY = CALCULATE ( [Forecast Revenue], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+Accuracy Score =
+    1 - [MAPE %]
+    // format: 0.0%
 
-Forecast Revenue YoY % = DIVIDE ( [Forecast Revenue] - [Forecast Revenue PY], [Forecast Revenue PY] )
+Forecast Value Add % =
+    DIVIDE ( CALCULATE ( [MAPE %], FactForecast[Horizon] = "12M" ) - [MAPE %], CALCULATE ( [MAPE %], FactForecast[Horizon] = "12M" ) )
+    // format: 0.0%
 
-Forecast Revenue YTD = TOTALYTD ( [Forecast Revenue], DimDate[Date] )
-
-Forecast Revenue Rolling 12M =
-    CALCULATE ( [Forecast Revenue], DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -12, MONTH ) )
-
-Forecast Revenue Share % = DIVIDE ( [Forecast Revenue], CALCULATE ( [Forecast Revenue], ALLSELECTED ( FactData[Forecast Vintage] ) ) )
-
-Selected Period Label =
-    FORMAT ( MIN ( DimDate[Date] ), "mmm yyyy" ) & " – " & FORMAT ( MAX ( DimDate[Date] ), "mmm yyyy" )
-
-Dynamic Title =
-    "Rolling Forecast & Forecast Accuracy | " & [Selected Period Label]
-
-RAG Status =
-    IF ( [Forecast Revenue YoY %] >= 0.05, "🟢 On Track", IF ( [Forecast Revenue YoY %] >= 0, "🟠 Watch", "🔴 Action" ) )
-
-// KPI measures showcased on the scorecard page:
-//   • MAPE %
-//   • Forecast Bias %
-//   • Accuracy Score
-//   • Vintage Drift
-//   • Outlook vs Budget
+// Dynamic title example
+Report Title = "Rolling Forecast & Forecast Accuracy — " & SELECTEDVALUE ( DimDate[Year], "All years" )

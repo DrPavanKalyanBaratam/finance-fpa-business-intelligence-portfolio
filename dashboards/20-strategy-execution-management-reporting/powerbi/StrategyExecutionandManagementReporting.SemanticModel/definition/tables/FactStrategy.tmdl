@@ -1,0 +1,73 @@
+table FactStrategy
+
+	column Date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Month
+
+	column YearMonth
+		dataType: string
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column Initiative
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Initiative
+
+	column Workstream
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Workstream
+
+	column BenefitsRealised
+		dataType: double
+		summarizeBy: none
+		sourceColumn: BenefitsRealised
+
+	column BenefitsTarget
+		dataType: double
+		summarizeBy: none
+		sourceColumn: BenefitsTarget
+
+	column MilestonesDone
+		dataType: double
+		summarizeBy: none
+		sourceColumn: MilestonesDone
+
+	column MilestonesDue
+		dataType: double
+		summarizeBy: none
+		sourceColumn: MilestonesDue
+
+	column Spend
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Spend
+
+	measure 'Benefits % Target' = DIVIDE ( SUM ( FactStrategy[BenefitsRealised] ), SUM ( FactStrategy[BenefitsTarget] ) )
+		formatString: 0.0%
+
+	measure 'Milestone %' = DIVIDE ( SUM ( FactStrategy[MilestonesDone] ), SUM ( FactStrategy[MilestonesDue] ) )
+		formatString: 0.0%
+
+	measure 'ROI x' = DIVIDE ( SUM ( FactStrategy[BenefitsRealised] ), SUM ( FactStrategy[Spend] ) )
+		formatString: 0.00"x"
+
+	measure 'Cumulative Benefits' = CALCULATE ( SUM ( FactStrategy[BenefitsRealised] ), FILTER ( ALL ( DimDate[Date] ), DimDate[Date] <= MAX ( DimDate[Date] ) ) )
+		formatString: $#,##0.0,,"m"
+
+	partition FactStrategy = m
+		mode: import
+		source =
+			let Source = Csv.Document(File.Contents("..\\..\\data\\fact_data.csv"),[Delimiter=",", Encoding=65001]) in Table.PromoteHeaders(Source)

@@ -1,69 +1,67 @@
-# Manufacturing Variance Analysis
+# 08. Manufacturing Variance Analysis
 
-![Preview mock-up](preview.svg)
+![Manufacturing Variance Analysis preview](preview.svg)
 
-> Preview above is a generated mock-up from the synthetic data — not a Power BI screenshot.
+> Preview is a generated mock-up from the synthetic data — not a Power BI screenshot.
+> Layout, chart mix (waterfall + heatmap), schema and DAX are tailored to this dashboard.
 
-**Category:** B. Manufacturing and Operations · **Author:** Dr Pavan Kalyan Baratam · **Data:** synthetic, seeded, Jan 2024–Dec 2026 (180 rows)
+**Domain:** B. Manufacturing and Operations · **Author:** Dr Pavan Kalyan Baratam · **Data:** synthetic, seeded, Jan 2024–Dec 2026 (864 fact rows)
 
 ## Business question
-Are variances driven by price, usage, efficiency, yield or overhead absorption?
+Which variances (price, usage, efficiency, volume) explain cost overruns, and who owns them?
 
-## KPIs
-- **Total Variance**
-- **Variance % of Standard**
-- **Adverse Variances**
-- **Top 5 Drivers**
-- **Variance Trend**
-
-## Report pages & visuals
-| Page | Visuals |
+## Headline KPIs (correctly formatted)
+| KPI | Value |
 |---|---|
-| Executive Overview | KPI cards with RAG, Variance Amount trend (area), Variance Type ranking (bar), insight text box |
-| Trend & Variance | YoY / budget variance waterfall, rolling-12M line, small multiples by Variance Type |
-| Deep-Dive / Drivers | Driver decomposition tree, scatter (growth vs margin), heatmap Variance Type × Quarter |
-| Detail & Drill-Through | Drill-through detail table, conditional formatting, export-ready matrix |
-
-## Slicers (dynamic)
-Year · Quarter · Variance Type · Scenario — sync slicers across pages; use bookmarks for
-"Executive", "Variance" and "Detail" views and field parameters to switch measures.
+| Total variance | $-2.6m |
+| Variance % standard | -3.1% |
+| Adverse variances | 9 |
+| Favourable % | 38.0% |
 
 ## Data model
-- `data/fact_data.csv` — grain: Month × Variance Type; measures: Variance Amount, Standard Cost, Actual Cost
-- `data/dim_date.csv` — calendar table (mark as Date table in Power BI)
-- Star schema: `DimDate[Date]` 1→* `FactData[Date]`; hide raw measure columns, expose DAX measures only.
+- **Fact:** `FactMfgVariance` — grain: Month x Plant x Variance Type
+- **Dimensions:** Plant (4), VarianceType (6); DimDate (36 months)
+- **Measures/columns:** VarianceAmount, StandardCost
+- Files: `data/fact_data.csv`, `data/dim_date.csv`, `data/dim_*.csv`
 
-## DAX logic
-See [`dax/measures.dax`](dax/measures.dax): base measures, PY/YoY %, YTD, rolling 12M,
-share %, dynamic titles and RAG status. KPI-specific measures are listed at the end of the file.
+## Report pages (4)
+### 1. Variance Bridge
+- Standard->Actual bridge by variance type
+- Adverse/favourable KPI cards
+### 2. Plant Heatmap
+- Plant x variance-type heatmap
+- RAG matrix
+### 3. Root Cause
+- Pareto of adverse drivers
+- Owner/action table
+### 4. Trend
+- Rolling variance % trend
+- Control-limit band
 
-## Power Query
-See [`power-query/queries.pq`](power-query/queries.pq): parameterised folder path, typed
-columns, null-date filter and sort. Set `pFolder` to this dashboard's `data` folder.
+**Slicers:** Year, Plant, Variance Type · **What-if/parameters:** Bookmark: adverse-only / all variances.
+**Drillthrough/tooltips:** Drillthrough variance type -> material/SKU detail. · **Bookmarks:** Reset filters / Executive view / Detail view
 
-## Theme
-[`theme/theme.json`](theme/theme.json) — shared "FP&A Executive Dark" theme
-(View → Themes → Browse for themes).
+## DAX measures (tailored — see `dax/measures.dax`)
+| Measure | Format |
+|---|---|
+| Variance $ | `$#,##0.0,,"m"` |
+| Variance % Standard | `0.0%` |
+| Adverse Count | `#,##0` |
+| Favourable % | `0.0%` |
 
-## How to open in Power BI Desktop
-1. Open Power BI Desktop → **Get data → Text/CSV** → load `data/fact_data.csv` and `data/dim_date.csv`
-   (or paste the Power Query M script via Transform data → Blank Query → Advanced Editor).
-2. Model view: relate `DimDate[Date]` → `FactData[Date]`; mark DimDate as the date table.
-3. Modeling → New measure: paste measures from `dax/measures.dax`.
-4. View → Themes → Browse: apply `theme/theme.json`.
-5. Build the four pages above, add slicers, then **File → Save As → .pbix**
-   (or Save As → Power BI Project (.pbip) for Git-friendly text format).
+## Power Query (see `power-query/queries.pq`)
+- Variance sign convention documented: + = adverse cost
+- Standard vs actual quantity/price split in source view
+- Exclude inventory revaluation postings
+- Owner mapping DimVarianceOwner
 
-> No binary `.pbix` is committed: it cannot be authored reliably outside Power BI Desktop.
-> This package is Power BI-ready; the flagship PBIP template in dashboard 01 shows the
-> project-folder structure. See [../../docs/how-to-open-in-power-bi.md](../../docs/how-to-open-in-power-bi.md).
+## Insights & actions
+- Material price = 55% of adverse — API spot buys.
+- Usage variance in Baddi linked to yield on one SKU.
+- Volume favourable masks efficiency slippage in Pune.
 
-## Insights the dashboard surfaces
-- Trend inflection points and seasonality in Variance Amount over 36 months.
-- Concentration: top Variance Type share and long-tail contribution.
-- Variance drivers ranked by absolute impact, with RAG escalation for adverse moves.
-
-## Regenerate data
-```bash
-python3 ../../scripts/generate_synthetic_data.py
-```
+## Open in Power BI Desktop
+1. Open `powerbi/*.pbip` (PBIP/PBIR/TMDL project with 4 pages + tailored semantic model).
+2. Set the `pDataFolder` parameter to this dashboard's `data/` folder; Refresh.
+3. Apply `theme/theme.json`; build/adjust visuals per `report-design.json` (positions, fields, formatting).
+4. **File → Save As → .pbix** for a binary file. No .pbix is committed (Desktop-authored format).

@@ -1,0 +1,3 @@
+relationship FactPlantOps_Date
+	fromColumn: FactPlantOps.Date
+	toColumn: DimDate.Date

@@ -1,35 +1,20 @@
-// Commercial Forecasting — DAX measure library
-// Paste into Power BI Desktop (Modeling > New measure) or TMDL. Table: FactData, Date: DimDate.
+// Commercial Forecasting — tailored DAX (paste into FactCommercialForecast / _Measures table)
 
-Forecast Revenue = SUM ( FactData[Forecast Revenue] )
+Pipeline =
+    SUM ( FactCommercialForecast[PipelineValue] )
+    // format: $#,##0.0,,"m"
 
-Actual Revenue = SUM ( FactData[Actual Revenue] )
+Weighted Pipeline =
+    SUMX ( FactCommercialForecast, FactCommercialForecast[PipelineValue] * RELATED ( DimStage[WinProbability] ) )
+    // format: $#,##0.0,,"m"
 
-Pipeline Value = SUM ( FactData[Pipeline Value] )
+Coverage x =
+    DIVIDE ( [Weighted Pipeline], SUM ( FactCommercialForecast[ForecastRevenue] ) )
+    // format: 0.00"x"
 
-Forecast Revenue PY = CALCULATE ( [Forecast Revenue], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+Forecast Accuracy % =
+    1 - DIVIDE ( ABS ( SUM ( FactCommercialForecast[ForecastRevenue] ) - SUM ( FactCommercialForecast[ActualRevenue] ) ), SUM ( FactCommercialForecast[ActualRevenue] ) )
+    // format: 0.0%
 
-Forecast Revenue YoY % = DIVIDE ( [Forecast Revenue] - [Forecast Revenue PY], [Forecast Revenue PY] )
-
-Forecast Revenue YTD = TOTALYTD ( [Forecast Revenue], DimDate[Date] )
-
-Forecast Revenue Rolling 12M =
-    CALCULATE ( [Forecast Revenue], DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -12, MONTH ) )
-
-Forecast Revenue Share % = DIVIDE ( [Forecast Revenue], CALCULATE ( [Forecast Revenue], ALLSELECTED ( FactData[Channel] ) ) )
-
-Selected Period Label =
-    FORMAT ( MIN ( DimDate[Date] ), "mmm yyyy" ) & " – " & FORMAT ( MAX ( DimDate[Date] ), "mmm yyyy" )
-
-Dynamic Title =
-    "Commercial Forecasting | " & [Selected Period Label]
-
-RAG Status =
-    IF ( [Forecast Revenue YoY %] >= 0.05, "🟢 On Track", IF ( [Forecast Revenue YoY %] >= 0, "🟠 Watch", "🔴 Action" ) )
-
-// KPI measures showcased on the scorecard page:
-//   • Forecast Accuracy %
-//   • Pipeline Coverage
-//   • Demand Signal
-//   • Confidence Interval
-//   • Risk / Opportunity
+// Dynamic title example
+Report Title = "Commercial Forecasting — " & SELECTEDVALUE ( DimDate[Year], "All years" )

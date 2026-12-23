@@ -1,0 +1,79 @@
+table FactWorkingCapital
+
+	column Date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Month
+
+	column YearMonth
+		dataType: string
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column Plant
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Plant
+
+	column InventoryClass
+		dataType: string
+		summarizeBy: none
+		sourceColumn: InventoryClass
+
+	column InventoryValue
+		dataType: double
+		summarizeBy: none
+		sourceColumn: InventoryValue
+
+	column Receivables
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Receivables
+
+	column Payables
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Payables
+
+	column COGS
+		dataType: double
+		summarizeBy: none
+		sourceColumn: COGS
+
+	column ObsoleteProvision
+		dataType: double
+		summarizeBy: none
+		sourceColumn: ObsoleteProvision
+
+	measure 'Inventory' = SUM ( FactWorkingCapital[InventoryValue] )
+		formatString: $#,##0.0,,"m"
+
+	measure 'DIO' = DIVIDE ( [Inventory], SUM ( FactWorkingCapital[COGS] ) ) * 365
+		formatString: #,##0" days"
+
+	measure 'DSO' = DIVIDE ( SUM ( FactWorkingCapital[Receivables] ), SUM ( FactWorkingCapital[COGS] ) ) * 365
+		formatString: #,##0" days"
+
+	measure 'DPO' = DIVIDE ( SUM ( FactWorkingCapital[Payables] ), SUM ( FactWorkingCapital[COGS] ) ) * 365
+		formatString: #,##0" days"
+
+	measure 'CCC' = [DIO] + [DSO] - [DPO]
+		formatString: #,##0" days"
+
+	measure 'Obsolete %' = DIVIDE ( SUM ( FactWorkingCapital[ObsoleteProvision] ), [Inventory] )
+		formatString: 0.0%
+
+	partition FactWorkingCapital = m
+		mode: import
+		source =
+			let Source = Csv.Document(File.Contents("..\\..\\data\\fact_data.csv"),[Delimiter=",", Encoding=65001]) in Table.PromoteHeaders(Source)

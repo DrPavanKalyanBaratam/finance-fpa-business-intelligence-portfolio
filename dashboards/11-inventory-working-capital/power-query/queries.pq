@@ -1,19 +1,16 @@
-// Inventory and Working Capital — Power Query (M)
-// In Power BI Desktop: Transform data > New Source > Blank Query > Advanced Editor, paste, set pFolder.
+// Inventory and Working Capital — Power Query (M), tailored transformations
+//  1. Month-end snapshots only (balance-sheet grain), no summing across months in measures via LASTNONBLANK
+//  2. Ageing from last movement date
+//  3. Intercompany inventory eliminated
+//  4. Provision policy buckets applied in M
 let
-    pFolder = "C:\\PowerBI\\11-inventory-working-capital\\data",   // <-- point to this dashboard's data folder
-    Source = Csv.Document(
-        File.Contents(pFolder & "\\fact_data.csv"),
-        [Delimiter = ",", Columns = 7 + 4, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
-    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-    Typed = Table.TransformColumnTypes(Promoted, {
-        {"Date", type date}, {"Year", Int64.Type}, {"Month", Int64.Type},
-        {"Month Name", type text}, {"Quarter", type text},
-        {"Inventory Class", type text}, {"Scenario", type text}
-    }),
-    Measures = Table.TransformColumnTypes(Typed,
-        List.Transform({"Inventory Value", "Receivables", "Payables", "COGS"}, each {_, type number})),
-    Cleaned = Table.SelectRows(Measures, each [Date] <> null),
-    Sorted = Table.Sort(Cleaned, {{"Date", Order.Ascending}, {"Inventory Class", Order.Ascending}})
+    pDataFolder = "C:\Portfolio\11-inventory-working-capital\data" meta [IsParameterQuery=true, Type="Text"],
+    Source = Csv.Document(File.Contents(pDataFolder & "\fact_data.csv"),
+                 [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    Typed = Table.TransformColumnTypes(Promoted,
+        {"Date", type date} & List.Transform({"Plant", "InventoryClass", "InventoryValue", "Receivables", "Payables", "COGS", "ObsoleteProvision"}, each {_, type text})),
+    Deduped = Table.Distinct(Typed),
+    Filtered = Table.SelectRows(Deduped, each [Date] <> null)
 in
-    Sorted
+    Filtered

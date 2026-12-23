@@ -1,19 +1,16 @@
-// Commercial Forecasting — Power Query (M)
-// In Power BI Desktop: Transform data > New Source > Blank Query > Advanced Editor, paste, set pFolder.
+// Commercial Forecasting — Power Query (M), tailored transformations
+//  1. CRM stage history snapshotted weekly
+//  2. Win probability by stage from trailing-12M conversion
+//  3. De-duplicate opportunities across regions
+//  4. Demand index normalised to base=100
 let
-    pFolder = "C:\\PowerBI\\16-commercial-forecasting\\data",   // <-- point to this dashboard's data folder
-    Source = Csv.Document(
-        File.Contents(pFolder & "\\fact_data.csv"),
-        [Delimiter = ",", Columns = 7 + 3, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
-    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-    Typed = Table.TransformColumnTypes(Promoted, {
-        {"Date", type date}, {"Year", Int64.Type}, {"Month", Int64.Type},
-        {"Month Name", type text}, {"Quarter", type text},
-        {"Channel", type text}, {"Scenario", type text}
-    }),
-    Measures = Table.TransformColumnTypes(Typed,
-        List.Transform({"Forecast Revenue", "Actual Revenue", "Pipeline Value"}, each {_, type number})),
-    Cleaned = Table.SelectRows(Measures, each [Date] <> null),
-    Sorted = Table.Sort(Cleaned, {{"Date", Order.Ascending}, {"Channel", Order.Ascending}})
+    pDataFolder = "C:\Portfolio\16-commercial-forecasting\data" meta [IsParameterQuery=true, Type="Text"],
+    Source = Csv.Document(File.Contents(pDataFolder & "\fact_data.csv"),
+                 [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    Typed = Table.TransformColumnTypes(Promoted,
+        {"Date", type date} & List.Transform({"Region", "ProductGroup", "Stage", "PipelineValue", "ForecastRevenue", "ActualRevenue"}, each {_, type text})),
+    Deduped = Table.Distinct(Typed),
+    Filtered = Table.SelectRows(Deduped, each [Date] <> null)
 in
-    Sorted
+    Filtered

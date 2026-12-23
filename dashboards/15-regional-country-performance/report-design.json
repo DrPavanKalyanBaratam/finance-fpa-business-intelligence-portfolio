@@ -1,0 +1,167 @@
+{
+  "dashboard": "Regional and Country Performance",
+  "grain": "Month x Country x Business Unit",
+  "factTable": "FactRegional",
+  "dimensions": [
+    "Country",
+    "BusinessUnit"
+  ],
+  "measures": [
+    "Revenue",
+    "Constant FX Revenue",
+    "EBITDA Margin %",
+    "Country Share %",
+    "Growth pp vs Group"
+  ],
+  "pages": [
+    {
+      "page": "Country Overview",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Country ranking bars growth + margin",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Map visual (filled map)",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Country",
+        "Business Unit"
+      ]
+    },
+    {
+      "page": "FX Analysis",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Reported vs constant-FX bridge",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Currency exposure table",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Country"
+      ]
+    },
+    {
+      "page": "Margin Pools",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Country x BU heatmap",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Margin pool treemap",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Country"
+      ]
+    },
+    {
+      "page": "Outlook",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Country forecast landing",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Risk flags",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Country"
+      ]
+    }
+  ],
+  "whatIfAndParameters": "Calculation group Reported / Constant FX.",
+  "drillthroughAndTooltips": "Drillthrough country -> entity P&L.",
+  "bookmarks": [
+    "Reset filters",
+    "Executive view",
+    "Detail view"
+  ],
+  "accessibility": "Alt text per visual; colour + label RAG (not colour alone); tab order left-to-right"
+}

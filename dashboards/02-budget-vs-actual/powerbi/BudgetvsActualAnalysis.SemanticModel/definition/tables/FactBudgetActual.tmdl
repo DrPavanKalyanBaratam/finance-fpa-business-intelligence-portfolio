@@ -1,0 +1,64 @@
+table FactBudgetActual
+
+	column Date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Month
+
+	column YearMonth
+		dataType: string
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column CostCentre
+		dataType: string
+		summarizeBy: none
+		sourceColumn: CostCentre
+
+	column GLAccount
+		dataType: string
+		summarizeBy: none
+		sourceColumn: GLAccount
+
+	column Scenario
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Scenario
+
+	column Amount
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Amount
+
+	measure 'Actual' = CALCULATE ( SUM ( FactBudgetActual[Amount] ), FactBudgetActual[Scenario] = "Actual" )
+		formatString: $#,##0.0,,"m"
+
+	measure 'Budget' = CALCULATE ( SUM ( FactBudgetActual[Amount] ), FactBudgetActual[Scenario] = "Budget" )
+		formatString: $#,##0.0,,"m"
+
+	measure 'Variance $' = [Budget] - [Actual]
+		formatString: $#,##0.0,,"m"
+
+	measure 'Variance %' = DIVIDE ( [Variance $], [Budget] )
+		formatString: 0.0%
+
+	measure 'Variance Colour' = SWITCH ( TRUE (), [Variance %] >= 0, "#0FB5A8", [Variance %] >= -0.05, "#F59E0B", "#EF4444" )
+		formatString: General
+
+	measure 'Run-Rate Outturn' = DIVIDE ( [Actual], DISTINCTCOUNT ( DimDate[YearMonth] ) ) * 12
+		formatString: $#,##0.0,,"m"
+
+	partition FactBudgetActual = m
+		mode: import
+		source =
+			let Source = Csv.Document(File.Contents("..\\..\\data\\fact_data.csv"),[Delimiter=",", Encoding=65001]) in Table.PromoteHeaders(Source)

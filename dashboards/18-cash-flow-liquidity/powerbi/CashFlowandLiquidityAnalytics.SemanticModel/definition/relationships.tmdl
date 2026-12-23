@@ -1,0 +1,3 @@
+relationship FactCashFlow_Date
+	fromColumn: FactCashFlow.Date
+	toColumn: DimDate.Date

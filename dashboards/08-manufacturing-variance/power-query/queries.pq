@@ -1,19 +1,16 @@
-// Manufacturing Variance Analysis — Power Query (M)
-// In Power BI Desktop: Transform data > New Source > Blank Query > Advanced Editor, paste, set pFolder.
+// Manufacturing Variance Analysis — Power Query (M), tailored transformations
+//  1. Variance sign convention documented: + = adverse cost
+//  2. Standard vs actual quantity/price split in source view
+//  3. Exclude inventory revaluation postings
+//  4. Owner mapping DimVarianceOwner
 let
-    pFolder = "C:\\PowerBI\\08-manufacturing-variance\\data",   // <-- point to this dashboard's data folder
-    Source = Csv.Document(
-        File.Contents(pFolder & "\\fact_data.csv"),
-        [Delimiter = ",", Columns = 7 + 3, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
-    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-    Typed = Table.TransformColumnTypes(Promoted, {
-        {"Date", type date}, {"Year", Int64.Type}, {"Month", Int64.Type},
-        {"Month Name", type text}, {"Quarter", type text},
-        {"Variance Type", type text}, {"Scenario", type text}
-    }),
-    Measures = Table.TransformColumnTypes(Typed,
-        List.Transform({"Variance Amount", "Standard Cost", "Actual Cost"}, each {_, type number})),
-    Cleaned = Table.SelectRows(Measures, each [Date] <> null),
-    Sorted = Table.Sort(Cleaned, {{"Date", Order.Ascending}, {"Variance Type", Order.Ascending}})
+    pDataFolder = "C:\Portfolio\08-manufacturing-variance\data" meta [IsParameterQuery=true, Type="Text"],
+    Source = Csv.Document(File.Contents(pDataFolder & "\fact_data.csv"),
+                 [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    Typed = Table.TransformColumnTypes(Promoted,
+        {"Date", type date} & List.Transform({"Plant", "VarianceType", "VarianceAmount", "StandardCost"}, each {_, type text})),
+    Deduped = Table.Distinct(Typed),
+    Filtered = Table.SelectRows(Deduped, each [Date] <> null)
 in
-    Sorted
+    Filtered

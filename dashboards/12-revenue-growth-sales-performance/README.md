@@ -1,69 +1,70 @@
-# Revenue Growth & Sales Performance
+# 12. Revenue Growth & Sales Performance
 
-![Preview mock-up](preview.svg)
+![Revenue Growth & Sales Performance preview](preview.svg)
 
-> Preview above is a generated mock-up from the synthetic data — not a Power BI screenshot.
+> Preview is a generated mock-up from the synthetic data — not a Power BI screenshot.
+> Layout, chart mix (waterfall + ranking), schema and DAX are tailored to this dashboard.
 
-**Category:** C. Commercial Analytics · **Author:** Dr Pavan Kalyan Baratam · **Data:** synthetic, seeded, Jan 2024–Dec 2026 (216 rows)
+**Domain:** C. Commercial Analytics · **Author:** Dr Pavan Kalyan Baratam · **Data:** synthetic, seeded, Jan 2024–Dec 2026 (2,592 fact rows)
 
 ## Business question
-Is growth coming from volume, price, new customers or churn — and who is winning?
+Where is growth coming from — volume, price, new products, regions — and who is beating target?
 
-## KPIs
-- **Revenue Growth %**
-- **Volume Growth %**
-- **Price Realisation**
-- **Win Rate %**
-- **Churn %**
-
-## Report pages & visuals
-| Page | Visuals |
+## Headline KPIs (correctly formatted)
+| KPI | Value |
 |---|---|
-| Executive Overview | KPI cards with RAG, Revenue trend (area), Sales Region ranking (bar), insight text box |
-| Trend & Variance | YoY / budget variance waterfall, rolling-12M line, small multiples by Sales Region |
-| Deep-Dive / Drivers | Driver decomposition tree, scatter (growth vs margin), heatmap Sales Region × Quarter |
-| Detail & Drill-Through | Drill-through detail table, conditional formatting, export-ready matrix |
-
-## Slicers (dynamic)
-Year · Quarter · Sales Region · Scenario — sync slicers across pages; use bookmarks for
-"Executive", "Variance" and "Detail" views and field parameters to switch measures.
+| Revenue growth YoY | 12.4% |
+| Volume growth | 8.2% |
+| Target achievement | 110.5% |
+| Price realisation | 3.9% |
 
 ## Data model
-- `data/fact_data.csv` — grain: Month × Sales Region; measures: Revenue, Units Sold, New Customers
-- `data/dim_date.csv` — calendar table (mark as Date table in Power BI)
-- Star schema: `DimDate[Date]` 1→* `FactData[Date]`; hide raw measure columns, expose DAX measures only.
+- **Fact:** `FactSales` — grain: Month x Region x Product Group x Channel
+- **Dimensions:** Region (5), ProductGroup (5), Channel (4); DimDate (36 months)
+- **Measures/columns:** Revenue, VolumeUnits, TargetRevenue
+- Files: `data/fact_data.csv`, `data/dim_date.csv`, `data/dim_*.csv`
 
-## DAX logic
-See [`dax/measures.dax`](dax/measures.dax): base measures, PY/YoY %, YTD, rolling 12M,
-share %, dynamic titles and RAG status. KPI-specific measures are listed at the end of the file.
+## Report pages (4)
+### 1. Growth Overview
+- Growth bridge PY->CY
+- Monthly revenue + target line
+- KPI cards
+### 2. Region & Channel
+- Region ranking
+- Channel mix donut
+- Heatmap region x group
+### 3. Salesforce
+- Territory league table
+- Target achievement distribution
+### 4. New Products
+- Launch curve vs plan
+- Contribution %
 
-## Power Query
-See [`power-query/queries.pq`](power-query/queries.pq): parameterised folder path, typed
-columns, null-date filter and sort. Set `pFolder` to this dashboard's `data` folder.
+**Slicers:** Year, Region, Product Group, Channel · **What-if/parameters:** Field parameter Region/Channel/Product view switch.
+**Drillthrough/tooltips:** Drillthrough region -> territory -> SKU. · **Bookmarks:** Reset filters / Executive view / Detail view
 
-## Theme
-[`theme/theme.json`](theme/theme.json) — shared "FP&A Executive Dark" theme
-(View → Themes → Browse for themes).
+## DAX measures (tailored — see `dax/measures.dax`)
+| Measure | Format |
+|---|---|
+| Revenue | `$#,##0.0,,"m"` |
+| Growth YoY % | `0.0%` |
+| Target Achievement % | `0.0%` |
+| Price Realisation | `$#,##0.00` |
+| Share % | `0.0%` |
 
-## How to open in Power BI Desktop
-1. Open Power BI Desktop → **Get data → Text/CSV** → load `data/fact_data.csv` and `data/dim_date.csv`
-   (or paste the Power Query M script via Transform data → Blank Query → Advanced Editor).
-2. Model view: relate `DimDate[Date]` → `FactData[Date]`; mark DimDate as the date table.
-3. Modeling → New measure: paste measures from `dax/measures.dax`.
-4. View → Themes → Browse: apply `theme/theme.json`.
-5. Build the four pages above, add slicers, then **File → Save As → .pbix**
-   (or Save As → Power BI Project (.pbip) for Git-friendly text format).
+## Power Query (see `power-query/queries.pq`)
+- Gross-to-net: rebates/returns as negative revenue lines
+- Territory hierarchy from CRM, effective-dated
+- Exports FX at invoice rate + constant-FX column
+- Target allocation version pinned
 
-> No binary `.pbix` is committed: it cannot be authored reliably outside Power BI Desktop.
-> This package is Power BI-ready; the flagship PBIP template in dashboard 01 shows the
-> project-folder structure. See [../../docs/how-to-open-in-power-bi.md](../../docs/how-to-open-in-power-bi.md).
+## Insights & actions
+- Growth 12.4%: volume 8.2, price 3.9, new products rest.
+- E-commerce +31% but margin dilutive — basket review.
+- West region misses target 3 quarters running.
 
-## Insights the dashboard surfaces
-- Trend inflection points and seasonality in Revenue over 36 months.
-- Concentration: top Sales Region share and long-tail contribution.
-- Variance drivers ranked by absolute impact, with RAG escalation for adverse moves.
-
-## Regenerate data
-```bash
-python3 ../../scripts/generate_synthetic_data.py
-```
+## Open in Power BI Desktop
+1. Open `powerbi/*.pbip` (PBIP/PBIR/TMDL project with 4 pages + tailored semantic model).
+2. Set the `pDataFolder` parameter to this dashboard's `data/` folder; Refresh.
+3. Apply `theme/theme.json`; build/adjust visuals per `report-design.json` (positions, fields, formatting).
+4. **File → Save As → .pbix** for a binary file. No .pbix is committed (Desktop-authored format).

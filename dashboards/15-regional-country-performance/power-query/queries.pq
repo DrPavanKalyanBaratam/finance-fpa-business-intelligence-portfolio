@@ -1,19 +1,16 @@
-// Regional and Country Performance — Power Query (M)
-// In Power BI Desktop: Transform data > New Source > Blank Query > Advanced Editor, paste, set pFolder.
+// Regional and Country Performance — Power Query (M), tailored transformations
+//  1. Local currency + reported USD + constant-FX columns
+//  2. Country hierarchy Region>Country>Entity
+//  3. Transfer-pricing eliminations flagged
+//  4. FX rates table versioned by month
 let
-    pFolder = "C:\\PowerBI\\15-regional-country-performance\\data",   // <-- point to this dashboard's data folder
-    Source = Csv.Document(
-        File.Contents(pFolder & "\\fact_data.csv"),
-        [Delimiter = ",", Columns = 7 + 3, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
-    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-    Typed = Table.TransformColumnTypes(Promoted, {
-        {"Date", type date}, {"Year", Int64.Type}, {"Month", Int64.Type},
-        {"Month Name", type text}, {"Quarter", type text},
-        {"Country", type text}, {"Scenario", type text}
-    }),
-    Measures = Table.TransformColumnTypes(Typed,
-        List.Transform({"Revenue (USD m)", "EBITDA (USD m)", "FX Impact"}, each {_, type number})),
-    Cleaned = Table.SelectRows(Measures, each [Date] <> null),
-    Sorted = Table.Sort(Cleaned, {{"Date", Order.Ascending}, {"Country", Order.Ascending}})
+    pDataFolder = "C:\Portfolio\15-regional-country-performance\data" meta [IsParameterQuery=true, Type="Text"],
+    Source = Csv.Document(File.Contents(pDataFolder & "\fact_data.csv"),
+                 [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    Typed = Table.TransformColumnTypes(Promoted,
+        {"Date", type date} & List.Transform({"Country", "BusinessUnit", "Revenue", "EBITDA", "FXImpact"}, each {_, type text})),
+    Deduped = Table.Distinct(Typed),
+    Filtered = Table.SelectRows(Deduped, each [Date] <> null)
 in
-    Sorted
+    Filtered

@@ -1,0 +1,166 @@
+{
+  "dashboard": "Cash Flow and Liquidity Analytics",
+  "grain": "Month x Entity x Cash Flow Category",
+  "factTable": "FactCashFlow",
+  "dimensions": [
+    "Entity",
+    "CashCategory"
+  ],
+  "measures": [
+    "Operating CF",
+    "Free Cash Flow",
+    "Liquidity Headroom",
+    "Cash Conversion %"
+  ],
+  "pages": [
+    {
+      "page": "Liquidity Overview",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Cash waterfall opening->closing",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "CashFlow",
+            "OpeningCash"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Headroom gauge vs covenant",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "CashFlow",
+            "OpeningCash"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Entity",
+        "Year",
+        "Cash Category"
+      ]
+    },
+    {
+      "page": "13-Week Cash",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Weekly inflow/outflow bars",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "CashFlow",
+            "OpeningCash"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Trough marker",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "CashFlow",
+            "OpeningCash"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Entity",
+        "Year"
+      ]
+    },
+    {
+      "page": "Conversion",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "EBITDA->FCF bridge",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "CashFlow",
+            "OpeningCash"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "WC movement split",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "CashFlow",
+            "OpeningCash"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Entity",
+        "Year"
+      ]
+    },
+    {
+      "page": "Debt & Covenants",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Maturity profile",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "CashFlow",
+            "OpeningCash"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Covenant headroom trend",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "CashFlow",
+            "OpeningCash"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Entity",
+        "Year"
+      ]
+    }
+  ],
+  "whatIfAndParameters": "What-if DSO delay / capex deferral on trough.",
+  "drillthroughAndTooltips": "Drillthrough entity -> bank account detail.",
+  "bookmarks": [
+    "Reset filters",
+    "Executive view",
+    "Detail view"
+  ],
+  "accessibility": "Alt text per visual; colour + label RAG (not colour alone); tab order left-to-right"
+}

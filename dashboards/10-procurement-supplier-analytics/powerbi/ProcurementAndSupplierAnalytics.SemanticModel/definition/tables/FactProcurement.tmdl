@@ -1,0 +1,63 @@
+table FactProcurement
+
+	column Date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Month
+
+	column YearMonth
+		dataType: string
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column Category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Category
+
+	column Supplier
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Supplier
+
+	column Spend
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Spend
+
+	column Savings
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Savings
+
+	column POCount
+		dataType: double
+		summarizeBy: none
+		sourceColumn: POCount
+
+	measure 'Spend' = SUM ( FactProcurement[Spend] )
+		formatString: $#,##0.0,,"m"
+
+	measure 'Savings %' = DIVIDE ( SUM ( FactProcurement[Savings] ), [Spend] )
+		formatString: 0.0%
+
+	measure 'Avg PO Value' = DIVIDE ( [Spend] * 1000000, SUM ( FactProcurement[POCount] ) )
+		formatString: $#,##0
+
+	measure 'Top-5 Supplier Share %' = DIVIDE ( SUMX ( TOPN ( 5, VALUES ( FactProcurement[Supplier] ), [Spend] ), [Spend] ), [Spend] )
+		formatString: 0.0%
+
+	partition FactProcurement = m
+		mode: import
+		source =
+			let Source = Csv.Document(File.Contents("..\\..\\data\\fact_data.csv"),[Delimiter=",", Encoding=65001]) in Table.PromoteHeaders(Source)

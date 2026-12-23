@@ -1,69 +1,67 @@
-# Cash Flow and Liquidity Analytics
+# 18. Cash Flow and Liquidity Analytics
 
-![Preview mock-up](preview.svg)
+![Cash Flow and Liquidity Analytics preview](preview.svg)
 
-> Preview above is a generated mock-up from the synthetic data — not a Power BI screenshot.
+> Preview is a generated mock-up from the synthetic data — not a Power BI screenshot.
+> Layout, chart mix (waterfall + trend), schema and DAX are tailored to this dashboard.
 
-**Category:** D. Enterprise Analytics · **Author:** Dr Pavan Kalyan Baratam · **Data:** synthetic, seeded, Jan 2024–Dec 2026 (180 rows)
+**Domain:** D. Enterprise Analytics · **Author:** Dr Pavan Kalyan Baratam · **Data:** synthetic, seeded, Jan 2024–Dec 2026 (576 fact rows)
 
 ## Business question
-Where does cash come from, where does it go, and how strong is liquidity headroom?
+How much liquidity headroom do we have, what drives cash conversion, and when is the trough?
 
-## KPIs
-- **Free Cash Flow**
-- **Cash Conversion %**
-- **Liquidity Headroom**
-- **Net Debt**
-- **13-Week Forecast**
-
-## Report pages & visuals
-| Page | Visuals |
+## Headline KPIs (correctly formatted)
+| KPI | Value |
 |---|---|
-| Executive Overview | KPI cards with RAG, Cash Inflow trend (area), Cash Flow Category ranking (bar), insight text box |
-| Trend & Variance | YoY / budget variance waterfall, rolling-12M line, small multiples by Cash Flow Category |
-| Deep-Dive / Drivers | Driver decomposition tree, scatter (growth vs margin), heatmap Cash Flow Category × Quarter |
-| Detail & Drill-Through | Drill-through detail table, conditional formatting, export-ready matrix |
-
-## Slicers (dynamic)
-Year · Quarter · Cash Flow Category · Scenario — sync slicers across pages; use bookmarks for
-"Executive", "Variance" and "Detail" views and field parameters to switch measures.
+| Free cash flow | $54.2m |
+| Cash conversion | 68.0% |
+| Liquidity headroom | $86.0m |
+| Net debt / EBITDA | 1.35x |
 
 ## Data model
-- `data/fact_data.csv` — grain: Month × Cash Flow Category; measures: Cash Inflow, Cash Outflow, Closing Cash
-- `data/dim_date.csv` — calendar table (mark as Date table in Power BI)
-- Star schema: `DimDate[Date]` 1→* `FactData[Date]`; hide raw measure columns, expose DAX measures only.
+- **Fact:** `FactCashFlow` — grain: Month x Entity x Cash Flow Category
+- **Dimensions:** Entity (4), CashCategory (4); DimDate (36 months)
+- **Measures/columns:** CashFlow, OpeningCash, DebtDrawn
+- Files: `data/fact_data.csv`, `data/dim_date.csv`, `data/dim_*.csv`
 
-## DAX logic
-See [`dax/measures.dax`](dax/measures.dax): base measures, PY/YoY %, YTD, rolling 12M,
-share %, dynamic titles and RAG status. KPI-specific measures are listed at the end of the file.
+## Report pages (4)
+### 1. Liquidity Overview
+- Cash waterfall opening->closing
+- Headroom gauge vs covenant
+### 2. 13-Week Cash
+- Weekly inflow/outflow bars
+- Trough marker
+### 3. Conversion
+- EBITDA->FCF bridge
+- WC movement split
+### 4. Debt & Covenants
+- Maturity profile
+- Covenant headroom trend
 
-## Power Query
-See [`power-query/queries.pq`](power-query/queries.pq): parameterised folder path, typed
-columns, null-date filter and sort. Set `pFolder` to this dashboard's `data` folder.
+**Slicers:** Entity, Year, Cash Category · **What-if/parameters:** What-if DSO delay / capex deferral on trough.
+**Drillthrough/tooltips:** Drillthrough entity -> bank account detail. · **Bookmarks:** Reset filters / Executive view / Detail view
 
-## Theme
-[`theme/theme.json`](theme/theme.json) — shared "FP&A Executive Dark" theme
-(View → Themes → Browse for themes).
+## DAX measures (tailored — see `dax/measures.dax`)
+| Measure | Format |
+|---|---|
+| Operating CF | `$#,##0.0,,"m"` |
+| Free Cash Flow | `$#,##0.0,,"m"` |
+| Liquidity Headroom | `$#,##0.0,,"m"` |
+| Cash Conversion % | `0.0%` |
 
-## How to open in Power BI Desktop
-1. Open Power BI Desktop → **Get data → Text/CSV** → load `data/fact_data.csv` and `data/dim_date.csv`
-   (or paste the Power Query M script via Transform data → Blank Query → Advanced Editor).
-2. Model view: relate `DimDate[Date]` → `FactData[Date]`; mark DimDate as the date table.
-3. Modeling → New measure: paste measures from `dax/measures.dax`.
-4. View → Themes → Browse: apply `theme/theme.json`.
-5. Build the four pages above, add slicers, then **File → Save As → .pbix**
-   (or Save As → Power BI Project (.pbip) for Git-friendly text format).
+## Power Query (see `power-query/queries.pq`)
+- Bank statement categorisation rules in M function
+- 13-week forecast appended with Scenario flag
+- Restricted cash excluded from headroom
+- Debt schedule joined for maturity profile
 
-> No binary `.pbix` is committed: it cannot be authored reliably outside Power BI Desktop.
-> This package is Power BI-ready; the flagship PBIP template in dashboard 01 shows the
-> project-folder structure. See [../../docs/how-to-open-in-power-bi.md](../../docs/how-to-open-in-power-bi.md).
+## Insights & actions
+- Trough in week 9 still leaves $31m headroom.
+- Conversion 68% — WC release offsets capex peak.
+- No maturities >$20m until 2028.
 
-## Insights the dashboard surfaces
-- Trend inflection points and seasonality in Cash Inflow over 36 months.
-- Concentration: top Cash Flow Category share and long-tail contribution.
-- Variance drivers ranked by absolute impact, with RAG escalation for adverse moves.
-
-## Regenerate data
-```bash
-python3 ../../scripts/generate_synthetic_data.py
-```
+## Open in Power BI Desktop
+1. Open `powerbi/*.pbip` (PBIP/PBIR/TMDL project with 4 pages + tailored semantic model).
+2. Set the `pDataFolder` parameter to this dashboard's `data/` folder; Refresh.
+3. Apply `theme/theme.json`; build/adjust visuals per `report-design.json` (positions, fields, formatting).
+4. **File → Save As → .pbix** for a binary file. No .pbix is committed (Desktop-authored format).

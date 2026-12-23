@@ -1,0 +1,190 @@
+{
+  "dashboard": "Procurement & Supplier Analytics",
+  "grain": "Month x Category x Supplier",
+  "factTable": "FactProcurement",
+  "dimensions": [
+    "Category",
+    "Supplier"
+  ],
+  "measures": [
+    "Spend",
+    "Savings %",
+    "Avg PO Value",
+    "Top-5 Supplier Share %"
+  ],
+  "pages": [
+    {
+      "page": "Spend Overview",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Category spend treemap",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Spend",
+            "Savings"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Savings trend",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Spend",
+            "Savings"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "KPI cards",
+          "x": 656,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Spend",
+            "Savings"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Category",
+        "Supplier"
+      ]
+    },
+    {
+      "page": "Supplier Risk",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Scatter spend vs dependency",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Spend",
+            "Savings"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Single-source flags",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Spend",
+            "Savings"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Kraljic matrix",
+          "x": 656,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Spend",
+            "Savings"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Category"
+      ]
+    },
+    {
+      "page": "Savings Pipeline",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Savings waterfall negotiated->realised",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Spend",
+            "Savings"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Leakage table",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Spend",
+            "Savings"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Category"
+      ]
+    },
+    {
+      "page": "Compliance",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "PO compliance %",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Spend",
+            "Savings"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Maverick spend by plant",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Spend",
+            "Savings"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Category"
+      ]
+    }
+  ],
+  "whatIfAndParameters": "What-if inflation pass-through on API basket.",
+  "drillthroughAndTooltips": "Drillthrough supplier -> PO lines; tooltip contract expiry.",
+  "bookmarks": [
+    "Reset filters",
+    "Executive view",
+    "Detail view"
+  ],
+  "accessibility": "Alt text per visual; colour + label RAG (not colour alone); tab order left-to-right"
+}

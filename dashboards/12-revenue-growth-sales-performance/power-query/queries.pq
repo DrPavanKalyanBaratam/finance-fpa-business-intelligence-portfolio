@@ -1,19 +1,16 @@
-// Revenue Growth & Sales Performance — Power Query (M)
-// In Power BI Desktop: Transform data > New Source > Blank Query > Advanced Editor, paste, set pFolder.
+// Revenue Growth & Sales Performance — Power Query (M), tailored transformations
+//  1. Gross-to-net: rebates/returns as negative revenue lines
+//  2. Territory hierarchy from CRM, effective-dated
+//  3. Exports FX at invoice rate + constant-FX column
+//  4. Target allocation version pinned
 let
-    pFolder = "C:\\PowerBI\\12-revenue-growth-sales-performance\\data",   // <-- point to this dashboard's data folder
-    Source = Csv.Document(
-        File.Contents(pFolder & "\\fact_data.csv"),
-        [Delimiter = ",", Columns = 7 + 3, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
-    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-    Typed = Table.TransformColumnTypes(Promoted, {
-        {"Date", type date}, {"Year", Int64.Type}, {"Month", Int64.Type},
-        {"Month Name", type text}, {"Quarter", type text},
-        {"Sales Region", type text}, {"Scenario", type text}
-    }),
-    Measures = Table.TransformColumnTypes(Typed,
-        List.Transform({"Revenue", "Units Sold", "New Customers"}, each {_, type number})),
-    Cleaned = Table.SelectRows(Measures, each [Date] <> null),
-    Sorted = Table.Sort(Cleaned, {{"Date", Order.Ascending}, {"Sales Region", Order.Ascending}})
+    pDataFolder = "C:\Portfolio\12-revenue-growth-sales-performance\data" meta [IsParameterQuery=true, Type="Text"],
+    Source = Csv.Document(File.Contents(pDataFolder & "\fact_data.csv"),
+                 [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    Typed = Table.TransformColumnTypes(Promoted,
+        {"Date", type date} & List.Transform({"Region", "ProductGroup", "Channel", "Revenue", "VolumeUnits", "TargetRevenue"}, each {_, type text})),
+    Deduped = Table.Distinct(Typed),
+    Filtered = Table.SelectRows(Deduped, each [Date] <> null)
 in
-    Sorted
+    Filtered

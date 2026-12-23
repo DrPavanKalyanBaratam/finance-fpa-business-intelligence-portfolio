@@ -1,0 +1,11 @@
+table DimBusinessUnit
+
+	column BusinessUnit
+		dataType: string
+		summarizeBy: none
+		sourceColumn: BusinessUnit
+
+	partition DimBusinessUnit = m
+		mode: import
+		source =
+			let Source = Csv.Document(File.Contents("..\\..\\data\\dim_businessunit.csv"),[Delimiter=",", Encoding=65001]) in Table.PromoteHeaders(Source)

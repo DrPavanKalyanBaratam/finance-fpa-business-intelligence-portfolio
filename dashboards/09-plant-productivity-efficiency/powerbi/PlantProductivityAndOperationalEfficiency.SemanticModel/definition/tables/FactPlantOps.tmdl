@@ -1,0 +1,81 @@
+table FactPlantOps
+
+	column Date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Month
+
+	column YearMonth
+		dataType: string
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column Plant
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Plant
+
+	column Line
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Line
+
+	column Shift
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Shift
+
+	column Availability
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Availability
+
+	column Performance
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Performance
+
+	column Quality
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Quality
+
+	column DowntimeHours
+		dataType: double
+		summarizeBy: none
+		sourceColumn: DowntimeHours
+
+	column ThroughputUnits
+		dataType: double
+		summarizeBy: none
+		sourceColumn: ThroughputUnits
+
+	measure 'OEE %' = AVERAGE ( FactPlantOps[Availability] ) * AVERAGE ( FactPlantOps[Performance] ) * AVERAGE ( FactPlantOps[Quality] )
+		formatString: 0.0%
+
+	measure 'Availability %' = AVERAGE ( FactPlantOps[Availability] )
+		formatString: 0.0%
+
+	measure 'Downtime Hours' = SUM ( FactPlantOps[DowntimeHours] )
+		formatString: #,##0" h"
+
+	measure 'Throughput' = SUM ( FactPlantOps[ThroughputUnits] )
+		formatString: #,##0"k"
+
+	measure 'OEE vs World Class' =  [OEE %] - 0.85
+		formatString: 0.0%
+
+	partition FactPlantOps = m
+		mode: import
+		source =
+			let Source = Csv.Document(File.Contents("..\\..\\data\\fact_data.csv"),[Delimiter=",", Encoding=65001]) in Table.PromoteHeaders(Source)

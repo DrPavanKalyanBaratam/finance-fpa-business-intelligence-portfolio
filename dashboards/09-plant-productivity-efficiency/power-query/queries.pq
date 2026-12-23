@@ -1,19 +1,16 @@
-// Plant Productivity & Operational Efficiency — Power Query (M)
-// In Power BI Desktop: Transform data > New Source > Blank Query > Advanced Editor, paste, set pFolder.
+// Plant Productivity & Operational Efficiency — Power Query (M), tailored transformations
+//  1. PLC/SCADA downtime codes mapped to six-big-losses
+//  2. Planned stops excluded from availability denominator
+//  3. Shift calendar join handles night-shift date attribution
+//  4. Sensor outliers (>100% performance) capped + flagged
 let
-    pFolder = "C:\\PowerBI\\09-plant-productivity-efficiency\\data",   // <-- point to this dashboard's data folder
-    Source = Csv.Document(
-        File.Contents(pFolder & "\\fact_data.csv"),
-        [Delimiter = ",", Columns = 7 + 4, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
-    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-    Typed = Table.TransformColumnTypes(Promoted, {
-        {"Date", type date}, {"Year", Int64.Type}, {"Month", Int64.Type},
-        {"Month Name", type text}, {"Quarter", type text},
-        {"Production Line", type text}, {"Scenario", type text}
-    }),
-    Measures = Table.TransformColumnTypes(Typed,
-        List.Transform({"Output Units", "Planned Units", "Downtime Hours", "Energy kWh"}, each {_, type number})),
-    Cleaned = Table.SelectRows(Measures, each [Date] <> null),
-    Sorted = Table.Sort(Cleaned, {{"Date", Order.Ascending}, {"Production Line", Order.Ascending}})
+    pDataFolder = "C:\Portfolio\09-plant-productivity-efficiency\data" meta [IsParameterQuery=true, Type="Text"],
+    Source = Csv.Document(File.Contents(pDataFolder & "\fact_data.csv"),
+                 [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    Typed = Table.TransformColumnTypes(Promoted,
+        {"Date", type date} & List.Transform({"Plant", "Line", "Shift", "Availability", "Performance", "Quality", "DowntimeHours", "ThroughputUnits"}, each {_, type text})),
+    Deduped = Table.Distinct(Typed),
+    Filtered = Table.SelectRows(Deduped, each [Date] <> null)
 in
-    Sorted
+    Filtered

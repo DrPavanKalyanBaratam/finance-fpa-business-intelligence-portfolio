@@ -1,0 +1,3 @@
+relationship FactLongRangePlan_Date
+	fromColumn: FactLongRangePlan.Date
+	toColumn: DimDate.Date

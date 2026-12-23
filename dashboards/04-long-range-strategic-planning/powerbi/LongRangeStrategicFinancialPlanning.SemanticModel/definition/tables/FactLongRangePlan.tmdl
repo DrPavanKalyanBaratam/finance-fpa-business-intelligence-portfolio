@@ -1,0 +1,76 @@
+table FactLongRangePlan
+
+	column Date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Month
+
+	column YearMonth
+		dataType: string
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column Scenario
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Scenario
+
+	column BusinessUnit
+		dataType: string
+		summarizeBy: none
+		sourceColumn: BusinessUnit
+
+	column Revenue
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Revenue
+
+	column EBITDA
+		dataType: double
+		summarizeBy: none
+		sourceColumn: EBITDA
+
+	column Capex
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Capex
+
+	column FreeCashFlow
+		dataType: double
+		summarizeBy: none
+		sourceColumn: FreeCashFlow
+
+	column NetDebt
+		dataType: double
+		summarizeBy: none
+		sourceColumn: NetDebt
+
+	measure 'Revenue CAGR %' = POWER ( DIVIDE ( CALCULATE ( SUM ( FactLongRangePlan[Revenue] ), FactLongRangePlan[Year] = 2030 ), CALCULATE ( SUM ( FactLongRangePlan[Revenue] ), FactLongRangePlan[Year] = 2026 ) ), 1 / 4 ) - 1
+		formatString: 0.0%
+
+	measure 'EBITDA Margin %' = DIVIDE ( SUM ( FactLongRangePlan[EBITDA] ), SUM ( FactLongRangePlan[Revenue] ) )
+		formatString: 0.0%
+
+	measure 'Cumulative FCF' = CALCULATE ( SUM ( FactLongRangePlan[FreeCashFlow] ), FILTER ( ALL ( FactLongRangePlan[Year] ), FactLongRangePlan[Year] <= MAX ( FactLongRangePlan[Year] ) ) )
+		formatString: $#,##0,,"m"
+
+	measure 'Net Debt / EBITDA' = DIVIDE ( SUM ( FactLongRangePlan[NetDebt] ), SUM ( FactLongRangePlan[EBITDA] ) )
+		formatString: 0.00"x"
+
+	measure 'Capex Intensity %' = DIVIDE ( SUM ( FactLongRangePlan[Capex] ), SUM ( FactLongRangePlan[Revenue] ) )
+		formatString: 0.0%
+
+	partition FactLongRangePlan = m
+		mode: import
+		source =
+			let Source = Csv.Document(File.Contents("..\\..\\data\\fact_data.csv"),[Delimiter=",", Encoding=65001]) in Table.PromoteHeaders(Source)

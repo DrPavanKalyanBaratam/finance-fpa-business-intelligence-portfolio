@@ -1,0 +1,166 @@
+{
+  "dashboard": "Manufacturing Variance Analysis",
+  "grain": "Month x Plant x Variance Type",
+  "factTable": "FactMfgVariance",
+  "dimensions": [
+    "Plant",
+    "VarianceType"
+  ],
+  "measures": [
+    "Variance $",
+    "Variance % Standard",
+    "Adverse Count",
+    "Favourable %"
+  ],
+  "pages": [
+    {
+      "page": "Variance Bridge",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Standard->Actual bridge by variance type",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "VarianceAmount",
+            "StandardCost"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Adverse/favourable KPI cards",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "VarianceAmount",
+            "StandardCost"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Plant",
+        "Variance Type"
+      ]
+    },
+    {
+      "page": "Plant Heatmap",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Plant x variance-type heatmap",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "VarianceAmount",
+            "StandardCost"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "RAG matrix",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "VarianceAmount",
+            "StandardCost"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Plant"
+      ]
+    },
+    {
+      "page": "Root Cause",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Pareto of adverse drivers",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "VarianceAmount",
+            "StandardCost"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Owner/action table",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "VarianceAmount",
+            "StandardCost"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Plant"
+      ]
+    },
+    {
+      "page": "Trend",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Rolling variance % trend",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "VarianceAmount",
+            "StandardCost"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Control-limit band",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "VarianceAmount",
+            "StandardCost"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Plant"
+      ]
+    }
+  ],
+  "whatIfAndParameters": "Bookmark: adverse-only / all variances.",
+  "drillthroughAndTooltips": "Drillthrough variance type -> material/SKU detail.",
+  "bookmarks": [
+    "Reset filters",
+    "Executive view",
+    "Detail view"
+  ],
+  "accessibility": "Alt text per visual; colour + label RAG (not colour alone); tab order left-to-right"
+}

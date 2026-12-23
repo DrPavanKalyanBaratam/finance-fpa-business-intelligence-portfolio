@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "working-capital-overview",
+    "inventory-ageing",
+    "plant-comparison",
+    "cash-release"
+  ],
+  "activePageName": "working-capital-overview"
+}

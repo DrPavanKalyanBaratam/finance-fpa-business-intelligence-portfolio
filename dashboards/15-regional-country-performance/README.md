@@ -1,69 +1,68 @@
-# Regional and Country Performance
+# 15. Regional and Country Performance
 
-![Preview mock-up](preview.svg)
+![Regional and Country Performance preview](preview.svg)
 
-> Preview above is a generated mock-up from the synthetic data — not a Power BI screenshot.
+> Preview is a generated mock-up from the synthetic data — not a Power BI screenshot.
+> Layout, chart mix (ranking + heatmap), schema and DAX are tailored to this dashboard.
 
-**Category:** C. Commercial Analytics · **Author:** Dr Pavan Kalyan Baratam · **Data:** synthetic, seeded, Jan 2024–Dec 2026 (216 rows)
+**Domain:** C. Commercial Analytics · **Author:** Dr Pavan Kalyan Baratam · **Data:** synthetic, seeded, Jan 2024–Dec 2026 (864 fact rows)
 
 ## Business question
-Which geographies grow profitably, and where do FX and inflation distort performance?
+Which countries/regions drive growth and margin, reported vs constant currency?
 
-## KPIs
-- **Constant Currency Growth %**
-- **EBITDA Margin %**
-- **FX Impact**
-- **Market Share %**
-- **Country Ranking**
-
-## Report pages & visuals
-| Page | Visuals |
+## Headline KPIs (correctly formatted)
+| KPI | Value |
 |---|---|
-| Executive Overview | KPI cards with RAG, Revenue (USD m) trend (area), Country ranking (bar), insight text box |
-| Trend & Variance | YoY / budget variance waterfall, rolling-12M line, small multiples by Country |
-| Deep-Dive / Drivers | Driver decomposition tree, scatter (growth vs margin), heatmap Country × Quarter |
-| Detail & Drill-Through | Drill-through detail table, conditional formatting, export-ready matrix |
-
-## Slicers (dynamic)
-Year · Quarter · Country · Scenario — sync slicers across pages; use bookmarks for
-"Executive", "Variance" and "Detail" views and field parameters to switch measures.
+| Constant-FX growth | 9.6% |
+| Reported growth | 7.1% |
+| EBITDA margin | 25.7% |
+| FX impact | $-4.2m |
 
 ## Data model
-- `data/fact_data.csv` — grain: Month × Country; measures: Revenue (USD m), EBITDA (USD m), FX Impact
-- `data/dim_date.csv` — calendar table (mark as Date table in Power BI)
-- Star schema: `DimDate[Date]` 1→* `FactData[Date]`; hide raw measure columns, expose DAX measures only.
+- **Fact:** `FactRegional` — grain: Month x Country x Business Unit
+- **Dimensions:** Country (8), BusinessUnit (3); DimDate (36 months)
+- **Measures/columns:** Revenue, EBITDA, FXImpact
+- Files: `data/fact_data.csv`, `data/dim_date.csv`, `data/dim_*.csv`
 
-## DAX logic
-See [`dax/measures.dax`](dax/measures.dax): base measures, PY/YoY %, YTD, rolling 12M,
-share %, dynamic titles and RAG status. KPI-specific measures are listed at the end of the file.
+## Report pages (4)
+### 1. Country Overview
+- Country ranking bars growth + margin
+- Map visual (filled map)
+### 2. FX Analysis
+- Reported vs constant-FX bridge
+- Currency exposure table
+### 3. Margin Pools
+- Country x BU heatmap
+- Margin pool treemap
+### 4. Outlook
+- Country forecast landing
+- Risk flags
 
-## Power Query
-See [`power-query/queries.pq`](power-query/queries.pq): parameterised folder path, typed
-columns, null-date filter and sort. Set `pFolder` to this dashboard's `data` folder.
+**Slicers:** Year, Country, Business Unit · **What-if/parameters:** Calculation group Reported / Constant FX.
+**Drillthrough/tooltips:** Drillthrough country -> entity P&L. · **Bookmarks:** Reset filters / Executive view / Detail view
 
-## Theme
-[`theme/theme.json`](theme/theme.json) — shared "FP&A Executive Dark" theme
-(View → Themes → Browse for themes).
+## DAX measures (tailored — see `dax/measures.dax`)
+| Measure | Format |
+|---|---|
+| Revenue | `$#,##0.0,,"m"` |
+| Constant FX Revenue | `$#,##0.0,,"m"` |
+| EBITDA Margin % | `0.0%` |
+| Country Share % | `0.0%` |
+| Growth pp vs Group | `0.0" pp"` |
 
-## How to open in Power BI Desktop
-1. Open Power BI Desktop → **Get data → Text/CSV** → load `data/fact_data.csv` and `data/dim_date.csv`
-   (or paste the Power Query M script via Transform data → Blank Query → Advanced Editor).
-2. Model view: relate `DimDate[Date]` → `FactData[Date]`; mark DimDate as the date table.
-3. Modeling → New measure: paste measures from `dax/measures.dax`.
-4. View → Themes → Browse: apply `theme/theme.json`.
-5. Build the four pages above, add slicers, then **File → Save As → .pbix**
-   (or Save As → Power BI Project (.pbip) for Git-friendly text format).
+## Power Query (see `power-query/queries.pq`)
+- Local currency + reported USD + constant-FX columns
+- Country hierarchy Region>Country>Entity
+- Transfer-pricing eliminations flagged
+- FX rates table versioned by month
 
-> No binary `.pbix` is committed: it cannot be authored reliably outside Power BI Desktop.
-> This package is Power BI-ready; the flagship PBIP template in dashboard 01 shows the
-> project-folder structure. See [../../docs/how-to-open-in-power-bi.md](../../docs/how-to-open-in-power-bi.md).
+## Insights & actions
+- Vietnam +18% constant-FX, margin accretive.
+- Brazil reported growth masks -6% FX drag.
+- USA margin pool largest but growth slowing to 3%.
 
-## Insights the dashboard surfaces
-- Trend inflection points and seasonality in Revenue (USD m) over 36 months.
-- Concentration: top Country share and long-tail contribution.
-- Variance drivers ranked by absolute impact, with RAG escalation for adverse moves.
-
-## Regenerate data
-```bash
-python3 ../../scripts/generate_synthetic_data.py
-```
+## Open in Power BI Desktop
+1. Open `powerbi/*.pbip` (PBIP/PBIR/TMDL project with 4 pages + tailored semantic model).
+2. Set the `pDataFolder` parameter to this dashboard's `data/` folder; Refresh.
+3. Apply `theme/theme.json`; build/adjust visuals per `report-design.json` (positions, fields, formatting).
+4. **File → Save As → .pbix** for a binary file. No .pbix is committed (Desktop-authored format).

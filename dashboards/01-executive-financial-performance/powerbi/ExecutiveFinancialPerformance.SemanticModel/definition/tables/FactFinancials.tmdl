@@ -1,0 +1,82 @@
+table FactFinancials
+
+	column Date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Month
+
+	column YearMonth
+		dataType: string
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column BusinessUnit
+		dataType: string
+		summarizeBy: none
+		sourceColumn: BusinessUnit
+
+	column Scenario
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Scenario
+
+	column Revenue
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Revenue
+
+	column EBITDA
+		dataType: double
+		summarizeBy: none
+		sourceColumn: EBITDA
+
+	column NetIncome
+		dataType: double
+		summarizeBy: none
+		sourceColumn: NetIncome
+
+	column FreeCashFlow
+		dataType: double
+		summarizeBy: none
+		sourceColumn: FreeCashFlow
+
+	column Capex
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Capex
+
+	measure 'Revenue' = SUM ( FactFinancials[Revenue] )
+		formatString: $#,##0.0,,"m"
+
+	measure 'EBITDA' = SUM ( FactFinancials[EBITDA] )
+		formatString: $#,##0.0,,"m"
+
+	measure 'EBITDA Margin %' = DIVIDE ( [EBITDA], [Revenue] )
+		formatString: 0.0%
+
+	measure 'Revenue vs Budget %' = DIVIDE ( [Revenue] - CALCULATE ( [Revenue], FactFinancials[Scenario] = "Budget" ), CALCULATE ( [Revenue], FactFinancials[Scenario] = "Budget" ) )
+		formatString: 0.0%
+
+	measure 'Revenue YoY %' = DIVIDE ( [Revenue] - CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( DimDate[Date] ) ), CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( DimDate[Date] ) ) )
+		formatString: 0.0%
+
+	measure 'FCF Conversion %' = DIVIDE ( SUM ( FactFinancials[FreeCashFlow] ), [EBITDA] )
+		formatString: 0.0%
+
+	measure 'RAG vs Budget' = IF ( [Revenue vs Budget %] >= 0, "On track", IF ( [Revenue vs Budget %] >= -0.03, "Watch", "Act" ) )
+		formatString: General
+
+	partition FactFinancials = m
+		mode: import
+		source =
+			let Source = Csv.Document(File.Contents("..\\..\\data\\fact_data.csv"),[Delimiter=",", Encoding=65001]) in Table.PromoteHeaders(Source)

@@ -1,69 +1,69 @@
-# Workforce and Headcount Planning
+# 17. Workforce and Headcount Planning
 
-![Preview mock-up](preview.svg)
+![Workforce and Headcount Planning preview](preview.svg)
 
-> Preview above is a generated mock-up from the synthetic data — not a Power BI screenshot.
+> Preview is a generated mock-up from the synthetic data — not a Power BI screenshot.
+> Layout, chart mix (pyramid + heatmap), schema and DAX are tailored to this dashboard.
 
-**Category:** D. Enterprise Analytics · **Author:** Dr Pavan Kalyan Baratam · **Data:** synthetic, seeded, Jan 2024–Dec 2026 (216 rows)
+**Domain:** D. Enterprise Analytics · **Author:** Dr Pavan Kalyan Baratam · **Data:** synthetic, seeded, Jan 2024–Dec 2026 (2,592 fact rows)
 
 ## Business question
-Do we have the right people, in the right places, at the right cost — now and next year?
+Do we have the right headcount, cost and skills in the right places — vs plan and attrition risk?
 
-## KPIs
-- **Headcount vs Plan**
-- **Cost per FTE**
-- **Attrition %**
-- **Vacancy Rate %**
-- **Span of Control**
-
-## Report pages & visuals
-| Page | Visuals |
+## Headline KPIs (correctly formatted)
+| KPI | Value |
 |---|---|
-| Executive Overview | KPI cards with RAG, Headcount trend (area), Function ranking (bar), insight text box |
-| Trend & Variance | YoY / budget variance waterfall, rolling-12M line, small multiples by Function |
-| Deep-Dive / Drivers | Driver decomposition tree, scatter (growth vs margin), heatmap Function × Quarter |
-| Detail & Drill-Through | Drill-through detail table, conditional formatting, export-ready matrix |
-
-## Slicers (dynamic)
-Year · Quarter · Function · Scenario — sync slicers across pages; use bookmarks for
-"Executive", "Variance" and "Detail" views and field parameters to switch measures.
+| Headcount vs plan | 92.3% |
+| Attrition (ann.) | 13.8% |
+| Cost per FTE | $96k |
+| Open requisitions | 58 |
 
 ## Data model
-- `data/fact_data.csv` — grain: Month × Function; measures: Headcount, Payroll Cost, Open Roles, Attrition
-- `data/dim_date.csv` — calendar table (mark as Date table in Power BI)
-- Star schema: `DimDate[Date]` 1→* `FactData[Date]`; hide raw measure columns, expose DAX measures only.
+- **Fact:** `FactWorkforce` — grain: Month x Function x Location x Level
+- **Dimensions:** Function (7), Location (4), Level (4); DimDate (36 months)
+- **Measures/columns:** Headcount, PlannedHC, Joiners, Leavers, PeopleCost
+- Files: `data/fact_data.csv`, `data/dim_date.csv`, `data/dim_*.csv`
 
-## DAX logic
-See [`dax/measures.dax`](dax/measures.dax): base measures, PY/YoY %, YTD, rolling 12M,
-share %, dynamic titles and RAG status. KPI-specific measures are listed at the end of the file.
+## Report pages (4)
+### 1. Workforce Overview
+- Headcount pyramid by level
+- HC vs plan trend
+- KPI cards
+### 2. Attrition
+- Attrition heatmap function x location
+- Regretted loss trend
+### 3. Cost & Productivity
+- Cost/FTE ranking
+- Revenue per FTE
+### 4. Hiring Plan
+- Joiners/leavers waterfall
+- Requisition ageing
 
-## Power Query
-See [`power-query/queries.pq`](power-query/queries.pq): parameterised folder path, typed
-columns, null-date filter and sort. Set `pFolder` to this dashboard's `data` folder.
+**Slicers:** Function, Location, Level · **What-if/parameters:** What-if attrition/hiring pace -> year-end HC & cost.
+**Drillthrough/tooltips:** Drillthrough function -> location detail. · **Bookmarks:** Reset filters / Executive view / Detail view
 
-## Theme
-[`theme/theme.json`](theme/theme.json) — shared "FP&A Executive Dark" theme
-(View → Themes → Browse for themes).
+## DAX measures (tailored — see `dax/measures.dax`)
+| Measure | Format |
+|---|---|
+| Headcount | `#,##0` |
+| HC vs Plan % | `0.0%` |
+| Attrition % | `0.0%` |
+| Cost per FTE | `$#,##0` |
+| Net Movement | `#,##0` |
 
-## How to open in Power BI Desktop
-1. Open Power BI Desktop → **Get data → Text/CSV** → load `data/fact_data.csv` and `data/dim_date.csv`
-   (or paste the Power Query M script via Transform data → Blank Query → Advanced Editor).
-2. Model view: relate `DimDate[Date]` → `FactData[Date]`; mark DimDate as the date table.
-3. Modeling → New measure: paste measures from `dax/measures.dax`.
-4. View → Themes → Browse: apply `theme/theme.json`.
-5. Build the four pages above, add slicers, then **File → Save As → .pbix**
-   (or Save As → Power BI Project (.pbip) for Git-friendly text format).
+## Power Query (see `power-query/queries.pq`)
+- HRIS month-end snapshot; joiners/leavers event tables
+- Contractors separate flag, excluded from HC
+- Level banding harmonised across entities
+- PII excluded: aggregated grain only
 
-> No binary `.pbix` is committed: it cannot be authored reliably outside Power BI Desktop.
-> This package is Power BI-ready; the flagship PBIP template in dashboard 01 shows the
-> project-folder structure. See [../../docs/how-to-open-in-power-bi.md](../../docs/how-to-open-in-power-bi.md).
+## Insights & actions
+- Quality attrition 19% — shift premium review.
+- Leadership span of control widened to 1:9, healthy.
+- 58 open reqs, 21 aged >60 days in Manufacturing.
 
-## Insights the dashboard surfaces
-- Trend inflection points and seasonality in Headcount over 36 months.
-- Concentration: top Function share and long-tail contribution.
-- Variance drivers ranked by absolute impact, with RAG escalation for adverse moves.
-
-## Regenerate data
-```bash
-python3 ../../scripts/generate_synthetic_data.py
-```
+## Open in Power BI Desktop
+1. Open `powerbi/*.pbip` (PBIP/PBIR/TMDL project with 4 pages + tailored semantic model).
+2. Set the `pDataFolder` parameter to this dashboard's `data/` folder; Refresh.
+3. Apply `theme/theme.json`; build/adjust visuals per `report-design.json` (positions, fields, formatting).
+4. **File → Save As → .pbix** for a binary file. No .pbix is committed (Desktop-authored format).

@@ -1,35 +1,28 @@
-// Budget vs Actual Analysis — DAX measure library
-// Paste into Power BI Desktop (Modeling > New measure) or TMDL. Table: FactData, Date: DimDate.
+// Budget vs Actual Analysis — tailored DAX (paste into FactBudgetActual / _Measures table)
 
-Actual = SUM ( FactData[Actual] )
+Actual =
+    CALCULATE ( SUM ( FactBudgetActual[Amount] ), FactBudgetActual[Scenario] = "Actual" )
+    // format: $#,##0.0,,"m"
 
-Budget = SUM ( FactData[Budget] )
+Budget =
+    CALCULATE ( SUM ( FactBudgetActual[Amount] ), FactBudgetActual[Scenario] = "Budget" )
+    // format: $#,##0.0,,"m"
 
-Forecast = SUM ( FactData[Forecast] )
+Variance $ =
+    [Budget] - [Actual]
+    // format: $#,##0.0,,"m"
 
-Actual PY = CALCULATE ( [Actual], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+Variance % =
+    DIVIDE ( [Variance $], [Budget] )
+    // format: 0.0%
 
-Actual YoY % = DIVIDE ( [Actual] - [Actual PY], [Actual PY] )
+Variance Colour =
+    SWITCH ( TRUE (), [Variance %] >= 0, "#0FB5A8", [Variance %] >= -0.05, "#F59E0B", "#EF4444" )
+    // format: General
 
-Actual YTD = TOTALYTD ( [Actual], DimDate[Date] )
+Run-Rate Outturn =
+    DIVIDE ( [Actual], DISTINCTCOUNT ( DimDate[YearMonth] ) ) * 12
+    // format: $#,##0.0,,"m"
 
-Actual Rolling 12M =
-    CALCULATE ( [Actual], DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -12, MONTH ) )
-
-Actual Share % = DIVIDE ( [Actual], CALCULATE ( [Actual], ALLSELECTED ( FactData[P&L Line] ) ) )
-
-Selected Period Label =
-    FORMAT ( MIN ( DimDate[Date] ), "mmm yyyy" ) & " – " & FORMAT ( MAX ( DimDate[Date] ), "mmm yyyy" )
-
-Dynamic Title =
-    "Budget vs Actual Analysis | " & [Selected Period Label]
-
-RAG Status =
-    IF ( [Actual YoY %] >= 0.05, "🟢 On Track", IF ( [Actual YoY %] >= 0, "🟠 Watch", "🔴 Action" ) )
-
-// KPI measures showcased on the scorecard page:
-//   • Variance $
-//   • Variance %
-//   • Favourable / (Adverse)
-//   • YTD Variance
-//   • Variance Bridge
+// Dynamic title example
+Report Title = "Budget vs Actual Analysis — " & SELECTEDVALUE ( DimDate[Year], "All years" )

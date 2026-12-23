@@ -1,35 +1,20 @@
-// Cash Flow and Liquidity Analytics — DAX measure library
-// Paste into Power BI Desktop (Modeling > New measure) or TMDL. Table: FactData, Date: DimDate.
+// Cash Flow and Liquidity Analytics — tailored DAX (paste into FactCashFlow / _Measures table)
 
-Cash Inflow = SUM ( FactData[Cash Inflow] )
+Operating CF =
+    CALCULATE ( SUM ( FactCashFlow[CashFlow] ), FactCashFlow[CashCategory] = "Operating" )
+    // format: $#,##0.0,,"m"
 
-Cash Outflow = SUM ( FactData[Cash Outflow] )
+Free Cash Flow =
+    [Operating CF] + CALCULATE ( SUM ( FactCashFlow[CashFlow] ), FactCashFlow[CashCategory] = "Investing" )
+    // format: $#,##0.0,,"m"
 
-Closing Cash = SUM ( FactData[Closing Cash] )
+Liquidity Headroom =
+    SUM ( FactCashFlow[OpeningCash] ) + [Free Cash Flow]
+    // format: $#,##0.0,,"m"
 
-Cash Inflow PY = CALCULATE ( [Cash Inflow], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+Cash Conversion % =
+    DIVIDE ( [Free Cash Flow], [EBITDA Ref] )
+    // format: 0.0%
 
-Cash Inflow YoY % = DIVIDE ( [Cash Inflow] - [Cash Inflow PY], [Cash Inflow PY] )
-
-Cash Inflow YTD = TOTALYTD ( [Cash Inflow], DimDate[Date] )
-
-Cash Inflow Rolling 12M =
-    CALCULATE ( [Cash Inflow], DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -12, MONTH ) )
-
-Cash Inflow Share % = DIVIDE ( [Cash Inflow], CALCULATE ( [Cash Inflow], ALLSELECTED ( FactData[Cash Flow Category] ) ) )
-
-Selected Period Label =
-    FORMAT ( MIN ( DimDate[Date] ), "mmm yyyy" ) & " – " & FORMAT ( MAX ( DimDate[Date] ), "mmm yyyy" )
-
-Dynamic Title =
-    "Cash Flow and Liquidity Analytics | " & [Selected Period Label]
-
-RAG Status =
-    IF ( [Cash Inflow YoY %] >= 0.05, "🟢 On Track", IF ( [Cash Inflow YoY %] >= 0, "🟠 Watch", "🔴 Action" ) )
-
-// KPI measures showcased on the scorecard page:
-//   • Free Cash Flow
-//   • Cash Conversion %
-//   • Liquidity Headroom
-//   • Net Debt
-//   • 13-Week Forecast
+// Dynamic title example
+Report Title = "Cash Flow and Liquidity Analytics — " & SELECTEDVALUE ( DimDate[Year], "All years" )

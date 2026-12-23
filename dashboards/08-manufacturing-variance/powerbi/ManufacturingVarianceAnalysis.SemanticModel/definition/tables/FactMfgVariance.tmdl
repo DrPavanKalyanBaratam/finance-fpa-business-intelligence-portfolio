@@ -1,0 +1,58 @@
+table FactMfgVariance
+
+	column Date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Month
+
+	column YearMonth
+		dataType: string
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column Plant
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Plant
+
+	column VarianceType
+		dataType: string
+		summarizeBy: none
+		sourceColumn: VarianceType
+
+	column VarianceAmount
+		dataType: double
+		summarizeBy: none
+		sourceColumn: VarianceAmount
+
+	column StandardCost
+		dataType: double
+		summarizeBy: none
+		sourceColumn: StandardCost
+
+	measure 'Variance $' = SUM ( FactMfgVariance[VarianceAmount] )
+		formatString: $#,##0.0,,"m"
+
+	measure 'Variance % Standard' = DIVIDE ( [Variance $], SUM ( FactMfgVariance[StandardCost] ) )
+		formatString: 0.0%
+
+	measure 'Adverse Count' = COUNTROWS ( FILTER ( FactMfgVariance, FactMfgVariance[VarianceAmount] > 0 ) )
+		formatString: #,##0
+
+	measure 'Favourable %' = DIVIDE ( CALCULATE ( [Variance $], FactMfgVariance[VarianceAmount] < 0 ), [Variance $] )
+		formatString: 0.0%
+
+	partition FactMfgVariance = m
+		mode: import
+		source =
+			let Source = Csv.Document(File.Contents("..\\..\\data\\fact_data.csv"),[Delimiter=",", Encoding=65001]) in Table.PromoteHeaders(Source)

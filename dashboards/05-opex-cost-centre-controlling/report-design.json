@@ -1,0 +1,191 @@
+{
+  "dashboard": "OPEX and Cost Centre Controlling",
+  "grain": "Month x Cost Centre x Spend Category",
+  "factTable": "FactOpex",
+  "dimensions": [
+    "CostCentre",
+    "SpendCategory"
+  ],
+  "measures": [
+    "OPEX",
+    "Cost per FTE",
+    "Discretionary %",
+    "OPEX YoY %",
+    "Share of OPEX %"
+  ],
+  "pages": [
+    {
+      "page": "OPEX Overview",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Treemap cost centre x category",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Opex",
+            "HeadcountFTE"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "OPEX trend + budget line",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Opex",
+            "HeadcountFTE"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "KPI cards",
+          "x": 656,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Opex",
+            "HeadcountFTE"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Cost Centre",
+        "Spend Category"
+      ]
+    },
+    {
+      "page": "Cost Centre League",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Cost/FTE ranking",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Opex",
+            "HeadcountFTE"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Variance heatmap centre x month",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Opex",
+            "HeadcountFTE"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Cost Centre"
+      ]
+    },
+    {
+      "page": "Discretionary Spend",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Contractor/consulting trend",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Opex",
+            "HeadcountFTE"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Top vendors",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Opex",
+            "HeadcountFTE"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Approval exceptions",
+          "x": 656,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Opex",
+            "HeadcountFTE"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Cost Centre"
+      ]
+    },
+    {
+      "page": "Actions",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Savings tracker",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Opex",
+            "HeadcountFTE"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Run-rate vs target gauge",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Opex",
+            "HeadcountFTE"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Cost Centre"
+      ]
+    }
+  ],
+  "whatIfAndParameters": "Field parameter: Centre / Category / Vendor view.",
+  "drillthroughAndTooltips": "Drillthrough centre -> vendor lines; tooltip cost/FTE trend.",
+  "bookmarks": [
+    "Reset filters",
+    "Executive view",
+    "Detail view"
+  ],
+  "accessibility": "Alt text per visual; colour + label RAG (not colour alone); tab order left-to-right"
+}

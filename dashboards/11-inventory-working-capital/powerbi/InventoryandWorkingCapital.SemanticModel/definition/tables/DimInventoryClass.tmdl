@@ -1,0 +1,11 @@
+table DimInventoryClass
+
+	column InventoryClass
+		dataType: string
+		summarizeBy: none
+		sourceColumn: InventoryClass
+
+	partition DimInventoryClass = m
+		mode: import
+		source =
+			let Source = Csv.Document(File.Contents("..\\..\\data\\dim_inventoryclass.csv"),[Delimiter=",", Encoding=65001]) in Table.PromoteHeaders(Source)

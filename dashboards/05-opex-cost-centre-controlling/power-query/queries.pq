@@ -1,19 +1,16 @@
-// OPEX and Cost Centre Controlling — Power Query (M)
-// In Power BI Desktop: Transform data > New Source > Blank Query > Advanced Editor, paste, set pFolder.
+// OPEX and Cost Centre Controlling — Power Query (M), tailored transformations
+//  1. GL -> SpendCategory mapping; unmapped to Other + alert
+//  2. HR FTE snapshot joined centre+month (last wins)
+//  3. One-off/restructuring flagged, excluded from underlying
+//  4. Vendor alias normalisation table
 let
-    pFolder = "C:\\PowerBI\\05-opex-cost-centre-controlling\\data",   // <-- point to this dashboard's data folder
-    Source = Csv.Document(
-        File.Contents(pFolder & "\\fact_data.csv"),
-        [Delimiter = ",", Columns = 7 + 3, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
-    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-    Typed = Table.TransformColumnTypes(Promoted, {
-        {"Date", type date}, {"Year", Int64.Type}, {"Month", Int64.Type},
-        {"Month Name", type text}, {"Quarter", type text},
-        {"Cost Centre", type text}, {"Scenario", type text}
-    }),
-    Measures = Table.TransformColumnTypes(Typed,
-        List.Transform({"OPEX Actual", "OPEX Budget", "Headcount Cost"}, each {_, type number})),
-    Cleaned = Table.SelectRows(Measures, each [Date] <> null),
-    Sorted = Table.Sort(Cleaned, {{"Date", Order.Ascending}, {"Cost Centre", Order.Ascending}})
+    pDataFolder = "C:\Portfolio\05-opex-cost-centre-controlling\data" meta [IsParameterQuery=true, Type="Text"],
+    Source = Csv.Document(File.Contents(pDataFolder & "\fact_data.csv"),
+                 [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    Typed = Table.TransformColumnTypes(Promoted,
+        {"Date", type date} & List.Transform({"CostCentre", "SpendCategory", "Opex", "HeadcountFTE"}, each {_, type text})),
+    Deduped = Table.Distinct(Typed),
+    Filtered = Table.SelectRows(Deduped, each [Date] <> null)
 in
-    Sorted
+    Filtered

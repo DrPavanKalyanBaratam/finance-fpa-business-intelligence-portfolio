@@ -1,0 +1,165 @@
+{
+  "dashboard": "Enterprise KPI and Performance Scorecard",
+  "grain": "Month x Perspective x KPI",
+  "factTable": "FactKPIScorecard",
+  "dimensions": [
+    "Perspective",
+    "KPI"
+  ],
+  "measures": [
+    "KPI Attainment %",
+    "RAG",
+    "Overall Score",
+    "Red KPI Count"
+  ],
+  "pages": [
+    {
+      "page": "Scorecard",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "RAG scorecard matrix by perspective",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Actual",
+            "Target"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Overall score gauge",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Actual",
+            "Target"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Perspective",
+        "Quarter"
+      ]
+    },
+    {
+      "page": "KPI Trends",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Small-multiple KPI trends",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Actual",
+            "Target"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Target bands",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Actual",
+            "Target"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Perspective",
+        "Quarter"
+      ]
+    },
+    {
+      "page": "Accountability",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Owner league table",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Actual",
+            "Target"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Overdue actions",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Actual",
+            "Target"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Perspective",
+        "Quarter"
+      ]
+    },
+    {
+      "page": "Definitions",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "KPI dictionary",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Actual",
+            "Target"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Target-setting method",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Actual",
+            "Target"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Perspective",
+        "Quarter"
+      ]
+    }
+  ],
+  "whatIfAndParameters": "Bookmark: board view / executive view detail levels.",
+  "drillthroughAndTooltips": "Drillthrough KPI -> driver dashboard.",
+  "bookmarks": [
+    "Reset filters",
+    "Executive view",
+    "Detail view"
+  ],
+  "accessibility": "Alt text per visual; colour + label RAG (not colour alone); tab order left-to-right"
+}

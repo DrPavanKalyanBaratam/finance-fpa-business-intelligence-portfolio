@@ -1,7 +1,11 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
   "pageOrder": [
-    "overview"
+    "executive-overview",
+    "p-l-summary",
+    "business-unit-deep-dive",
+    "cash-outlook",
+    "appendix-definitions"
   ],
-  "activePageName": "overview"
+  "activePageName": "executive-overview"
 }

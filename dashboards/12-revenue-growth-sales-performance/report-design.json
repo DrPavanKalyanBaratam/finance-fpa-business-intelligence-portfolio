@@ -1,0 +1,193 @@
+{
+  "dashboard": "Revenue Growth & Sales Performance",
+  "grain": "Month x Region x Product Group x Channel",
+  "factTable": "FactSales",
+  "dimensions": [
+    "Region",
+    "ProductGroup",
+    "Channel"
+  ],
+  "measures": [
+    "Revenue",
+    "Growth YoY %",
+    "Target Achievement %",
+    "Price Realisation",
+    "Share %"
+  ],
+  "pages": [
+    {
+      "page": "Growth Overview",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Growth bridge PY->CY",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "VolumeUnits"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Monthly revenue + target line",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "VolumeUnits"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "KPI cards",
+          "x": 656,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "VolumeUnits"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Region",
+        "Product Group",
+        "Channel"
+      ]
+    },
+    {
+      "page": "Region & Channel",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Region ranking",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "VolumeUnits"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Channel mix donut",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "VolumeUnits"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Heatmap region x group",
+          "x": 656,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "VolumeUnits"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Region"
+      ]
+    },
+    {
+      "page": "Salesforce",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Territory league table",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "VolumeUnits"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Target achievement distribution",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "VolumeUnits"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Region"
+      ]
+    },
+    {
+      "page": "New Products",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Launch curve vs plan",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "VolumeUnits"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Contribution %",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "VolumeUnits"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Region"
+      ]
+    }
+  ],
+  "whatIfAndParameters": "Field parameter Region/Channel/Product view switch.",
+  "drillthroughAndTooltips": "Drillthrough region -> territory -> SKU.",
+  "bookmarks": [
+    "Reset filters",
+    "Executive view",
+    "Detail view"
+  ],
+  "accessibility": "Alt text per visual; colour + label RAG (not colour alone); tab order left-to-right"
+}

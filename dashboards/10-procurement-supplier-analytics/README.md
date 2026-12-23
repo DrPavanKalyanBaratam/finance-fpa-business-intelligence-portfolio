@@ -1,69 +1,69 @@
-# Procurement & Supplier Analytics
+# 10. Procurement & Supplier Analytics
 
-![Preview mock-up](preview.svg)
+![Procurement & Supplier Analytics preview](preview.svg)
 
-> Preview above is a generated mock-up from the synthetic data — not a Power BI screenshot.
+> Preview is a generated mock-up from the synthetic data — not a Power BI screenshot.
+> Layout, chart mix (scatter + ranking), schema and DAX are tailored to this dashboard.
 
-**Category:** B. Manufacturing and Operations · **Author:** Dr Pavan Kalyan Baratam · **Data:** synthetic, seeded, Jan 2024–Dec 2026 (216 rows)
+**Domain:** B. Manufacturing and Operations · **Author:** Dr Pavan Kalyan Baratam · **Data:** synthetic, seeded, Jan 2024–Dec 2026 (1,728 fact rows)
 
 ## Business question
-Where are savings, price inflation, concentration risk and supplier performance heading?
+Where does spend concentrate, are savings real, and which suppliers create risk?
 
-## KPIs
-- **Spend Under Management %**
-- **Savings %**
-- **Price Inflation %**
-- **Supplier OTIF %**
-- **Tail Spend %**
-
-## Report pages & visuals
-| Page | Visuals |
+## Headline KPIs (correctly formatted)
+| KPI | Value |
 |---|---|
-| Executive Overview | KPI cards with RAG, Spend trend (area), Category ranking (bar), insight text box |
-| Trend & Variance | YoY / budget variance waterfall, rolling-12M line, small multiples by Category |
-| Deep-Dive / Drivers | Driver decomposition tree, scatter (growth vs margin), heatmap Category × Quarter |
-| Detail & Drill-Through | Drill-through detail table, conditional formatting, export-ready matrix |
-
-## Slicers (dynamic)
-Year · Quarter · Category · Scenario — sync slicers across pages; use bookmarks for
-"Executive", "Variance" and "Detail" views and field parameters to switch measures.
+| Spend under mgmt | 82.0% |
+| Savings % | 5.8% |
+| Price inflation | 4.1% |
+| Suppliers >$1m | 14 |
 
 ## Data model
-- `data/fact_data.csv` — grain: Month × Category; measures: Spend, Savings, Purchase Orders
-- `data/dim_date.csv` — calendar table (mark as Date table in Power BI)
-- Star schema: `DimDate[Date]` 1→* `FactData[Date]`; hide raw measure columns, expose DAX measures only.
+- **Fact:** `FactProcurement` — grain: Month x Category x Supplier
+- **Dimensions:** Category (6), Supplier (8); DimDate (36 months)
+- **Measures/columns:** Spend, Savings, POCount
+- Files: `data/fact_data.csv`, `data/dim_date.csv`, `data/dim_*.csv`
 
-## DAX logic
-See [`dax/measures.dax`](dax/measures.dax): base measures, PY/YoY %, YTD, rolling 12M,
-share %, dynamic titles and RAG status. KPI-specific measures are listed at the end of the file.
+## Report pages (4)
+### 1. Spend Overview
+- Category spend treemap
+- Savings trend
+- KPI cards
+### 2. Supplier Risk
+- Scatter spend vs dependency
+- Single-source flags
+- Kraljic matrix
+### 3. Savings Pipeline
+- Savings waterfall negotiated->realised
+- Leakage table
+### 4. Compliance
+- PO compliance %
+- Maverick spend by plant
 
-## Power Query
-See [`power-query/queries.pq`](power-query/queries.pq): parameterised folder path, typed
-columns, null-date filter and sort. Set `pFolder` to this dashboard's `data` folder.
+**Slicers:** Year, Category, Supplier · **What-if/parameters:** What-if inflation pass-through on API basket.
+**Drillthrough/tooltips:** Drillthrough supplier -> PO lines; tooltip contract expiry. · **Bookmarks:** Reset filters / Executive view / Detail view
 
-## Theme
-[`theme/theme.json`](theme/theme.json) — shared "FP&A Executive Dark" theme
-(View → Themes → Browse for themes).
+## DAX measures (tailored — see `dax/measures.dax`)
+| Measure | Format |
+|---|---|
+| Spend | `$#,##0.0,,"m"` |
+| Savings % | `0.0%` |
+| Avg PO Value | `$#,##0` |
+| Top-5 Supplier Share % | `0.0%` |
 
-## How to open in Power BI Desktop
-1. Open Power BI Desktop → **Get data → Text/CSV** → load `data/fact_data.csv` and `data/dim_date.csv`
-   (or paste the Power Query M script via Transform data → Blank Query → Advanced Editor).
-2. Model view: relate `DimDate[Date]` → `FactData[Date]`; mark DimDate as the date table.
-3. Modeling → New measure: paste measures from `dax/measures.dax`.
-4. View → Themes → Browse: apply `theme/theme.json`.
-5. Build the four pages above, add slicers, then **File → Save As → .pbix**
-   (or Save As → Power BI Project (.pbip) for Git-friendly text format).
+## Power Query (see `power-query/queries.pq`)
+- Supplier master de-duplication via DUNS/alias table
+- Savings validated: baseline price x volume, finance sign-off flag
+- FX converted at PO-date rate
+- Category taxonomy mapping from UNSPSC
 
-> No binary `.pbix` is committed: it cannot be authored reliably outside Power BI Desktop.
-> This package is Power BI-ready; the flagship PBIP template in dashboard 01 shows the
-> project-folder structure. See [../../docs/how-to-open-in-power-bi.md](../../docs/how-to-open-in-power-bi.md).
+## Insights & actions
+- Top-5 suppliers = 48% spend; two single-source APIs.
+- Realised savings 71% of negotiated — leakage in packaging.
+- Maverick spend down to 6% after catalogue rollout.
 
-## Insights the dashboard surfaces
-- Trend inflection points and seasonality in Spend over 36 months.
-- Concentration: top Category share and long-tail contribution.
-- Variance drivers ranked by absolute impact, with RAG escalation for adverse moves.
-
-## Regenerate data
-```bash
-python3 ../../scripts/generate_synthetic_data.py
-```
+## Open in Power BI Desktop
+1. Open `powerbi/*.pbip` (PBIP/PBIR/TMDL project with 4 pages + tailored semantic model).
+2. Set the `pDataFolder` parameter to this dashboard's `data/` folder; Refresh.
+3. Apply `theme/theme.json`; build/adjust visuals per `report-design.json` (positions, fields, formatting).
+4. **File → Save As → .pbix** for a binary file. No .pbix is committed (Desktop-authored format).

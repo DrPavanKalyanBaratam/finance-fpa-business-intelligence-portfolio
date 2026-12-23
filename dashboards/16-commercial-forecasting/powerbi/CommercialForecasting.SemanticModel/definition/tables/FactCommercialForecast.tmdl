@@ -1,0 +1,68 @@
+table FactCommercialForecast
+
+	column Date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Month
+
+	column YearMonth
+		dataType: string
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column Region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Region
+
+	column ProductGroup
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ProductGroup
+
+	column Stage
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Stage
+
+	column PipelineValue
+		dataType: double
+		summarizeBy: none
+		sourceColumn: PipelineValue
+
+	column ForecastRevenue
+		dataType: double
+		summarizeBy: none
+		sourceColumn: ForecastRevenue
+
+	column ActualRevenue
+		dataType: double
+		summarizeBy: none
+		sourceColumn: ActualRevenue
+
+	measure 'Pipeline' = SUM ( FactCommercialForecast[PipelineValue] )
+		formatString: $#,##0.0,,"m"
+
+	measure 'Weighted Pipeline' = SUMX ( FactCommercialForecast, FactCommercialForecast[PipelineValue] * RELATED ( DimStage[WinProbability] ) )
+		formatString: $#,##0.0,,"m"
+
+	measure 'Coverage x' = DIVIDE ( [Weighted Pipeline], SUM ( FactCommercialForecast[ForecastRevenue] ) )
+		formatString: 0.00"x"
+
+	measure 'Forecast Accuracy %' = 1 - DIVIDE ( ABS ( SUM ( FactCommercialForecast[ForecastRevenue] ) - SUM ( FactCommercialForecast[ActualRevenue] ) ), SUM ( FactCommercialForecast[ActualRevenue] ) )
+		formatString: 0.0%
+
+	partition FactCommercialForecast = m
+		mode: import
+		source =
+			let Source = Csv.Document(File.Contents("..\\..\\data\\fact_data.csv"),[Delimiter=",", Encoding=65001]) in Table.PromoteHeaders(Source)

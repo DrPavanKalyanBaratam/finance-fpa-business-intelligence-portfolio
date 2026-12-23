@@ -1,0 +1,167 @@
+{
+  "dashboard": "Price-Volume-Mix Analysis",
+  "grain": "Month x Product Group x Region",
+  "factTable": "FactPVM",
+  "dimensions": [
+    "ProductGroup",
+    "Region"
+  ],
+  "measures": [
+    "Price Effect",
+    "Volume Effect",
+    "Mix Effect",
+    "Revenue CY",
+    "Revenue PY"
+  ],
+  "pages": [
+    {
+      "page": "PVM Bridge",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Waterfall PY->CY price/volume/mix/FX",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "RevenuePY",
+            "RevenueCY"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "KPI effect cards",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "RevenuePY",
+            "RevenueCY"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Product Group",
+        "Region"
+      ]
+    },
+    {
+      "page": "Product PVM",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Stacked effects by product group",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "RevenuePY",
+            "RevenueCY"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Margin PVM",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "RevenuePY",
+            "RevenueCY"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Product Group"
+      ]
+    },
+    {
+      "page": "Region PVM",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Heatmap region x effect",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "RevenuePY",
+            "RevenueCY"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Price elasticity scatter",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "RevenuePY",
+            "RevenueCY"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Product Group"
+      ]
+    },
+    {
+      "page": "Method & Checks",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Formula audit table",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "RevenuePY",
+            "RevenueCY"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Residual check = 0",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "RevenuePY",
+            "RevenueCY"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Product Group"
+      ]
+    }
+  ],
+  "whatIfAndParameters": "Toggle revenue PVM / gross-margin PVM (calculation group).",
+  "drillthroughAndTooltips": "Drillthrough product group -> SKU PVM.",
+  "bookmarks": [
+    "Reset filters",
+    "Executive view",
+    "Detail view"
+  ],
+  "accessibility": "Alt text per visual; colour + label RAG (not colour alone); tab order left-to-right"
+}

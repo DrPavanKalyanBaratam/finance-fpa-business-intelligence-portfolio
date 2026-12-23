@@ -1,69 +1,67 @@
-# Enterprise KPI and Performance Scorecard
+# 19. Enterprise KPI and Performance Scorecard
 
-![Preview mock-up](preview.svg)
+![Enterprise KPI and Performance Scorecard preview](preview.svg)
 
-> Preview above is a generated mock-up from the synthetic data — not a Power BI screenshot.
+> Preview is a generated mock-up from the synthetic data — not a Power BI screenshot.
+> Layout, chart mix (ragtable + gauges), schema and DAX are tailored to this dashboard.
 
-**Category:** D. Enterprise Analytics · **Author:** Dr Pavan Kalyan Baratam · **Data:** synthetic, seeded, Jan 2024–Dec 2026 (180 rows)
+**Domain:** D. Enterprise Analytics · **Author:** Dr Pavan Kalyan Baratam · **Data:** synthetic, seeded, Jan 2024–Dec 2026 (1,152 fact rows)
 
 ## Business question
-Are we on track against strategy across finance, customer, operations and people?
+Are we winning on the balanced scorecard — financial, customer, process, people — this quarter?
 
-## KPIs
-- **Overall Score**
-- **KPIs On Track %**
-- **Red KPIs**
-- **Trend Arrow**
-- **Pillar Ranking**
-
-## Report pages & visuals
-| Page | Visuals |
+## Headline KPIs (correctly formatted)
+| KPI | Value |
 |---|---|
-| Executive Overview | KPI cards with RAG, KPI Score trend (area), KPI Pillar ranking (bar), insight text box |
-| Trend & Variance | YoY / budget variance waterfall, rolling-12M line, small multiples by KPI Pillar |
-| Deep-Dive / Drivers | Driver decomposition tree, scatter (growth vs margin), heatmap KPI Pillar × Quarter |
-| Detail & Drill-Through | Drill-through detail table, conditional formatting, export-ready matrix |
-
-## Slicers (dynamic)
-Year · Quarter · KPI Pillar · Scenario — sync slicers across pages; use bookmarks for
-"Executive", "Variance" and "Detail" views and field parameters to switch measures.
+| Overall score | 82.4 |
+| KPIs on track | 75.0% |
+| Red KPIs | 2 |
+| Score change QoQ | +3.2 pp |
 
 ## Data model
-- `data/fact_data.csv` — grain: Month × KPI Pillar; measures: KPI Score, Target Score, Prior Score
-- `data/dim_date.csv` — calendar table (mark as Date table in Power BI)
-- Star schema: `DimDate[Date]` 1→* `FactData[Date]`; hide raw measure columns, expose DAX measures only.
+- **Fact:** `FactKPIScorecard` — grain: Month x Perspective x KPI
+- **Dimensions:** Perspective (4), KPI (8); DimDate (36 months)
+- **Measures/columns:** Actual, Target
+- Files: `data/fact_data.csv`, `data/dim_date.csv`, `data/dim_*.csv`
 
-## DAX logic
-See [`dax/measures.dax`](dax/measures.dax): base measures, PY/YoY %, YTD, rolling 12M,
-share %, dynamic titles and RAG status. KPI-specific measures are listed at the end of the file.
+## Report pages (4)
+### 1. Scorecard
+- RAG scorecard matrix by perspective
+- Overall score gauge
+### 2. KPI Trends
+- Small-multiple KPI trends
+- Target bands
+### 3. Accountability
+- Owner league table
+- Overdue actions
+### 4. Definitions
+- KPI dictionary
+- Target-setting method
 
-## Power Query
-See [`power-query/queries.pq`](power-query/queries.pq): parameterised folder path, typed
-columns, null-date filter and sort. Set `pFolder` to this dashboard's `data` folder.
+**Slicers:** Perspective, Quarter · **What-if/parameters:** Bookmark: board view / executive view detail levels.
+**Drillthrough/tooltips:** Drillthrough KPI -> driver dashboard. · **Bookmarks:** Reset filters / Executive view / Detail view
 
-## Theme
-[`theme/theme.json`](theme/theme.json) — shared "FP&A Executive Dark" theme
-(View → Themes → Browse for themes).
+## DAX measures (tailored — see `dax/measures.dax`)
+| Measure | Format |
+|---|---|
+| KPI Attainment % | `0.0%` |
+| RAG | `General` |
+| Overall Score | `0.0` |
+| Red KPI Count | `#,##0` |
 
-## How to open in Power BI Desktop
-1. Open Power BI Desktop → **Get data → Text/CSV** → load `data/fact_data.csv` and `data/dim_date.csv`
-   (or paste the Power Query M script via Transform data → Blank Query → Advanced Editor).
-2. Model view: relate `DimDate[Date]` → `FactData[Date]`; mark DimDate as the date table.
-3. Modeling → New measure: paste measures from `dax/measures.dax`.
-4. View → Themes → Browse: apply `theme/theme.json`.
-5. Build the four pages above, add slicers, then **File → Save As → .pbix**
-   (or Save As → Power BI Project (.pbip) for Git-friendly text format).
+## Power Query (see `power-query/queries.pq`)
+- KPI feeds harmonised to Actual/Target/Direction schema
+- Lower-is-better KPIs inverted via Direction flag
+- Weights table for overall score
+- Manual KPIs via governed Excel template
 
-> No binary `.pbix` is committed: it cannot be authored reliably outside Power BI Desktop.
-> This package is Power BI-ready; the flagship PBIP template in dashboard 01 shows the
-> project-folder structure. See [../../docs/how-to-open-in-power-bi.md](../../docs/how-to-open-in-power-bi.md).
+## Insights & actions
+- Overall 82.4, +3.2 QoQ; Process perspective lagging.
+- OTIF red 2 quarters — capacity, not demand, constrained.
+- Safety LTIFR best in 3 years.
 
-## Insights the dashboard surfaces
-- Trend inflection points and seasonality in KPI Score over 36 months.
-- Concentration: top KPI Pillar share and long-tail contribution.
-- Variance drivers ranked by absolute impact, with RAG escalation for adverse moves.
-
-## Regenerate data
-```bash
-python3 ../../scripts/generate_synthetic_data.py
-```
+## Open in Power BI Desktop
+1. Open `powerbi/*.pbip` (PBIP/PBIR/TMDL project with 4 pages + tailored semantic model).
+2. Set the `pDataFolder` parameter to this dashboard's `data/` folder; Refresh.
+3. Apply `theme/theme.json`; build/adjust visuals per `report-design.json` (positions, fields, formatting).
+4. **File → Save As → .pbix** for a binary file. No .pbix is committed (Desktop-authored format).

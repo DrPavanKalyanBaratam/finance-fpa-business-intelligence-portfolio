@@ -1,0 +1,167 @@
+{
+  "dashboard": "Customer and Product Profitability",
+  "grain": "Month x Customer Segment x Product Group",
+  "factTable": "FactProfitability",
+  "dimensions": [
+    "CustomerSegment",
+    "ProductGroup"
+  ],
+  "measures": [
+    "Net Profit",
+    "Net Margin %",
+    "CTS %",
+    "ABC Class",
+    "Cumulative Share %"
+  ],
+  "pages": [
+    {
+      "page": "Profitability Overview",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Scatter margin % vs revenue by segment",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "GrossProfit"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Whale curve cumulative profit",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "GrossProfit"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Customer Segment",
+        "Product Group"
+      ]
+    },
+    {
+      "page": "ABC Analysis",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "ABC class treemap",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "GrossProfit"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Tail SKU table",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "GrossProfit"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Customer Segment"
+      ]
+    },
+    {
+      "page": "Cost-to-Serve",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "CTS waterfall by segment",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "GrossProfit"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Delivery cost drivers",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "GrossProfit"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Customer Segment"
+      ]
+    },
+    {
+      "page": "Actions",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Price/terms renegotiation list",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "GrossProfit"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Delist candidates",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "GrossProfit"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Customer Segment"
+      ]
+    }
+  ],
+  "whatIfAndParameters": "What-if CTS allocation key sensitivity.",
+  "drillthroughAndTooltips": "Drillthrough segment -> customer -> SKU.",
+  "bookmarks": [
+    "Reset filters",
+    "Executive view",
+    "Detail view"
+  ],
+  "accessibility": "Alt text per visual; colour + label RAG (not colour alone); tab order left-to-right"
+}

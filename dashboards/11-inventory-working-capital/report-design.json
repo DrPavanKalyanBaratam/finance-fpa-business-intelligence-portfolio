@@ -1,0 +1,180 @@
+{
+  "dashboard": "Inventory and Working Capital",
+  "grain": "Month x Plant x Inventory Class",
+  "factTable": "FactWorkingCapital",
+  "dimensions": [
+    "Plant",
+    "InventoryClass"
+  ],
+  "measures": [
+    "Inventory",
+    "DIO",
+    "DSO",
+    "DPO",
+    "CCC",
+    "Obsolete %"
+  ],
+  "pages": [
+    {
+      "page": "Working Capital Overview",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "CCC bridge DIO+DSO-DPO",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "InventoryValue",
+            "Receivables"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "WC trend",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "InventoryValue",
+            "Receivables"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "KPI cards",
+          "x": 656,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "InventoryValue",
+            "Receivables"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Plant",
+        "Inventory Class"
+      ]
+    },
+    {
+      "page": "Inventory Ageing",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Ageing buckets stacked bar",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "InventoryValue",
+            "Receivables"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Slow-moving SKU table",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "InventoryValue",
+            "Receivables"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Plant"
+      ]
+    },
+    {
+      "page": "Plant Comparison",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "DIO by plant ranking",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "InventoryValue",
+            "Receivables"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Inventory turns",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "InventoryValue",
+            "Receivables"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Plant"
+      ]
+    },
+    {
+      "page": "Cash Release",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Scenario cash-release waterfall",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "InventoryValue",
+            "Receivables"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Provision adequacy",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "InventoryValue",
+            "Receivables"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Plant"
+      ]
+    }
+  ],
+  "whatIfAndParameters": "What-if DIO/DSO/DPO sliders -> cash release.",
+  "drillthroughAndTooltips": "Drillthrough class -> SKU ageing detail.",
+  "bookmarks": [
+    "Reset filters",
+    "Executive view",
+    "Detail view"
+  ],
+  "accessibility": "Alt text per visual; colour + label RAG (not colour alone); tab order left-to-right"
+}

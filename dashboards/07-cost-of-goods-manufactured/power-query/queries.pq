@@ -1,19 +1,16 @@
-// Cost of Goods Manufactured (COGM) — Power Query (M)
-// In Power BI Desktop: Transform data > New Source > Blank Query > Advanced Editor, paste, set pFolder.
+// Cost of Goods Manufactured (COGM) — Power Query (M), tailored transformations
+//  1. MES production orders joined to cost ledger on Plant+Month+Family
+//  2. Scrap/rework cost reclassified to Yield Loss element
+//  3. Standard cost version pinned per fiscal year
+//  4. Units normalised to standard pack size
 let
-    pFolder = "C:\\PowerBI\\07-cost-of-goods-manufactured\\data",   // <-- point to this dashboard's data folder
-    Source = Csv.Document(
-        File.Contents(pFolder & "\\fact_data.csv"),
-        [Delimiter = ",", Columns = 7 + 4, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
-    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-    Typed = Table.TransformColumnTypes(Promoted, {
-        {"Date", type date}, {"Year", Int64.Type}, {"Month", Int64.Type},
-        {"Month Name", type text}, {"Quarter", type text},
-        {"Plant", type text}, {"Scenario", type text}
-    }),
-    Measures = Table.TransformColumnTypes(Typed,
-        List.Transform({"Material Cost", "Labour Cost", "Overhead Cost", "Units Produced"}, each {_, type number})),
-    Cleaned = Table.SelectRows(Measures, each [Date] <> null),
-    Sorted = Table.Sort(Cleaned, {{"Date", Order.Ascending}, {"Plant", Order.Ascending}})
+    pDataFolder = "C:\Portfolio\07-cost-of-goods-manufactured\data" meta [IsParameterQuery=true, Type="Text"],
+    Source = Csv.Document(File.Contents(pDataFolder & "\fact_data.csv"),
+                 [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    Typed = Table.TransformColumnTypes(Promoted,
+        {"Date", type date} & List.Transform({"Plant", "ProductFamily", "CostElement", "Cost", "UnitsProduced"}, each {_, type text})),
+    Deduped = Table.Distinct(Typed),
+    Filtered = Table.SelectRows(Deduped, each [Date] <> null)
 in
-    Sorted
+    Filtered

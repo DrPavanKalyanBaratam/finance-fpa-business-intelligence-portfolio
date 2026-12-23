@@ -1,37 +1,24 @@
-// Long-Range Strategic Financial Planning — DAX measure library
-// Paste into Power BI Desktop (Modeling > New measure) or TMDL. Table: FactData, Date: DimDate.
+// Long-Range Strategic Financial Planning — tailored DAX (paste into FactLongRangePlan / _Measures table)
 
-Revenue = SUM ( FactData[Revenue] )
+Revenue CAGR % =
+    POWER ( DIVIDE ( CALCULATE ( SUM ( FactLongRangePlan[Revenue] ), FactLongRangePlan[Year] = 2030 ), CALCULATE ( SUM ( FactLongRangePlan[Revenue] ), FactLongRangePlan[Year] = 2026 ) ), 1 / 4 ) - 1
+    // format: 0.0%
 
-EBITDA = SUM ( FactData[EBITDA] )
+EBITDA Margin % =
+    DIVIDE ( SUM ( FactLongRangePlan[EBITDA] ), SUM ( FactLongRangePlan[Revenue] ) )
+    // format: 0.0%
 
-Capex = SUM ( FactData[Capex] )
+Cumulative FCF =
+    CALCULATE ( SUM ( FactLongRangePlan[FreeCashFlow] ), FILTER ( ALL ( FactLongRangePlan[Year] ), FactLongRangePlan[Year] <= MAX ( FactLongRangePlan[Year] ) ) )
+    // format: $#,##0,,"m"
 
-Free Cash Flow = SUM ( FactData[Free Cash Flow] )
+Net Debt / EBITDA =
+    DIVIDE ( SUM ( FactLongRangePlan[NetDebt] ), SUM ( FactLongRangePlan[EBITDA] ) )
+    // format: 0.00"x"
 
-Revenue PY = CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+Capex Intensity % =
+    DIVIDE ( SUM ( FactLongRangePlan[Capex] ), SUM ( FactLongRangePlan[Revenue] ) )
+    // format: 0.0%
 
-Revenue YoY % = DIVIDE ( [Revenue] - [Revenue PY], [Revenue PY] )
-
-Revenue YTD = TOTALYTD ( [Revenue], DimDate[Date] )
-
-Revenue Rolling 12M =
-    CALCULATE ( [Revenue], DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -12, MONTH ) )
-
-Revenue Share % = DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALLSELECTED ( FactData[Scenario] ) ) )
-
-Selected Period Label =
-    FORMAT ( MIN ( DimDate[Date] ), "mmm yyyy" ) & " – " & FORMAT ( MAX ( DimDate[Date] ), "mmm yyyy" )
-
-Dynamic Title =
-    "Long-Range Strategic Financial Planning | " & [Selected Period Label]
-
-RAG Status =
-    IF ( [Revenue YoY %] >= 0.05, "🟢 On Track", IF ( [Revenue YoY %] >= 0, "🟠 Watch", "🔴 Action" ) )
-
-// KPI measures showcased on the scorecard page:
-//   • Revenue CAGR %
-//   • EBITDA Margin %
-//   • Cumulative FCF
-//   • Net Debt / EBITDA
-//   • Scenario Spread
+// Dynamic title example
+Report Title = "Long-Range Strategic Financial Planning — " & SELECTEDVALUE ( DimDate[Year], "All years" )

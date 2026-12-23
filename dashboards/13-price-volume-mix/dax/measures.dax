@@ -1,35 +1,24 @@
-// Price-Volume-Mix Analysis — DAX measure library
-// Paste into Power BI Desktop (Modeling > New measure) or TMDL. Table: FactData, Date: DimDate.
+// Price-Volume-Mix Analysis — tailored DAX (paste into FactPVM / _Measures table)
 
-Revenue = SUM ( FactData[Revenue] )
+Price Effect =
+    SUMX ( FactPVM, ( DIVIDE ( FactPVM[RevenueCY], FactPVM[VolumeCY] ) - DIVIDE ( FactPVM[RevenuePY], FactPVM[VolumePY] ) ) * FactPVM[VolumeCY] )
+    // format: $#,##0.0,,"m"
 
-Units = SUM ( FactData[Units] )
+Volume Effect =
+    SUMX ( FactPVM, ( FactPVM[VolumeCY] - FactPVM[VolumePY] ) * DIVIDE ( FactPVM[RevenuePY], FactPVM[VolumePY] ) )
+    // format: $#,##0.0,,"m"
 
-Average Price = SUM ( FactData[Average Price] )
+Mix Effect =
+    [Revenue CY] - [Revenue PY] - [Price Effect] - [Volume Effect] - [FX Effect]
+    // format: $#,##0.0,,"m"
 
-Revenue PY = CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+Revenue CY =
+    SUM ( FactPVM[RevenueCY] )
+    // format: $#,##0.0,,"m"
 
-Revenue YoY % = DIVIDE ( [Revenue] - [Revenue PY], [Revenue PY] )
+Revenue PY =
+    SUM ( FactPVM[RevenuePY] )
+    // format: $#,##0.0,,"m"
 
-Revenue YTD = TOTALYTD ( [Revenue], DimDate[Date] )
-
-Revenue Rolling 12M =
-    CALCULATE ( [Revenue], DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -12, MONTH ) )
-
-Revenue Share % = DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALLSELECTED ( FactData[Product Family] ) ) )
-
-Selected Period Label =
-    FORMAT ( MIN ( DimDate[Date] ), "mmm yyyy" ) & " – " & FORMAT ( MAX ( DimDate[Date] ), "mmm yyyy" )
-
-Dynamic Title =
-    "Price-Volume-Mix Analysis | " & [Selected Period Label]
-
-RAG Status =
-    IF ( [Revenue YoY %] >= 0.05, "🟢 On Track", IF ( [Revenue YoY %] >= 0, "🟠 Watch", "🔴 Action" ) )
-
-// KPI measures showcased on the scorecard page:
-//   • Price Effect
-//   • Volume Effect
-//   • Mix Effect
-//   • FX Effect
-//   • Margin Impact
+// Dynamic title example
+Report Title = "Price-Volume-Mix Analysis — " & SELECTEDVALUE ( DimDate[Year], "All years" )

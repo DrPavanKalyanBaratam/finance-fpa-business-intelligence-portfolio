@@ -1,3 +1,3 @@
-# Flagship PBIP template
+# Executive Financial Performance — PBIP project
 
-Open `ExecutiveFinancialPerformance.pbip` in Power BI Desktop (PBIP/PBIR/TMDL text project format). Refresh against `../data`, design the pages per the dashboard README, apply `../theme/theme.json`, then **File → Save As → .pbix** if a binary file is needed. Desktop may normalise/upgrade project files on first save. No binary .pbix is fabricated or committed.
+Open `ExecutiveFinancialPerformance.pbip` in Power BI Desktop (PBIP/PBIR/TMDL). Pages (5): Executive Overview, P&L Summary, Business Unit Deep-Dive, Cash & Outlook, Appendix & Definitions. Visual layout/fields: `../report-design.json`. Apply `../theme/theme.json`, refresh against `../data`, then **File → Save As → .pbix**. Desktop may normalise project files on first save. No binary .pbix is fabricated.

@@ -1,16 +1,14 @@
-# Design system — FP&A Executive Dark
+# Design system
 
-| Token | Value | Use |
-|---|---|---|
-| Navy | `#0B1F3A` | Headers, titles, KPI values |
-| Teal | `#0FB5A8` | Primary series, positive emphasis |
-| Amber | `#F5B544` | Warning / forecast |
-| Coral | `#FF6B6B` | Adverse variance / alerts |
-| Slate | `#5B6B82` | Labels, axis text |
-| Palette | #0FB5A8, #2E7CF6, #F5B544, #FF6B6B, #8B5CF6, #22C55E | Categorical series (max 6) |
-
-- Font: Segoe UI / Segoe UI Semibold; page 1280×720 (16:9).
-- KPI cards: white, 10px radius, soft shadow, 6px accent bar, RAG delta.
-- Every page: title (dynamic DAX), period label, slicer rail, insight box.
-- Accessibility: colour + label for RAG (never colour alone), alt text on visuals.
-- Theme file: `assets/theme.json` (copied into each dashboard's `theme/`).
+- **Brand:** deep-navy canvas, white cards (14px radius), Segoe UI, accent per domain
+  (FP&A teal/blue/amber/violet, Manufacturing orange/green/cyan, Commercial pink/purple/sky,
+  Enterprise teal/sky/yellow/indigo) — cohesive portfolio, distinct dashboard identity.
+- **Layouts rotate 4 ways:** KPI-row + main/rail; KPI-row + wide main; left KPI rail;
+  2×2 grid — so no two consecutive dashboards look alike.
+- **Chart mix is domain-led:** waterfall bridges (budget/P&L/PVM/cash), fan chart (forecast),
+  scenario lines (long-range), treemap (OPEX/profit pool), heatmaps (variance/OEE/attrition),
+  scatter (supplier/profitability), gauges (OEE/scorecard), funnel (pipeline), pyramid
+  (workforce), Gantt (strategy), RAG table (scorecard), stacked unit-cost/ageing.
+- **KPI formatting rules:** % as %, currency as $m/$k, ratios as x, days as days, pp for
+  margin change — never raw sums labelled as %.
+- **Accessibility:** RAG always paired with label/value, alt text in design spec, tab order defined.

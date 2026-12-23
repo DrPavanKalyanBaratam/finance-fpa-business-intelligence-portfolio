@@ -1,0 +1,169 @@
+{
+  "dashboard": "Plant Productivity & Operational Efficiency",
+  "grain": "Day-aggregated Month x Plant x Line x Shift",
+  "factTable": "FactPlantOps",
+  "dimensions": [
+    "Plant",
+    "Line",
+    "Shift"
+  ],
+  "measures": [
+    "OEE %",
+    "Availability %",
+    "Downtime Hours",
+    "Throughput",
+    "OEE vs World Class"
+  ],
+  "pages": [
+    {
+      "page": "OEE Overview",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "OEE gauges by plant",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Availability",
+            "Performance"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Availability/Performance/Quality decomposition",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Availability",
+            "Performance"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Plant",
+        "Line",
+        "Shift",
+        "Month"
+      ]
+    },
+    {
+      "page": "Shift Heatmap",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Line x shift OEE heatmap",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Availability",
+            "Performance"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Downtime Pareto by reason",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Availability",
+            "Performance"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Plant",
+        "Line"
+      ]
+    },
+    {
+      "page": "Loss Analysis",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Six big losses waterfall",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Availability",
+            "Performance"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "MTBF/MTTR trend",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Availability",
+            "Performance"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Plant",
+        "Line"
+      ]
+    },
+    {
+      "page": "Capacity",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Utilisation vs rated capacity",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Availability",
+            "Performance"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Bottleneck line view",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Availability",
+            "Performance"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Plant",
+        "Line"
+      ]
+    }
+  ],
+  "whatIfAndParameters": "What-if OEE +5 pp -> extra throughput/capacity value.",
+  "drillthroughAndTooltips": "Drillthrough plant -> line -> downtime events.",
+  "bookmarks": [
+    "Reset filters",
+    "Executive view",
+    "Detail view"
+  ],
+  "accessibility": "Alt text per visual; colour + label RAG (not colour alone); tab order left-to-right"
+}

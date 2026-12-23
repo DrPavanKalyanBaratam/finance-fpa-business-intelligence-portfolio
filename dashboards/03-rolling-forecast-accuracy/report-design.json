@@ -1,0 +1,191 @@
+{
+  "dashboard": "Rolling Forecast & Forecast Accuracy",
+  "grain": "Forecast vintage x Target month x Business Unit x Horizon",
+  "factTable": "FactForecast",
+  "dimensions": [
+    "BusinessUnit",
+    "Horizon"
+  ],
+  "measures": [
+    "Abs % Error",
+    "MAPE %",
+    "Bias %",
+    "Accuracy Score",
+    "Forecast Value Add %"
+  ],
+  "pages": [
+    {
+      "page": "Accuracy Overview",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Fan chart actual vs forecast vintages",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "ForecastRevenue",
+            "ActualRevenue"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "MAPE by horizon bar",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "ForecastRevenue",
+            "ActualRevenue"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Bias gauge",
+          "x": 656,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "ForecastRevenue",
+            "ActualRevenue"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Business Unit",
+        "Horizon",
+        "Vintage"
+      ]
+    },
+    {
+      "page": "Horizon Analysis",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "MAPE heatmap BU x horizon",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "ForecastRevenue",
+            "ActualRevenue"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Error distribution histogram",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "ForecastRevenue",
+            "ActualRevenue"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Business Unit",
+        "Horizon"
+      ]
+    },
+    {
+      "page": "Bias & Behaviour",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Signed-error trend",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "ForecastRevenue",
+            "ActualRevenue"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Optimism scatter by BU",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "ForecastRevenue",
+            "ActualRevenue"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Business Unit",
+        "Horizon"
+      ]
+    },
+    {
+      "page": "Landing Zone",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Forecast vs budget bridge",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "ForecastRevenue",
+            "ActualRevenue"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Confidence band",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "ForecastRevenue",
+            "ActualRevenue"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Risk/opportunity register",
+          "x": 656,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "ForecastRevenue",
+            "ActualRevenue"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Business Unit",
+        "Horizon"
+      ]
+    }
+  ],
+  "whatIfAndParameters": "What-if bias-correction factor on current landing zone.",
+  "drillthroughAndTooltips": "Drillthrough BU -> vintage detail; tooltip: error by target month.",
+  "bookmarks": [
+    "Reset filters",
+    "Executive view",
+    "Detail view"
+  ],
+  "accessibility": "Alt text per visual; colour + label RAG (not colour alone); tab order left-to-right"
+}

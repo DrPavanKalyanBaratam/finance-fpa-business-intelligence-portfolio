@@ -1,0 +1,58 @@
+table FactKPIScorecard
+
+	column Date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Month
+
+	column YearMonth
+		dataType: string
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column Perspective
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Perspective
+
+	column KPI
+		dataType: string
+		summarizeBy: none
+		sourceColumn: KPI
+
+	column Actual
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Actual
+
+	column Target
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Target
+
+	measure 'KPI Attainment %' = DIVIDE ( SUM ( FactKPIScorecard[Actual] ), SUM ( FactKPIScorecard[Target] ) )
+		formatString: 0.0%
+
+	measure 'RAG' = SWITCH ( TRUE (), [KPI Attainment %] >= 1, "Green", [KPI Attainment %] >= 0.9, "Amber", "Red" )
+		formatString: General
+
+	measure 'Overall Score' = AVERAGEX ( VALUES ( FactKPIScorecard[KPI] ), MIN ( [KPI Attainment %], 1.1 ) ) * 100
+		formatString: 0.0
+
+	measure 'Red KPI Count' = COUNTROWS ( FILTER ( VALUES ( FactKPIScorecard[KPI] ), [RAG] = "Red" ) )
+		formatString: #,##0
+
+	partition FactKPIScorecard = m
+		mode: import
+		source =
+			let Source = Csv.Document(File.Contents("..\\..\\data\\fact_data.csv"),[Delimiter=",", Encoding=65001]) in Table.PromoteHeaders(Source)

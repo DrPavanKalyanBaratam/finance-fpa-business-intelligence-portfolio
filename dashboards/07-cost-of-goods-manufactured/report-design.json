@@ -1,0 +1,180 @@
+{
+  "dashboard": "Cost of Goods Manufactured (COGM)",
+  "grain": "Month x Plant x Product Family x Cost Element",
+  "factTable": "FactCOGM",
+  "dimensions": [
+    "Plant",
+    "ProductFamily",
+    "CostElement"
+  ],
+  "measures": [
+    "COGM",
+    "Units",
+    "COGM per Unit",
+    "Material %",
+    "Conversion Cost per Unit"
+  ],
+  "pages": [
+    {
+      "page": "Unit Cost Overview",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Stacked cost/unit by element",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Cost",
+            "UnitsProduced"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "COGM trend + standard line",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Cost",
+            "UnitsProduced"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "KPI cards",
+          "x": 656,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Cost",
+            "UnitsProduced"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Plant",
+        "Product Family"
+      ]
+    },
+    {
+      "page": "Plant Comparison",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Plant unit-cost ranking",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Cost",
+            "UnitsProduced"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Element mix 100% stacked",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Cost",
+            "UnitsProduced"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Plant"
+      ]
+    },
+    {
+      "page": "Material Drivers",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "API price index vs material cost",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Cost",
+            "UnitsProduced"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Yield loss table",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Cost",
+            "UnitsProduced"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Plant"
+      ]
+    },
+    {
+      "page": "Standard Costing",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Actual vs standard variance",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Cost",
+            "UnitsProduced"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Revaluation impact",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Cost",
+            "UnitsProduced"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Plant"
+      ]
+    }
+  ],
+  "whatIfAndParameters": "What-if API price +10% / energy tariff scenarios on unit cost.",
+  "drillthroughAndTooltips": "Drillthrough plant -> batch cost; tooltip yield %.",
+  "bookmarks": [
+    "Reset filters",
+    "Executive view",
+    "Detail view"
+  ],
+  "accessibility": "Alt text per visual; colour + label RAG (not colour alone); tab order left-to-right"
+}

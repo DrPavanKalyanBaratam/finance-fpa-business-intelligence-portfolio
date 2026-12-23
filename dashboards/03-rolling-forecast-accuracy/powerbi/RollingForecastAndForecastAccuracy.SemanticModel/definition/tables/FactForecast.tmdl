@@ -1,0 +1,66 @@
+table FactForecast
+
+	column Date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Month
+
+	column YearMonth
+		dataType: string
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column TargetMonth
+		dataType: string
+		summarizeBy: none
+		sourceColumn: TargetMonth
+
+	column BusinessUnit
+		dataType: string
+		summarizeBy: none
+		sourceColumn: BusinessUnit
+
+	column Horizon
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Horizon
+
+	column ForecastRevenue
+		dataType: double
+		summarizeBy: none
+		sourceColumn: ForecastRevenue
+
+	column ActualRevenue
+		dataType: double
+		summarizeBy: none
+		sourceColumn: ActualRevenue
+
+	measure 'Abs % Error' = DIVIDE ( ABS ( SUM ( FactForecast[ForecastRevenue] ) - SUM ( FactForecast[ActualRevenue] ) ), SUM ( FactForecast[ActualRevenue] ) )
+		formatString: 0.0%
+
+	measure 'MAPE %' = AVERAGEX ( VALUES ( FactForecast[TargetMonth] ), [Abs % Error] )
+		formatString: 0.0%
+
+	measure 'Bias %' = DIVIDE ( SUM ( FactForecast[ForecastRevenue] ) - SUM ( FactForecast[ActualRevenue] ), SUM ( FactForecast[ActualRevenue] ) )
+		formatString: 0.0%
+
+	measure 'Accuracy Score' = 1 - [MAPE %]
+		formatString: 0.0%
+
+	measure 'Forecast Value Add %' = DIVIDE ( CALCULATE ( [MAPE %], FactForecast[Horizon] = "12M" ) - [MAPE %], CALCULATE ( [MAPE %], FactForecast[Horizon] = "12M" ) )
+		formatString: 0.0%
+
+	partition FactForecast = m
+		mode: import
+		source =
+			let Source = Csv.Document(File.Contents("..\\..\\data\\fact_data.csv"),[Delimiter=",", Encoding=65001]) in Table.PromoteHeaders(Source)

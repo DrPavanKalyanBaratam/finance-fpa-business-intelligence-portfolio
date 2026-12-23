@@ -1,37 +1,20 @@
-// Strategy Execution and Management Reporting — DAX measure library
-// Paste into Power BI Desktop (Modeling > New measure) or TMDL. Table: FactData, Date: DimDate.
+// Strategy Execution and Management Reporting — tailored DAX (paste into FactStrategy / _Measures table)
 
-Benefits Realised = SUM ( FactData[Benefits Realised] )
+Benefits % Target =
+    DIVIDE ( SUM ( FactStrategy[BenefitsRealised] ), SUM ( FactStrategy[BenefitsTarget] ) )
+    // format: 0.0%
 
-Benefits Target = SUM ( FactData[Benefits Target] )
+Milestone % =
+    DIVIDE ( SUM ( FactStrategy[MilestonesDone] ), SUM ( FactStrategy[MilestonesDue] ) )
+    // format: 0.0%
 
-Milestones Complete = SUM ( FactData[Milestones Complete] )
+ROI x =
+    DIVIDE ( SUM ( FactStrategy[BenefitsRealised] ), SUM ( FactStrategy[Spend] ) )
+    // format: 0.00"x"
 
-Investment = SUM ( FactData[Investment] )
+Cumulative Benefits =
+    CALCULATE ( SUM ( FactStrategy[BenefitsRealised] ), FILTER ( ALL ( DimDate[Date] ), DimDate[Date] <= MAX ( DimDate[Date] ) ) )
+    // format: $#,##0.0,,"m"
 
-Benefits Realised PY = CALCULATE ( [Benefits Realised], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
-
-Benefits Realised YoY % = DIVIDE ( [Benefits Realised] - [Benefits Realised PY], [Benefits Realised PY] )
-
-Benefits Realised YTD = TOTALYTD ( [Benefits Realised], DimDate[Date] )
-
-Benefits Realised Rolling 12M =
-    CALCULATE ( [Benefits Realised], DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -12, MONTH ) )
-
-Benefits Realised Share % = DIVIDE ( [Benefits Realised], CALCULATE ( [Benefits Realised], ALLSELECTED ( FactData[Strategic Initiative] ) ) )
-
-Selected Period Label =
-    FORMAT ( MIN ( DimDate[Date] ), "mmm yyyy" ) & " – " & FORMAT ( MAX ( DimDate[Date] ), "mmm yyyy" )
-
-Dynamic Title =
-    "Strategy Execution and Management Reporting | " & [Selected Period Label]
-
-RAG Status =
-    IF ( [Benefits Realised YoY %] >= 0.05, "🟢 On Track", IF ( [Benefits Realised YoY %] >= 0, "🟠 Watch", "🔴 Action" ) )
-
-// KPI measures showcased on the scorecard page:
-//   • Benefits vs Target %
-//   • Milestone Completion %
-//   • ROI
-//   • At-Risk Initiatives
-//   • Value Leakage
+// Dynamic title example
+Report Title = "Strategy Execution and Management Reporting — " & SELECTEDVALUE ( DimDate[Year], "All years" )

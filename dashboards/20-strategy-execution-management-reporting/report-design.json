@@ -1,0 +1,178 @@
+{
+  "dashboard": "Strategy Execution and Management Reporting",
+  "grain": "Month x Initiative x Workstream",
+  "factTable": "FactStrategy",
+  "dimensions": [
+    "Initiative",
+    "Workstream"
+  ],
+  "measures": [
+    "Benefits % Target",
+    "Milestone %",
+    "ROI x",
+    "Cumulative Benefits"
+  ],
+  "pages": [
+    {
+      "page": "Strategy Overview",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Initiative Gantt timeline",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "BenefitsRealised",
+            "BenefitsTarget"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Benefits vs target bars",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "BenefitsRealised",
+            "BenefitsTarget"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "KPI cards",
+          "x": 656,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "BenefitsRealised",
+            "BenefitsTarget"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Initiative",
+        "Workstream",
+        "Quarter"
+      ]
+    },
+    {
+      "page": "Benefits Realisation",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Cumulative benefits S-curve",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "BenefitsRealised",
+            "BenefitsTarget"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Benefits waterfall",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "BenefitsRealised",
+            "BenefitsTarget"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Initiative",
+        "Workstream"
+      ]
+    },
+    {
+      "page": "Delivery Health",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "RAG by initiative/workstream",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "BenefitsRealised",
+            "BenefitsTarget"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Dependency map table",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "BenefitsRealised",
+            "BenefitsTarget"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Initiative",
+        "Workstream"
+      ]
+    },
+    {
+      "page": "Management Report",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "One-page exec summary layout",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "BenefitsRealised",
+            "BenefitsTarget"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Decisions required",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "BenefitsRealised",
+            "BenefitsTarget"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Initiative",
+        "Workstream"
+      ]
+    }
+  ],
+  "whatIfAndParameters": "Bookmark: steering-group / board reporting views.",
+  "drillthroughAndTooltips": "Drillthrough initiative -> workstream milestones.",
+  "bookmarks": [
+    "Reset filters",
+    "Executive view",
+    "Detail view"
+  ],
+  "accessibility": "Alt text per visual; colour + label RAG (not colour alone); tab order left-to-right"
+}

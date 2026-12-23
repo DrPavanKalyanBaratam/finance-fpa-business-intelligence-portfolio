@@ -1,38 +1,38 @@
 {
-  "name": "FP&A Executive Dark",
+  "name": "Manufacturing Variance Analysis \u2014 Portfolio Theme",
   "dataColors": [
-    "#0FB5A8",
-    "#2E7CF6",
-    "#F5B544",
-    "#FF6B6B",
-    "#8B5CF6",
-    "#22C55E",
-    "#0B1F3A",
-    "#5B6B82"
+    "#EAB308",
+    "#F97316",
+    "#38BDF8",
+    "#A3E635",
+    "#FACC15",
+    "#FB7185",
+    "#818CF8",
+    "#2DD4BF",
+    "#F97316",
+    "#E879F9"
   ],
   "background": "#FFFFFF",
-  "foreground": "#0B1F3A",
-  "tableAccent": "#0FB5A8",
+  "foreground": "#12233F",
+  "tableAccent": "#EAB308",
+  "good": "#22C55E",
+  "neutral": "#F59E0B",
+  "bad": "#EF4444",
   "textClasses": {
     "title": {
       "fontFace": "Segoe UI Semibold",
       "fontSize": 16,
-      "color": "#0B1F3A"
-    },
-    "header": {
-      "fontFace": "Segoe UI Semibold",
-      "fontSize": 11,
-      "color": "#FFFFFF"
+      "color": "#12233F"
     },
     "label": {
       "fontFace": "Segoe UI",
-      "fontSize": 10,
-      "color": "#5B6B82"
+      "fontSize": 11,
+      "color": "#334155"
     },
     "callout": {
       "fontFace": "Segoe UI Semibold",
-      "fontSize": 28,
-      "color": "#0B1F3A"
+      "fontSize": 30,
+      "color": "#12233F"
     }
   },
   "visualStyles": {
@@ -45,8 +45,7 @@
               "solid": {
                 "color": "#FFFFFF"
               }
-            },
-            "transparency": 0
+            }
           }
         ],
         "border": [
@@ -54,82 +53,17 @@
             "show": true,
             "color": {
               "solid": {
-                "color": "#E3E9F2"
+                "color": "#E5EAF2"
               }
             },
-            "radius": 10
-          }
-        ],
-        "dropShadow": [
-          {
-            "show": true,
-            "color": {
-              "solid": {
-                "color": "#0B1F3A"
-              }
-            },
-            "transparency": 88
+            "radius": 12
           }
         ],
         "title": [
           {
             "show": true,
-            "fontColor": {
-              "solid": {
-                "color": "#0B1F3A"
-              }
-            },
-            "fontSize": 12,
-            "fontFamily": "Segoe UI Semibold"
-          }
-        ]
-      }
-    },
-    "card": {
-      "*": {
-        "labels": [
-          {
-            "color": {
-              "solid": {
-                "color": "#0B1F3A"
-              }
-            },
-            "fontSize": 26,
-            "fontFamily": "Segoe UI Semibold"
-          }
-        ],
-        "categoryLabels": [
-          {
-            "color": {
-              "solid": {
-                "color": "#5B6B82"
-              }
-            },
-            "fontSize": 10
-          }
-        ]
-      }
-    },
-    "slicer": {
-      "*": {
-        "header": [
-          {
-            "fontColor": {
-              "solid": {
-                "color": "#0B1F3A"
-              }
-            },
-            "fontSize": 11
-          }
-        ],
-        "items": [
-          {
-            "fontColor": {
-              "solid": {
-                "color": "#5B6B82"
-              }
-            },
-            "fontSize": 10
+            "fontSize": 13,
+            "fontFace": "Segoe UI Semibold"
           }
         ]
       }

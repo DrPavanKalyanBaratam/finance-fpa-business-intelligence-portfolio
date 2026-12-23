@@ -1,0 +1,71 @@
+table FactPVM
+
+	column Date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Month
+
+	column YearMonth
+		dataType: string
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column ProductGroup
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ProductGroup
+
+	column Region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Region
+
+	column RevenuePY
+		dataType: double
+		summarizeBy: none
+		sourceColumn: RevenuePY
+
+	column RevenueCY
+		dataType: double
+		summarizeBy: none
+		sourceColumn: RevenueCY
+
+	column VolumePY
+		dataType: double
+		summarizeBy: none
+		sourceColumn: VolumePY
+
+	column VolumeCY
+		dataType: double
+		summarizeBy: none
+		sourceColumn: VolumeCY
+
+	measure 'Price Effect' = SUMX ( FactPVM, ( DIVIDE ( FactPVM[RevenueCY], FactPVM[VolumeCY] ) - DIVIDE ( FactPVM[RevenuePY], FactPVM[VolumePY] ) ) * FactPVM[VolumeCY] )
+		formatString: $#,##0.0,,"m"
+
+	measure 'Volume Effect' = SUMX ( FactPVM, ( FactPVM[VolumeCY] - FactPVM[VolumePY] ) * DIVIDE ( FactPVM[RevenuePY], FactPVM[VolumePY] ) )
+		formatString: $#,##0.0,,"m"
+
+	measure 'Mix Effect' = [Revenue CY] - [Revenue PY] - [Price Effect] - [Volume Effect] - [FX Effect]
+		formatString: $#,##0.0,,"m"
+
+	measure 'Revenue CY' = SUM ( FactPVM[RevenueCY] )
+		formatString: $#,##0.0,,"m"
+
+	measure 'Revenue PY' = SUM ( FactPVM[RevenuePY] )
+		formatString: $#,##0.0,,"m"
+
+	partition FactPVM = m
+		mode: import
+		source =
+			let Source = Csv.Document(File.Contents("..\\..\\data\\fact_data.csv"),[Delimiter=",", Encoding=65001]) in Table.PromoteHeaders(Source)

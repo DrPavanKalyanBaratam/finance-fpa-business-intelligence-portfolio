@@ -1,0 +1,8 @@
+SpendCategory,SpendCategoryKey
+People,1
+Contractors,2
+Software,3
+Travel,4
+Consulting,5
+Facilities,6
+Other,7

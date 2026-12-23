@@ -1,0 +1,3 @@
+relationship FactBudgetActual_Date
+	fromColumn: FactBudgetActual.Date
+	toColumn: DimDate.Date

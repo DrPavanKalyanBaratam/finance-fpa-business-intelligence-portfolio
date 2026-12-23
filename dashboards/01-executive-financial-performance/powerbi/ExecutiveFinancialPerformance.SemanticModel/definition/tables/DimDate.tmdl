@@ -11,6 +11,11 @@ table DimDate
 		summarizeBy: none
 		sourceColumn: Year
 
+	column YearMonth
+		dataType: string
+		summarizeBy: none
+		sourceColumn: YearMonth
+
 	partition DimDate = m
 		mode: import
 		source =

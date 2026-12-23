@@ -1,0 +1,3 @@
+relationship FactRegional_Date
+	fromColumn: FactRegional.Date
+	toColumn: DimDate.Date

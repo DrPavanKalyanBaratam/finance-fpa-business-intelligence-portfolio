@@ -1,0 +1,170 @@
+{
+  "dashboard": "Profit & Loss Deep-Dive Analytics",
+  "grain": "Month x Business Unit x PL Line",
+  "factTable": "FactPL",
+  "dimensions": [
+    "BusinessUnit",
+    "PLLine"
+  ],
+  "measures": [
+    "PL Amount",
+    "Gross Margin %",
+    "EBIT Margin %",
+    "Common Size %",
+    "Margin pp Change"
+  ],
+  "pages": [
+    {
+      "page": "Margin Overview",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "P&L waterfall Revenue->Net Income",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Amount"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Margin % trend",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Amount"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "KPI cards",
+          "x": 656,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Amount"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Quarter",
+        "Business Unit"
+      ]
+    },
+    {
+      "page": "Margin Bridge",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "YoY bridge price/volume/cost/FX",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Amount"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "BU margin ranking",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Amount"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Quarter"
+      ]
+    },
+    {
+      "page": "Line-Item Analysis",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Common-size P&L matrix",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Amount"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "SG&A ratio trend",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Amount"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Quarter"
+      ]
+    },
+    {
+      "page": "Profitability Pools",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "BU x product-group heatmap",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Amount"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Loss pockets table",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Amount"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Quarter"
+      ]
+    }
+  ],
+  "whatIfAndParameters": "Calculation group: Reported / Constant FX / Underlying.",
+  "drillthroughAndTooltips": "Drillthrough PL line -> BU split; tooltip common-size %.",
+  "bookmarks": [
+    "Reset filters",
+    "Executive view",
+    "Detail view"
+  ],
+  "accessibility": "Alt text per visual; colour + label RAG (not colour alone); tab order left-to-right"
+}

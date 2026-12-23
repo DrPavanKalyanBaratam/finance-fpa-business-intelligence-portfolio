@@ -1,0 +1,3 @@
+relationship FactProfitability_Date
+	fromColumn: FactProfitability.Date
+	toColumn: DimDate.Date

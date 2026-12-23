@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "spend-overview",
+    "supplier-risk",
+    "savings-pipeline",
+    "compliance"
+  ],
+  "activePageName": "spend-overview"
+}

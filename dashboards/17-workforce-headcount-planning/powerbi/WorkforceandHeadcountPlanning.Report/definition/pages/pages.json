@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "workforce-overview",
+    "attrition",
+    "cost-productivity",
+    "hiring-plan"
+  ],
+  "activePageName": "workforce-overview"
+}

@@ -1,0 +1,3 @@
+relationship FactForecast_Date
+	fromColumn: FactForecast.Date
+	toColumn: DimDate.Date

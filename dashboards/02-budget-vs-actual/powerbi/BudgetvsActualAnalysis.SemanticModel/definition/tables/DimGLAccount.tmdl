@@ -1,0 +1,11 @@
+table DimGLAccount
+
+	column GLAccount
+		dataType: string
+		summarizeBy: none
+		sourceColumn: GLAccount
+
+	partition DimGLAccount = m
+		mode: import
+		source =
+			let Source = Csv.Document(File.Contents("..\\..\\data\\dim_glaccount.csv"),[Delimiter=",", Encoding=65001]) in Table.PromoteHeaders(Source)

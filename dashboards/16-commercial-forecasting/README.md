@@ -1,69 +1,67 @@
-# Commercial Forecasting
+# 16. Commercial Forecasting
 
-![Preview mock-up](preview.svg)
+![Commercial Forecasting preview](preview.svg)
 
-> Preview above is a generated mock-up from the synthetic data — not a Power BI screenshot.
+> Preview is a generated mock-up from the synthetic data — not a Power BI screenshot.
+> Layout, chart mix (funnel + trend), schema and DAX are tailored to this dashboard.
 
-**Category:** C. Commercial Analytics · **Author:** Dr Pavan Kalyan Baratam · **Data:** synthetic, seeded, Jan 2024–Dec 2026 (180 rows)
+**Domain:** C. Commercial Analytics · **Author:** Dr Pavan Kalyan Baratam · **Data:** synthetic, seeded, Jan 2024–Dec 2026 (2,592 fact rows)
 
 ## Business question
-What will demand, revenue and margin look like next quarter — with what confidence?
+Will pipeline and demand signals deliver the commercial forecast, by region/product?
 
-## KPIs
-- **Forecast Accuracy %**
-- **Pipeline Coverage**
-- **Demand Signal**
-- **Confidence Interval**
-- **Risk / Opportunity**
-
-## Report pages & visuals
-| Page | Visuals |
+## Headline KPIs (correctly formatted)
+| KPI | Value |
 |---|---|
-| Executive Overview | KPI cards with RAG, Forecast Revenue trend (area), Channel ranking (bar), insight text box |
-| Trend & Variance | YoY / budget variance waterfall, rolling-12M line, small multiples by Channel |
-| Deep-Dive / Drivers | Driver decomposition tree, scatter (growth vs margin), heatmap Channel × Quarter |
-| Detail & Drill-Through | Drill-through detail table, conditional formatting, export-ready matrix |
-
-## Slicers (dynamic)
-Year · Quarter · Channel · Scenario — sync slicers across pages; use bookmarks for
-"Executive", "Variance" and "Detail" views and field parameters to switch measures.
+| Forecast accuracy | 93.0% |
+| Pipeline coverage | 2.80x |
+| Win rate | 34.0% |
+| Demand signal index | 108.4 |
 
 ## Data model
-- `data/fact_data.csv` — grain: Month × Channel; measures: Forecast Revenue, Actual Revenue, Pipeline Value
-- `data/dim_date.csv` — calendar table (mark as Date table in Power BI)
-- Star schema: `DimDate[Date]` 1→* `FactData[Date]`; hide raw measure columns, expose DAX measures only.
+- **Fact:** `FactCommercialForecast` — grain: Month x Region x Product Group x Stage
+- **Dimensions:** Region (5), ProductGroup (4), Stage (5); DimDate (36 months)
+- **Measures/columns:** PipelineValue, ForecastRevenue, ActualRevenue
+- Files: `data/fact_data.csv`, `data/dim_date.csv`, `data/dim_*.csv`
 
-## DAX logic
-See [`dax/measures.dax`](dax/measures.dax): base measures, PY/YoY %, YTD, rolling 12M,
-share %, dynamic titles and RAG status. KPI-specific measures are listed at the end of the file.
+## Report pages (4)
+### 1. Forecast Overview
+- Pipeline funnel by stage
+- Forecast vs actual trend
+### 2. Coverage
+- Coverage by region bar
+- Gap-to-target waterfall
+### 3. Conversion
+- Stage conversion rates
+- Cycle-time trend
+### 4. Demand Signals
+- Search/prescription index vs sales
+- Leading-indicator scatter
 
-## Power Query
-See [`power-query/queries.pq`](power-query/queries.pq): parameterised folder path, typed
-columns, null-date filter and sort. Set `pFolder` to this dashboard's `data` folder.
+**Slicers:** Region, Product Group, Stage · **What-if/parameters:** What-if win-rate +/-10 pp on weighted pipeline.
+**Drillthrough/tooltips:** Drillthrough region -> opportunity list. · **Bookmarks:** Reset filters / Executive view / Detail view
 
-## Theme
-[`theme/theme.json`](theme/theme.json) — shared "FP&A Executive Dark" theme
-(View → Themes → Browse for themes).
+## DAX measures (tailored — see `dax/measures.dax`)
+| Measure | Format |
+|---|---|
+| Pipeline | `$#,##0.0,,"m"` |
+| Weighted Pipeline | `$#,##0.0,,"m"` |
+| Coverage x | `0.00"x"` |
+| Forecast Accuracy % | `0.0%` |
 
-## How to open in Power BI Desktop
-1. Open Power BI Desktop → **Get data → Text/CSV** → load `data/fact_data.csv` and `data/dim_date.csv`
-   (or paste the Power Query M script via Transform data → Blank Query → Advanced Editor).
-2. Model view: relate `DimDate[Date]` → `FactData[Date]`; mark DimDate as the date table.
-3. Modeling → New measure: paste measures from `dax/measures.dax`.
-4. View → Themes → Browse: apply `theme/theme.json`.
-5. Build the four pages above, add slicers, then **File → Save As → .pbix**
-   (or Save As → Power BI Project (.pbip) for Git-friendly text format).
+## Power Query (see `power-query/queries.pq`)
+- CRM stage history snapshotted weekly
+- Win probability by stage from trailing-12M conversion
+- De-duplicate opportunities across regions
+- Demand index normalised to base=100
 
-> No binary `.pbix` is committed: it cannot be authored reliably outside Power BI Desktop.
-> This package is Power BI-ready; the flagship PBIP template in dashboard 01 shows the
-> project-folder structure. See [../../docs/how-to-open-in-power-bi.md](../../docs/how-to-open-in-power-bi.md).
+## Insights & actions
+- Coverage 2.8x overall, West only 1.6x — risk to quarter.
+- Negotiation-stage slippage up 9 days.
+- Demand index leads sales by ~6 weeks in diabetes.
 
-## Insights the dashboard surfaces
-- Trend inflection points and seasonality in Forecast Revenue over 36 months.
-- Concentration: top Channel share and long-tail contribution.
-- Variance drivers ranked by absolute impact, with RAG escalation for adverse moves.
-
-## Regenerate data
-```bash
-python3 ../../scripts/generate_synthetic_data.py
-```
+## Open in Power BI Desktop
+1. Open `powerbi/*.pbip` (PBIP/PBIR/TMDL project with 4 pages + tailored semantic model).
+2. Set the `pDataFolder` parameter to this dashboard's `data/` folder; Refresh.
+3. Apply `theme/theme.json`; build/adjust visuals per `report-design.json` (positions, fields, formatting).
+4. **File → Save As → .pbix** for a binary file. No .pbix is committed (Desktop-authored format).

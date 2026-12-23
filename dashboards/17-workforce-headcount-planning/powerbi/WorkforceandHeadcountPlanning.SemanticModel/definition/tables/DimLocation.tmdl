@@ -1,0 +1,11 @@
+table DimLocation
+
+	column Location
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Location
+
+	partition DimLocation = m
+		mode: import
+		source =
+			let Source = Csv.Document(File.Contents("..\\..\\data\\dim_location.csv"),[Delimiter=",", Encoding=65001]) in Table.PromoteHeaders(Source)

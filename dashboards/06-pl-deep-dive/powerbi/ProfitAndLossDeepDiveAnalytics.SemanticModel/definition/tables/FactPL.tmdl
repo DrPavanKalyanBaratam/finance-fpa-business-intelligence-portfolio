@@ -1,0 +1,56 @@
+table FactPL
+
+	column Date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Month
+
+	column YearMonth
+		dataType: string
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column BusinessUnit
+		dataType: string
+		summarizeBy: none
+		sourceColumn: BusinessUnit
+
+	column PLLine
+		dataType: string
+		summarizeBy: none
+		sourceColumn: PLLine
+
+	column Amount
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Amount
+
+	measure 'PL Amount' = SUM ( FactPL[Amount] )
+		formatString: $#,##0.0,,"m"
+
+	measure 'Gross Margin %' = DIVIDE ( CALCULATE ( [PL Amount], FactPL[PLLine] = "Gross Profit" ), CALCULATE ( [PL Amount], FactPL[PLLine] = "Revenue" ) )
+		formatString: 0.0%
+
+	measure 'EBIT Margin %' = DIVIDE ( CALCULATE ( [PL Amount], FactPL[PLLine] = "EBIT" ), CALCULATE ( [PL Amount], FactPL[PLLine] = "Revenue" ) )
+		formatString: 0.0%
+
+	measure 'Common Size %' = DIVIDE ( [PL Amount], CALCULATE ( [PL Amount], FactPL[PLLine] = "Revenue", ALL ( FactPL[PLLine] ) ) )
+		formatString: 0.0%
+
+	measure 'Margin pp Change' = ( [Gross Margin %] - CALCULATE ( [Gross Margin %], SAMEPERIODLASTYEAR ( DimDate[Date] ) ) ) * 100
+		formatString: 0.0" pp"
+
+	partition FactPL = m
+		mode: import
+		source =
+			let Source = Csv.Document(File.Contents("..\\..\\data\\fact_data.csv"),[Delimiter=",", Encoding=65001]) in Table.PromoteHeaders(Source)

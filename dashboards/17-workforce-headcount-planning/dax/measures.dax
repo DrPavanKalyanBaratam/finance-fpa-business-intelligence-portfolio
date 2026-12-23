@@ -1,37 +1,24 @@
-// Workforce and Headcount Planning — DAX measure library
-// Paste into Power BI Desktop (Modeling > New measure) or TMDL. Table: FactData, Date: DimDate.
+// Workforce and Headcount Planning — tailored DAX (paste into FactWorkforce / _Measures table)
 
-Headcount = SUM ( FactData[Headcount] )
+Headcount =
+    AVERAGE ( FactWorkforce[Headcount] )
+    // format: #,##0
 
-Payroll Cost = SUM ( FactData[Payroll Cost] )
+HC vs Plan % =
+    DIVIDE ( [Headcount], AVERAGE ( FactWorkforce[PlannedHC] ) )
+    // format: 0.0%
 
-Open Roles = SUM ( FactData[Open Roles] )
+Attrition % =
+    DIVIDE ( SUM ( FactWorkforce[Leavers] ) * 12, [Headcount] * DISTINCTCOUNT ( DimDate[YearMonth] ) )
+    // format: 0.0%
 
-Attrition = SUM ( FactData[Attrition] )
+Cost per FTE =
+    DIVIDE ( SUM ( FactWorkforce[PeopleCost] ) * 1000000, [Headcount] )
+    // format: $#,##0
 
-Headcount PY = CALCULATE ( [Headcount], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+Net Movement =
+    SUM ( FactWorkforce[Joiners] ) - SUM ( FactWorkforce[Leavers] )
+    // format: #,##0
 
-Headcount YoY % = DIVIDE ( [Headcount] - [Headcount PY], [Headcount PY] )
-
-Headcount YTD = TOTALYTD ( [Headcount], DimDate[Date] )
-
-Headcount Rolling 12M =
-    CALCULATE ( [Headcount], DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -12, MONTH ) )
-
-Headcount Share % = DIVIDE ( [Headcount], CALCULATE ( [Headcount], ALLSELECTED ( FactData[Function] ) ) )
-
-Selected Period Label =
-    FORMAT ( MIN ( DimDate[Date] ), "mmm yyyy" ) & " – " & FORMAT ( MAX ( DimDate[Date] ), "mmm yyyy" )
-
-Dynamic Title =
-    "Workforce and Headcount Planning | " & [Selected Period Label]
-
-RAG Status =
-    IF ( [Headcount YoY %] >= 0.05, "🟢 On Track", IF ( [Headcount YoY %] >= 0, "🟠 Watch", "🔴 Action" ) )
-
-// KPI measures showcased on the scorecard page:
-//   • Headcount vs Plan
-//   • Cost per FTE
-//   • Attrition %
-//   • Vacancy Rate %
-//   • Span of Control
+// Dynamic title example
+Report Title = "Workforce and Headcount Planning — " & SELECTEDVALUE ( DimDate[Year], "All years" )

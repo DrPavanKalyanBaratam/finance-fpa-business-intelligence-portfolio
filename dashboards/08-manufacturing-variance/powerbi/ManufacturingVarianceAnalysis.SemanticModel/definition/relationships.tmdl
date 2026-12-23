@@ -1,0 +1,3 @@
+relationship FactMfgVariance_Date
+	fromColumn: FactMfgVariance.Date
+	toColumn: DimDate.Date

@@ -1,69 +1,68 @@
-# Price-Volume-Mix Analysis
+# 13. Price-Volume-Mix Analysis
 
-![Preview mock-up](preview.svg)
+![Price-Volume-Mix Analysis preview](preview.svg)
 
-> Preview above is a generated mock-up from the synthetic data — not a Power BI screenshot.
+> Preview is a generated mock-up from the synthetic data — not a Power BI screenshot.
+> Layout, chart mix (waterfall + stacked), schema and DAX are tailored to this dashboard.
 
-**Category:** C. Commercial Analytics · **Author:** Dr Pavan Kalyan Baratam · **Data:** synthetic, seeded, Jan 2024–Dec 2026 (180 rows)
+**Domain:** C. Commercial Analytics · **Author:** Dr Pavan Kalyan Baratam · **Data:** synthetic, seeded, Jan 2024–Dec 2026 (900 fact rows)
 
 ## Business question
-How much of revenue and margin change is price, volume, mix, FX or new/discontinued products?
+Exactly how much of revenue/margin change is price, volume, mix and FX?
 
-## KPIs
-- **Price Effect**
-- **Volume Effect**
-- **Mix Effect**
-- **FX Effect**
-- **Margin Impact**
-
-## Report pages & visuals
-| Page | Visuals |
+## Headline KPIs (correctly formatted)
+| KPI | Value |
 |---|---|
-| Executive Overview | KPI cards with RAG, Revenue trend (area), Product Family ranking (bar), insight text box |
-| Trend & Variance | YoY / budget variance waterfall, rolling-12M line, small multiples by Product Family |
-| Deep-Dive / Drivers | Driver decomposition tree, scatter (growth vs margin), heatmap Product Family × Quarter |
-| Detail & Drill-Through | Drill-through detail table, conditional formatting, export-ready matrix |
-
-## Slicers (dynamic)
-Year · Quarter · Product Family · Scenario — sync slicers across pages; use bookmarks for
-"Executive", "Variance" and "Detail" views and field parameters to switch measures.
+| Price effect | $6.5m |
+| Volume effect | $13.8m |
+| Mix effect | $-2.1m |
+| FX effect | $-1.9m |
 
 ## Data model
-- `data/fact_data.csv` — grain: Month × Product Family; measures: Revenue, Units, Average Price
-- `data/dim_date.csv` — calendar table (mark as Date table in Power BI)
-- Star schema: `DimDate[Date]` 1→* `FactData[Date]`; hide raw measure columns, expose DAX measures only.
+- **Fact:** `FactPVM` — grain: Month x Product Group x Region
+- **Dimensions:** ProductGroup (5), Region (5); DimDate (36 months)
+- **Measures/columns:** RevenuePY, RevenueCY, VolumePY, VolumeCY
+- Files: `data/fact_data.csv`, `data/dim_date.csv`, `data/dim_*.csv`
 
-## DAX logic
-See [`dax/measures.dax`](dax/measures.dax): base measures, PY/YoY %, YTD, rolling 12M,
-share %, dynamic titles and RAG status. KPI-specific measures are listed at the end of the file.
+## Report pages (4)
+### 1. PVM Bridge
+- Waterfall PY->CY price/volume/mix/FX
+- KPI effect cards
+### 2. Product PVM
+- Stacked effects by product group
+- Margin PVM
+### 3. Region PVM
+- Heatmap region x effect
+- Price elasticity scatter
+### 4. Method & Checks
+- Formula audit table
+- Residual check = 0
 
-## Power Query
-See [`power-query/queries.pq`](power-query/queries.pq): parameterised folder path, typed
-columns, null-date filter and sort. Set `pFolder` to this dashboard's `data` folder.
+**Slicers:** Year, Product Group, Region · **What-if/parameters:** Toggle revenue PVM / gross-margin PVM (calculation group).
+**Drillthrough/tooltips:** Drillthrough product group -> SKU PVM. · **Bookmarks:** Reset filters / Executive view / Detail view
 
-## Theme
-[`theme/theme.json`](theme/theme.json) — shared "FP&A Executive Dark" theme
-(View → Themes → Browse for themes).
+## DAX measures (tailored — see `dax/measures.dax`)
+| Measure | Format |
+|---|---|
+| Price Effect | `$#,##0.0,,"m"` |
+| Volume Effect | `$#,##0.0,,"m"` |
+| Mix Effect | `$#,##0.0,,"m"` |
+| Revenue CY | `$#,##0.0,,"m"` |
+| Revenue PY | `$#,##0.0,,"m"` |
 
-## How to open in Power BI Desktop
-1. Open Power BI Desktop → **Get data → Text/CSV** → load `data/fact_data.csv` and `data/dim_date.csv`
-   (or paste the Power Query M script via Transform data → Blank Query → Advanced Editor).
-2. Model view: relate `DimDate[Date]` → `FactData[Date]`; mark DimDate as the date table.
-3. Modeling → New measure: paste measures from `dax/measures.dax`.
-4. View → Themes → Browse: apply `theme/theme.json`.
-5. Build the four pages above, add slicers, then **File → Save As → .pbix**
-   (or Save As → Power BI Project (.pbip) for Git-friendly text format).
+## Power Query (see `power-query/queries.pq`)
+- PY/CY aligned at SKU-region grain before aggregation
+- New/discontinued SKUs flagged — excluded from price effect
+- FX effect isolated using constant-currency CY
+- Residual check column must net to zero
 
-> No binary `.pbix` is committed: it cannot be authored reliably outside Power BI Desktop.
-> This package is Power BI-ready; the flagship PBIP template in dashboard 01 shows the
-> project-folder structure. See [../../docs/how-to-open-in-power-bi.md](../../docs/how-to-open-in-power-bi.md).
+## Insights & actions
+- Price +$6.5m despite tender pressure in institutional channel.
+- Mix -$2.1m: shift to lower-margin anti-infectives.
+- Volume quality high: 70% from focus brands.
 
-## Insights the dashboard surfaces
-- Trend inflection points and seasonality in Revenue over 36 months.
-- Concentration: top Product Family share and long-tail contribution.
-- Variance drivers ranked by absolute impact, with RAG escalation for adverse moves.
-
-## Regenerate data
-```bash
-python3 ../../scripts/generate_synthetic_data.py
-```
+## Open in Power BI Desktop
+1. Open `powerbi/*.pbip` (PBIP/PBIR/TMDL project with 4 pages + tailored semantic model).
+2. Set the `pDataFolder` parameter to this dashboard's `data/` folder; Refresh.
+3. Apply `theme/theme.json`; build/adjust visuals per `report-design.json` (positions, fields, formatting).
+4. **File → Save As → .pbix** for a binary file. No .pbix is committed (Desktop-authored format).

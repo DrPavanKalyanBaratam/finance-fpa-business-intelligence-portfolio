@@ -1,0 +1,3 @@
+relationship FactKPIScorecard_Date
+	fromColumn: FactKPIScorecard.Date
+	toColumn: DimDate.Date

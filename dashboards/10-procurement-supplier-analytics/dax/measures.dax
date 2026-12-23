@@ -1,35 +1,20 @@
-// Procurement & Supplier Analytics — DAX measure library
-// Paste into Power BI Desktop (Modeling > New measure) or TMDL. Table: FactData, Date: DimDate.
+// Procurement & Supplier Analytics — tailored DAX (paste into FactProcurement / _Measures table)
 
-Spend = SUM ( FactData[Spend] )
+Spend =
+    SUM ( FactProcurement[Spend] )
+    // format: $#,##0.0,,"m"
 
-Savings = SUM ( FactData[Savings] )
+Savings % =
+    DIVIDE ( SUM ( FactProcurement[Savings] ), [Spend] )
+    // format: 0.0%
 
-Purchase Orders = SUM ( FactData[Purchase Orders] )
+Avg PO Value =
+    DIVIDE ( [Spend] * 1000000, SUM ( FactProcurement[POCount] ) )
+    // format: $#,##0
 
-Spend PY = CALCULATE ( [Spend], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+Top-5 Supplier Share % =
+    DIVIDE ( SUMX ( TOPN ( 5, VALUES ( FactProcurement[Supplier] ), [Spend] ), [Spend] ), [Spend] )
+    // format: 0.0%
 
-Spend YoY % = DIVIDE ( [Spend] - [Spend PY], [Spend PY] )
-
-Spend YTD = TOTALYTD ( [Spend], DimDate[Date] )
-
-Spend Rolling 12M =
-    CALCULATE ( [Spend], DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -12, MONTH ) )
-
-Spend Share % = DIVIDE ( [Spend], CALCULATE ( [Spend], ALLSELECTED ( FactData[Category] ) ) )
-
-Selected Period Label =
-    FORMAT ( MIN ( DimDate[Date] ), "mmm yyyy" ) & " – " & FORMAT ( MAX ( DimDate[Date] ), "mmm yyyy" )
-
-Dynamic Title =
-    "Procurement & Supplier Analytics | " & [Selected Period Label]
-
-RAG Status =
-    IF ( [Spend YoY %] >= 0.05, "🟢 On Track", IF ( [Spend YoY %] >= 0, "🟠 Watch", "🔴 Action" ) )
-
-// KPI measures showcased on the scorecard page:
-//   • Spend Under Management %
-//   • Savings %
-//   • Price Inflation %
-//   • Supplier OTIF %
-//   • Tail Spend %
+// Dynamic title example
+Report Title = "Procurement & Supplier Analytics — " & SELECTEDVALUE ( DimDate[Year], "All years" )

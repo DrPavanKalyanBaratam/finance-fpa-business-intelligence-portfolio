@@ -1,0 +1,3 @@
+relationship FactProcurement_Date
+	fromColumn: FactProcurement.Date
+	toColumn: DimDate.Date

@@ -1,0 +1,11 @@
+table DimInitiative
+
+	column Initiative
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Initiative
+
+	partition DimInitiative = m
+		mode: import
+		source =
+			let Source = Csv.Document(File.Contents("..\\..\\data\\dim_initiative.csv"),[Delimiter=",", Encoding=65001]) in Table.PromoteHeaders(Source)

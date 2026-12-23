@@ -1,0 +1,11 @@
+table DimVarianceType
+
+	column VarianceType
+		dataType: string
+		summarizeBy: none
+		sourceColumn: VarianceType
+
+	partition DimVarianceType = m
+		mode: import
+		source =
+			let Source = Csv.Document(File.Contents("..\\..\\data\\dim_variancetype.csv"),[Delimiter=",", Encoding=65001]) in Table.PromoteHeaders(Source)

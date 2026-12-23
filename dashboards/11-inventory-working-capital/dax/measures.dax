@@ -1,37 +1,28 @@
-// Inventory and Working Capital — DAX measure library
-// Paste into Power BI Desktop (Modeling > New measure) or TMDL. Table: FactData, Date: DimDate.
+// Inventory and Working Capital — tailored DAX (paste into FactWorkingCapital / _Measures table)
 
-Inventory Value = SUM ( FactData[Inventory Value] )
+Inventory =
+    SUM ( FactWorkingCapital[InventoryValue] )
+    // format: $#,##0.0,,"m"
 
-Receivables = SUM ( FactData[Receivables] )
+DIO =
+    DIVIDE ( [Inventory], SUM ( FactWorkingCapital[COGS] ) ) * 365
+    // format: #,##0" days"
 
-Payables = SUM ( FactData[Payables] )
+DSO =
+    DIVIDE ( SUM ( FactWorkingCapital[Receivables] ), SUM ( FactWorkingCapital[COGS] ) ) * 365
+    // format: #,##0" days"
 
-COGS = SUM ( FactData[COGS] )
+DPO =
+    DIVIDE ( SUM ( FactWorkingCapital[Payables] ), SUM ( FactWorkingCapital[COGS] ) ) * 365
+    // format: #,##0" days"
 
-Inventory Value PY = CALCULATE ( [Inventory Value], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+CCC =
+    [DIO] + [DSO] - [DPO]
+    // format: #,##0" days"
 
-Inventory Value YoY % = DIVIDE ( [Inventory Value] - [Inventory Value PY], [Inventory Value PY] )
+Obsolete % =
+    DIVIDE ( SUM ( FactWorkingCapital[ObsoleteProvision] ), [Inventory] )
+    // format: 0.0%
 
-Inventory Value YTD = TOTALYTD ( [Inventory Value], DimDate[Date] )
-
-Inventory Value Rolling 12M =
-    CALCULATE ( [Inventory Value], DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -12, MONTH ) )
-
-Inventory Value Share % = DIVIDE ( [Inventory Value], CALCULATE ( [Inventory Value], ALLSELECTED ( FactData[Inventory Class] ) ) )
-
-Selected Period Label =
-    FORMAT ( MIN ( DimDate[Date] ), "mmm yyyy" ) & " – " & FORMAT ( MAX ( DimDate[Date] ), "mmm yyyy" )
-
-Dynamic Title =
-    "Inventory and Working Capital | " & [Selected Period Label]
-
-RAG Status =
-    IF ( [Inventory Value YoY %] >= 0.05, "🟢 On Track", IF ( [Inventory Value YoY %] >= 0, "🟠 Watch", "🔴 Action" ) )
-
-// KPI measures showcased on the scorecard page:
-//   • Days Inventory Outstanding
-//   • Cash Conversion Cycle
-//   • Obsolete %
-//   • Working Capital % Sales
-//   • Forecast Accuracy
+// Dynamic title example
+Report Title = "Inventory and Working Capital — " & SELECTEDVALUE ( DimDate[Year], "All years" )

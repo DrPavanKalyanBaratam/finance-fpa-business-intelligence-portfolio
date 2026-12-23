@@ -1,0 +1,167 @@
+{
+  "dashboard": "Commercial Forecasting",
+  "grain": "Month x Region x Product Group x Stage",
+  "factTable": "FactCommercialForecast",
+  "dimensions": [
+    "Region",
+    "ProductGroup",
+    "Stage"
+  ],
+  "measures": [
+    "Pipeline",
+    "Weighted Pipeline",
+    "Coverage x",
+    "Forecast Accuracy %"
+  ],
+  "pages": [
+    {
+      "page": "Forecast Overview",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Pipeline funnel by stage",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "PipelineValue",
+            "ForecastRevenue"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Forecast vs actual trend",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "PipelineValue",
+            "ForecastRevenue"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Region",
+        "Product Group",
+        "Stage"
+      ]
+    },
+    {
+      "page": "Coverage",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Coverage by region bar",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "PipelineValue",
+            "ForecastRevenue"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Gap-to-target waterfall",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "PipelineValue",
+            "ForecastRevenue"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Region",
+        "Product Group"
+      ]
+    },
+    {
+      "page": "Conversion",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Stage conversion rates",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "PipelineValue",
+            "ForecastRevenue"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Cycle-time trend",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "PipelineValue",
+            "ForecastRevenue"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Region",
+        "Product Group"
+      ]
+    },
+    {
+      "page": "Demand Signals",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Search/prescription index vs sales",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "PipelineValue",
+            "ForecastRevenue"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Leading-indicator scatter",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "PipelineValue",
+            "ForecastRevenue"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Region",
+        "Product Group"
+      ]
+    }
+  ],
+  "whatIfAndParameters": "What-if win-rate +/-10 pp on weighted pipeline.",
+  "drillthroughAndTooltips": "Drillthrough region -> opportunity list.",
+  "bookmarks": [
+    "Reset filters",
+    "Executive view",
+    "Detail view"
+  ],
+  "accessibility": "Alt text per visual; colour + label RAG (not colour alone); tab order left-to-right"
+}

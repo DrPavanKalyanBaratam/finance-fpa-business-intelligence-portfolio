@@ -1,69 +1,79 @@
-# Executive Financial Performance
+# 01. Executive Financial Performance
 
-![Preview mock-up](preview.svg)
+![Executive Financial Performance preview](preview.svg)
 
-> Preview above is a generated mock-up from the synthetic data — not a Power BI screenshot.
+> Preview is a generated mock-up from the synthetic data — not a Power BI screenshot.
+> Layout, chart mix (combo + ranking), schema and DAX are tailored to this dashboard.
 
-**Category:** A. FP&A and Corporate Finance · **Author:** Dr Pavan Kalyan Baratam · **Data:** synthetic, seeded, Jan 2024–Dec 2026 (180 rows)
+**Domain:** A. FP&A and Corporate Finance · **Author:** Dr Pavan Kalyan Baratam · **Data:** synthetic, seeded, Jan 2024–Dec 2026 (540 fact rows)
 
 ## Business question
-How is the enterprise performing versus plan, prior year and forecast — and where must leadership act?
+How is the enterprise performing versus plan, prior year and forecast — and where must leadership act this month?
 
-## KPIs
-- **Revenue**
-- **EBITDA**
-- **EBITDA Margin %**
-- **Free Cash Flow**
-- **ROCE %**
-
-## Report pages & visuals
-| Page | Visuals |
+## Headline KPIs (correctly formatted)
+| KPI | Value |
 |---|---|
-| Executive Overview | KPI cards with RAG, Revenue trend (area), Business Unit ranking (bar), insight text box |
-| Trend & Variance | YoY / budget variance waterfall, rolling-12M line, small multiples by Business Unit |
-| Deep-Dive / Drivers | Driver decomposition tree, scatter (growth vs margin), heatmap Business Unit × Quarter |
-| Detail & Drill-Through | Drill-through detail table, conditional formatting, export-ready matrix |
-
-## Slicers (dynamic)
-Year · Quarter · Business Unit · Scenario — sync slicers across pages; use bookmarks for
-"Executive", "Variance" and "Detail" views and field parameters to switch measures.
+| Revenue (YTD) | $895.1m |
+| EBITDA margin | 27.1% |
+| FCF conversion | 51.0% |
+| Revenue vs budget | 3.4% |
 
 ## Data model
-- `data/fact_data.csv` — grain: Month × Business Unit; measures: Revenue, Gross Profit, EBITDA, Operating Cash Flow
-- `data/dim_date.csv` — calendar table (mark as Date table in Power BI)
-- Star schema: `DimDate[Date]` 1→* `FactData[Date]`; hide raw measure columns, expose DAX measures only.
+- **Fact:** `FactFinancials` — grain: Month x Business Unit x Scenario
+- **Dimensions:** BusinessUnit (5), Scenario (3); DimDate (36 months)
+- **Measures/columns:** Revenue, EBITDA, NetIncome, FreeCashFlow, Capex
+- Files: `data/fact_data.csv`, `data/dim_date.csv`, `data/dim_*.csv`
 
-## DAX logic
-See [`dax/measures.dax`](dax/measures.dax): base measures, PY/YoY %, YTD, rolling 12M,
-share %, dynamic titles and RAG status. KPI-specific measures are listed at the end of the file.
+## Report pages (5)
+### 1. Executive Overview
+- KPI cards + sparkline + vs budget/PY
+- Revenue & EBITDA combo (bars + margin line)
+- BU ranking bar, conditional colour
+- Insight callout
+### 2. P&L Summary
+- Income-statement matrix Actual/Budget/PY
+- Margin bridge waterfall
+- Variance commentary table
+### 3. Business Unit Deep-Dive
+- BU small multiples
+- Scatter growth vs margin, bubble=revenue
+- BU drillthrough detail
+### 4. Cash & Outlook
+- FCF waterfall
+- Rolling-12M trend
+- Forecast landing-zone band
+### 5. Appendix & Definitions
+- Measure definitions
+- Refresh status
+- Reconciliation checks
 
-## Power Query
-See [`power-query/queries.pq`](power-query/queries.pq): parameterised folder path, typed
-columns, null-date filter and sort. Set `pFolder` to this dashboard's `data` folder.
+**Slicers:** Year, Quarter, Business Unit, Scenario · **What-if/parameters:** What-if parameters: revenue growth +/-5%, EBITDA margin +/-200 bps.
+**Drillthrough/tooltips:** Drillthrough BU -> P&L Summary; tooltip page: monthly sparkline + vs budget. · **Bookmarks:** Reset filters / Executive view / Detail view
 
-## Theme
-[`theme/theme.json`](theme/theme.json) — shared "FP&A Executive Dark" theme
-(View → Themes → Browse for themes).
+## DAX measures (tailored — see `dax/measures.dax`)
+| Measure | Format |
+|---|---|
+| Revenue | `$#,##0.0,,"m"` |
+| EBITDA | `$#,##0.0,,"m"` |
+| EBITDA Margin % | `0.0%` |
+| Revenue vs Budget % | `0.0%` |
+| Revenue YoY % | `0.0%` |
+| FCF Conversion % | `0.0%` |
+| RAG vs Budget | `General` |
 
-## How to open in Power BI Desktop
-1. Open Power BI Desktop → **Get data → Text/CSV** → load `data/fact_data.csv` and `data/dim_date.csv`
-   (or paste the Power Query M script via Transform data → Blank Query → Advanced Editor).
-2. Model view: relate `DimDate[Date]` → `FactData[Date]`; mark DimDate as the date table.
-3. Modeling → New measure: paste measures from `dax/measures.dax`.
-4. View → Themes → Browse: apply `theme/theme.json`.
-5. Build the four pages above, add slicers, then **File → Save As → .pbix**
-   (or Save As → Power BI Project (.pbip) for Git-friendly text format).
+## Power Query (see `power-query/queries.pq`)
+- Parameterise pDataFolder + scenario list
+- Unpivot ERP scenario columns into Scenario attribute
+- Merge DimBusinessUnit for BU hierarchy/ownership
+- Flag current month; fiscal year/quarter from DimDate
 
-> No binary `.pbix` is committed: it cannot be authored reliably outside Power BI Desktop.
-> This package is Power BI-ready; the flagship PBIP template in dashboard 01 shows the
-> project-folder structure. See [../../docs/how-to-open-in-power-bi.md](../../docs/how-to-open-in-power-bi.md).
+## Insights & actions
+- Diagnostics margin trails group by ~4 pp — price/mix review scheduled.
+- FCF conversion >65% funds capex without drawing the revolver.
+- Corporate cost growth outpaces revenue; hiring-freeze scenario modelled.
 
-## Insights the dashboard surfaces
-- Trend inflection points and seasonality in Revenue over 36 months.
-- Concentration: top Business Unit share and long-tail contribution.
-- Variance drivers ranked by absolute impact, with RAG escalation for adverse moves.
-
-## Regenerate data
-```bash
-python3 ../../scripts/generate_synthetic_data.py
-```
+## Open in Power BI Desktop
+1. Open `powerbi/*.pbip` (PBIP/PBIR/TMDL project with 5 pages + tailored semantic model).
+2. Set the `pDataFolder` parameter to this dashboard's `data/` folder; Refresh.
+3. Apply `theme/theme.json`; build/adjust visuals per `report-design.json` (positions, fields, formatting).
+4. **File → Save As → .pbix** for a binary file. No .pbix is committed (Desktop-authored format).

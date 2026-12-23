@@ -1,0 +1,11 @@
+table DimStage
+
+	column Stage
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Stage
+
+	partition DimStage = m
+		mode: import
+		source =
+			let Source = Csv.Document(File.Contents("..\\..\\data\\dim_stage.csv"),[Delimiter=",", Encoding=65001]) in Table.PromoteHeaders(Source)

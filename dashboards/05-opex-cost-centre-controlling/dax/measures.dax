@@ -1,35 +1,24 @@
-// OPEX and Cost Centre Controlling — DAX measure library
-// Paste into Power BI Desktop (Modeling > New measure) or TMDL. Table: FactData, Date: DimDate.
+// OPEX and Cost Centre Controlling — tailored DAX (paste into FactOpex / _Measures table)
 
-OPEX Actual = SUM ( FactData[OPEX Actual] )
+OPEX =
+    SUM ( FactOpex[Opex] )
+    // format: $#,##0.0,,"m"
 
-OPEX Budget = SUM ( FactData[OPEX Budget] )
+Cost per FTE =
+    DIVIDE ( [OPEX] * 1000000, AVERAGE ( FactOpex[HeadcountFTE] ) )
+    // format: $#,##0
 
-Headcount Cost = SUM ( FactData[Headcount Cost] )
+Discretionary % =
+    DIVIDE ( CALCULATE ( [OPEX], FactOpex[SpendCategory] IN { "Contractors", "Consulting", "Travel" } ), [OPEX] )
+    // format: 0.0%
 
-OPEX Actual PY = CALCULATE ( [OPEX Actual], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+OPEX YoY % =
+    DIVIDE ( [OPEX] - CALCULATE ( [OPEX], SAMEPERIODLASTYEAR ( DimDate[Date] ) ), CALCULATE ( [OPEX], SAMEPERIODLASTYEAR ( DimDate[Date] ) ) )
+    // format: 0.0%
 
-OPEX Actual YoY % = DIVIDE ( [OPEX Actual] - [OPEX Actual PY], [OPEX Actual PY] )
+Share of OPEX % =
+    DIVIDE ( [OPEX], CALCULATE ( [OPEX], ALL ( FactOpex[CostCentre] ) ) )
+    // format: 0.0%
 
-OPEX Actual YTD = TOTALYTD ( [OPEX Actual], DimDate[Date] )
-
-OPEX Actual Rolling 12M =
-    CALCULATE ( [OPEX Actual], DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -12, MONTH ) )
-
-OPEX Actual Share % = DIVIDE ( [OPEX Actual], CALCULATE ( [OPEX Actual], ALLSELECTED ( FactData[Cost Centre] ) ) )
-
-Selected Period Label =
-    FORMAT ( MIN ( DimDate[Date] ), "mmm yyyy" ) & " – " & FORMAT ( MAX ( DimDate[Date] ), "mmm yyyy" )
-
-Dynamic Title =
-    "OPEX and Cost Centre Controlling | " & [Selected Period Label]
-
-RAG Status =
-    IF ( [OPEX Actual YoY %] >= 0.05, "🟢 On Track", IF ( [OPEX Actual YoY %] >= 0, "🟠 Watch", "🔴 Action" ) )
-
-// KPI measures showcased on the scorecard page:
-//   • OPEX Variance %
-//   • Cost per FTE
-//   • Discretionary Spend %
-//   • Run-Rate
-//   • Savings Delivered
+// Dynamic title example
+Report Title = "OPEX and Cost Centre Controlling — " & SELECTEDVALUE ( DimDate[Year], "All years" )

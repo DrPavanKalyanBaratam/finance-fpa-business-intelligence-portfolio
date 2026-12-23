@@ -1,69 +1,70 @@
-# Inventory and Working Capital
+# 11. Inventory and Working Capital
 
-![Preview mock-up](preview.svg)
+![Inventory and Working Capital preview](preview.svg)
 
-> Preview above is a generated mock-up from the synthetic data — not a Power BI screenshot.
+> Preview is a generated mock-up from the synthetic data — not a Power BI screenshot.
+> Layout, chart mix (stacked + trend), schema and DAX are tailored to this dashboard.
 
-**Category:** B. Manufacturing and Operations · **Author:** Dr Pavan Kalyan Baratam · **Data:** synthetic, seeded, Jan 2024–Dec 2026 (144 rows)
+**Domain:** B. Manufacturing and Operations · **Author:** Dr Pavan Kalyan Baratam · **Data:** synthetic, seeded, Jan 2024–Dec 2026 (576 fact rows)
 
 ## Business question
-How much cash is trapped in inventory, receivables and payables — and what releases it?
+How much cash is trapped in inventory/receivables, and where is obsolescence building?
 
-## KPIs
-- **Days Inventory Outstanding**
-- **Cash Conversion Cycle**
-- **Obsolete %**
-- **Working Capital % Sales**
-- **Forecast Accuracy**
-
-## Report pages & visuals
-| Page | Visuals |
+## Headline KPIs (correctly formatted)
+| KPI | Value |
 |---|---|
-| Executive Overview | KPI cards with RAG, Inventory Value trend (area), Inventory Class ranking (bar), insight text box |
-| Trend & Variance | YoY / budget variance waterfall, rolling-12M line, small multiples by Inventory Class |
-| Deep-Dive / Drivers | Driver decomposition tree, scatter (growth vs margin), heatmap Inventory Class × Quarter |
-| Detail & Drill-Through | Drill-through detail table, conditional formatting, export-ready matrix |
-
-## Slicers (dynamic)
-Year · Quarter · Inventory Class · Scenario — sync slicers across pages; use bookmarks for
-"Executive", "Variance" and "Detail" views and field parameters to switch measures.
+| DIO | 68 days |
+| Cash conversion cycle | 54 days |
+| Obsolete % | 8.5% |
+| Working capital | $38.5m |
 
 ## Data model
-- `data/fact_data.csv` — grain: Month × Inventory Class; measures: Inventory Value, Receivables, Payables, COGS
-- `data/dim_date.csv` — calendar table (mark as Date table in Power BI)
-- Star schema: `DimDate[Date]` 1→* `FactData[Date]`; hide raw measure columns, expose DAX measures only.
+- **Fact:** `FactWorkingCapital` — grain: Month x Plant x Inventory Class
+- **Dimensions:** Plant (4), InventoryClass (4); DimDate (36 months)
+- **Measures/columns:** InventoryValue, Receivables, Payables, COGS, ObsoleteProvision
+- Files: `data/fact_data.csv`, `data/dim_date.csv`, `data/dim_*.csv`
 
-## DAX logic
-See [`dax/measures.dax`](dax/measures.dax): base measures, PY/YoY %, YTD, rolling 12M,
-share %, dynamic titles and RAG status. KPI-specific measures are listed at the end of the file.
+## Report pages (4)
+### 1. Working Capital Overview
+- CCC bridge DIO+DSO-DPO
+- WC trend
+- KPI cards
+### 2. Inventory Ageing
+- Ageing buckets stacked bar
+- Slow-moving SKU table
+### 3. Plant Comparison
+- DIO by plant ranking
+- Inventory turns
+### 4. Cash Release
+- Scenario cash-release waterfall
+- Provision adequacy
 
-## Power Query
-See [`power-query/queries.pq`](power-query/queries.pq): parameterised folder path, typed
-columns, null-date filter and sort. Set `pFolder` to this dashboard's `data` folder.
+**Slicers:** Year, Plant, Inventory Class · **What-if/parameters:** What-if DIO/DSO/DPO sliders -> cash release.
+**Drillthrough/tooltips:** Drillthrough class -> SKU ageing detail. · **Bookmarks:** Reset filters / Executive view / Detail view
 
-## Theme
-[`theme/theme.json`](theme/theme.json) — shared "FP&A Executive Dark" theme
-(View → Themes → Browse for themes).
+## DAX measures (tailored — see `dax/measures.dax`)
+| Measure | Format |
+|---|---|
+| Inventory | `$#,##0.0,,"m"` |
+| DIO | `#,##0" days"` |
+| DSO | `#,##0" days"` |
+| DPO | `#,##0" days"` |
+| CCC | `#,##0" days"` |
+| Obsolete % | `0.0%` |
 
-## How to open in Power BI Desktop
-1. Open Power BI Desktop → **Get data → Text/CSV** → load `data/fact_data.csv` and `data/dim_date.csv`
-   (or paste the Power Query M script via Transform data → Blank Query → Advanced Editor).
-2. Model view: relate `DimDate[Date]` → `FactData[Date]`; mark DimDate as the date table.
-3. Modeling → New measure: paste measures from `dax/measures.dax`.
-4. View → Themes → Browse: apply `theme/theme.json`.
-5. Build the four pages above, add slicers, then **File → Save As → .pbix**
-   (or Save As → Power BI Project (.pbip) for Git-friendly text format).
+## Power Query (see `power-query/queries.pq`)
+- Month-end snapshots only (balance-sheet grain), no summing across months in measures via LASTNONBLANK
+- Ageing from last movement date
+- Intercompany inventory eliminated
+- Provision policy buckets applied in M
 
-> No binary `.pbix` is committed: it cannot be authored reliably outside Power BI Desktop.
-> This package is Power BI-ready; the flagship PBIP template in dashboard 01 shows the
-> project-folder structure. See [../../docs/how-to-open-in-power-bi.md](../../docs/how-to-open-in-power-bi.md).
+## Insights & actions
+- DIO 68 days, +6 YoY — finished goods build ahead of launch.
+- Obsolete concentrated in spares >24 months.
+- 10-day DIO cut releases ~$6.5m cash.
 
-## Insights the dashboard surfaces
-- Trend inflection points and seasonality in Inventory Value over 36 months.
-- Concentration: top Inventory Class share and long-tail contribution.
-- Variance drivers ranked by absolute impact, with RAG escalation for adverse moves.
-
-## Regenerate data
-```bash
-python3 ../../scripts/generate_synthetic_data.py
-```
+## Open in Power BI Desktop
+1. Open `powerbi/*.pbip` (PBIP/PBIR/TMDL project with 4 pages + tailored semantic model).
+2. Set the `pDataFolder` parameter to this dashboard's `data/` folder; Refresh.
+3. Apply `theme/theme.json`; build/adjust visuals per `report-design.json` (positions, fields, formatting).
+4. **File → Save As → .pbix** for a binary file. No .pbix is committed (Desktop-authored format).

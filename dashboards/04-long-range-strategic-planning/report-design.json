@@ -1,0 +1,225 @@
+{
+  "dashboard": "Long-Range Strategic Financial Planning",
+  "grain": "Year x Scenario x Business Unit",
+  "factTable": "FactLongRangePlan",
+  "dimensions": [
+    "Scenario",
+    "BusinessUnit"
+  ],
+  "measures": [
+    "Revenue CAGR %",
+    "EBITDA Margin %",
+    "Cumulative FCF",
+    "Net Debt / EBITDA",
+    "Capex Intensity %"
+  ],
+  "pages": [
+    {
+      "page": "Scenario Overview",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Scenario revenue lines 2026-2030",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "CAGR/margin KPI cards",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Scenario bookmark buttons",
+          "x": 656,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Scenario",
+        "Business Unit"
+      ]
+    },
+    {
+      "page": "Value Creation",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Cumulative FCF area by scenario",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "ROIC vs WACC bar",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "EPS accretion bridge",
+          "x": 656,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Scenario",
+        "Business Unit"
+      ]
+    },
+    {
+      "page": "Capital Allocation",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Capex intensity % revenue",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Dividend/buyback capacity waterfall",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Scenario",
+        "Business Unit"
+      ]
+    },
+    {
+      "page": "Sensitivity",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Tornado growth/margin/FX",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Break-even margin table",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Scenario",
+        "Business Unit"
+      ]
+    },
+    {
+      "page": "Assumptions",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Driver tree volume/price/mix/FX",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Assumption register",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Scenario",
+        "Business Unit"
+      ]
+    }
+  ],
+  "whatIfAndParameters": "What-if growth/margin/FX sliders recompute 2030 landing.",
+  "drillthroughAndTooltips": "Scenario bookmarks; drillthrough BU -> driver tree.",
+  "bookmarks": [
+    "Reset filters",
+    "Executive view",
+    "Detail view"
+  ],
+  "accessibility": "Alt text per visual; colour + label RAG (not colour alone); tab order left-to-right"
+}

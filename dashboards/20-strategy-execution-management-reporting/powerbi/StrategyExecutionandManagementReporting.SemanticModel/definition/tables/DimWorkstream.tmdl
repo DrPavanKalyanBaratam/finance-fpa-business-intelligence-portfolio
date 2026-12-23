@@ -1,0 +1,11 @@
+table DimWorkstream
+
+	column Workstream
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Workstream
+
+	partition DimWorkstream = m
+		mode: import
+		source =
+			let Source = Csv.Document(File.Contents("..\\..\\data\\dim_workstream.csv"),[Delimiter=",", Encoding=65001]) in Table.PromoteHeaders(Source)

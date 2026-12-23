@@ -1,0 +1,66 @@
+table FactRegional
+
+	column Date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Month
+
+	column YearMonth
+		dataType: string
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column Country
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Country
+
+	column BusinessUnit
+		dataType: string
+		summarizeBy: none
+		sourceColumn: BusinessUnit
+
+	column Revenue
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Revenue
+
+	column EBITDA
+		dataType: double
+		summarizeBy: none
+		sourceColumn: EBITDA
+
+	column FXImpact
+		dataType: double
+		summarizeBy: none
+		sourceColumn: FXImpact
+
+	measure 'Revenue' = SUM ( FactRegional[Revenue] )
+		formatString: $#,##0.0,,"m"
+
+	measure 'Constant FX Revenue' = [Revenue] - SUM ( FactRegional[FXImpact] )
+		formatString: $#,##0.0,,"m"
+
+	measure 'EBITDA Margin %' = DIVIDE ( SUM ( FactRegional[EBITDA] ), [Revenue] )
+		formatString: 0.0%
+
+	measure 'Country Share %' = DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( FactRegional[Country] ) ) )
+		formatString: 0.0%
+
+	measure 'Growth pp vs Group' = ( [Growth %] - CALCULATE ( [Growth %], ALL ( FactRegional[Country] ) ) ) * 100
+		formatString: 0.0" pp"
+
+	partition FactRegional = m
+		mode: import
+		source =
+			let Source = Csv.Document(File.Contents("..\\..\\data\\fact_data.csv"),[Delimiter=",", Encoding=65001]) in Table.PromoteHeaders(Source)

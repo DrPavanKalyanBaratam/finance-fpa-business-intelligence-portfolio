@@ -1,35 +1,24 @@
-// Profit & Loss Deep-Dive Analytics — DAX measure library
-// Paste into Power BI Desktop (Modeling > New measure) or TMDL. Table: FactData, Date: DimDate.
+// Profit & Loss Deep-Dive Analytics — tailored DAX (paste into FactPL / _Measures table)
 
-Actual = SUM ( FactData[Actual] )
+PL Amount =
+    SUM ( FactPL[Amount] )
+    // format: $#,##0.0,,"m"
 
-Prior Year = SUM ( FactData[Prior Year] )
+Gross Margin % =
+    DIVIDE ( CALCULATE ( [PL Amount], FactPL[PLLine] = "Gross Profit" ), CALCULATE ( [PL Amount], FactPL[PLLine] = "Revenue" ) )
+    // format: 0.0%
 
-Budget = SUM ( FactData[Budget] )
+EBIT Margin % =
+    DIVIDE ( CALCULATE ( [PL Amount], FactPL[PLLine] = "EBIT" ), CALCULATE ( [PL Amount], FactPL[PLLine] = "Revenue" ) )
+    // format: 0.0%
 
-Actual PY = CALCULATE ( [Actual], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+Common Size % =
+    DIVIDE ( [PL Amount], CALCULATE ( [PL Amount], FactPL[PLLine] = "Revenue", ALL ( FactPL[PLLine] ) ) )
+    // format: 0.0%
 
-Actual YoY % = DIVIDE ( [Actual] - [Actual PY], [Actual PY] )
+Margin pp Change =
+    ( [Gross Margin %] - CALCULATE ( [Gross Margin %], SAMEPERIODLASTYEAR ( DimDate[Date] ) ) ) * 100
+    // format: 0.0" pp"
 
-Actual YTD = TOTALYTD ( [Actual], DimDate[Date] )
-
-Actual Rolling 12M =
-    CALCULATE ( [Actual], DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -12, MONTH ) )
-
-Actual Share % = DIVIDE ( [Actual], CALCULATE ( [Actual], ALLSELECTED ( FactData[P&L Line] ) ) )
-
-Selected Period Label =
-    FORMAT ( MIN ( DimDate[Date] ), "mmm yyyy" ) & " – " & FORMAT ( MAX ( DimDate[Date] ), "mmm yyyy" )
-
-Dynamic Title =
-    "Profit & Loss Deep-Dive Analytics | " & [Selected Period Label]
-
-RAG Status =
-    IF ( [Actual YoY %] >= 0.05, "🟢 On Track", IF ( [Actual YoY %] >= 0, "🟠 Watch", "🔴 Action" ) )
-
-// KPI measures showcased on the scorecard page:
-//   • Gross Margin %
-//   • EBIT Margin %
-//   • Net Margin %
-//   • Margin Bridge
-//   • Cost Ratio %
+// Dynamic title example
+Report Title = "Profit & Loss Deep-Dive Analytics — " & SELECTEDVALUE ( DimDate[Year], "All years" )

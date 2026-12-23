@@ -1,35 +1,24 @@
-// Revenue Growth & Sales Performance — DAX measure library
-// Paste into Power BI Desktop (Modeling > New measure) or TMDL. Table: FactData, Date: DimDate.
+// Revenue Growth & Sales Performance — tailored DAX (paste into FactSales / _Measures table)
 
-Revenue = SUM ( FactData[Revenue] )
+Revenue =
+    SUM ( FactSales[Revenue] )
+    // format: $#,##0.0,,"m"
 
-Units Sold = SUM ( FactData[Units Sold] )
+Growth YoY % =
+    DIVIDE ( [Revenue] - CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( DimDate[Date] ) ), CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( DimDate[Date] ) ) )
+    // format: 0.0%
 
-New Customers = SUM ( FactData[New Customers] )
+Target Achievement % =
+    DIVIDE ( [Revenue], SUM ( FactSales[TargetRevenue] ) )
+    // format: 0.0%
 
-Revenue PY = CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+Price Realisation =
+    DIVIDE ( [Revenue] * 1000, SUM ( FactSales[VolumeUnits] ) )
+    // format: $#,##0.00
 
-Revenue YoY % = DIVIDE ( [Revenue] - [Revenue PY], [Revenue PY] )
+Share % =
+    DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( FactSales[Region] ) ) )
+    // format: 0.0%
 
-Revenue YTD = TOTALYTD ( [Revenue], DimDate[Date] )
-
-Revenue Rolling 12M =
-    CALCULATE ( [Revenue], DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -12, MONTH ) )
-
-Revenue Share % = DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALLSELECTED ( FactData[Sales Region] ) ) )
-
-Selected Period Label =
-    FORMAT ( MIN ( DimDate[Date] ), "mmm yyyy" ) & " – " & FORMAT ( MAX ( DimDate[Date] ), "mmm yyyy" )
-
-Dynamic Title =
-    "Revenue Growth & Sales Performance | " & [Selected Period Label]
-
-RAG Status =
-    IF ( [Revenue YoY %] >= 0.05, "🟢 On Track", IF ( [Revenue YoY %] >= 0, "🟠 Watch", "🔴 Action" ) )
-
-// KPI measures showcased on the scorecard page:
-//   • Revenue Growth %
-//   • Volume Growth %
-//   • Price Realisation
-//   • Win Rate %
-//   • Churn %
+// Dynamic title example
+Report Title = "Revenue Growth & Sales Performance — " & SELECTEDVALUE ( DimDate[Year], "All years" )

@@ -1,35 +1,24 @@
-// Regional and Country Performance — DAX measure library
-// Paste into Power BI Desktop (Modeling > New measure) or TMDL. Table: FactData, Date: DimDate.
+// Regional and Country Performance — tailored DAX (paste into FactRegional / _Measures table)
 
-Revenue (USD m) = SUM ( FactData[Revenue (USD m)] )
+Revenue =
+    SUM ( FactRegional[Revenue] )
+    // format: $#,##0.0,,"m"
 
-EBITDA (USD m) = SUM ( FactData[EBITDA (USD m)] )
+Constant FX Revenue =
+    [Revenue] - SUM ( FactRegional[FXImpact] )
+    // format: $#,##0.0,,"m"
 
-FX Impact = SUM ( FactData[FX Impact] )
+EBITDA Margin % =
+    DIVIDE ( SUM ( FactRegional[EBITDA] ), [Revenue] )
+    // format: 0.0%
 
-Revenue (USD m) PY = CALCULATE ( [Revenue (USD m)], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+Country Share % =
+    DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALL ( FactRegional[Country] ) ) )
+    // format: 0.0%
 
-Revenue (USD m) YoY % = DIVIDE ( [Revenue (USD m)] - [Revenue (USD m) PY], [Revenue (USD m) PY] )
+Growth pp vs Group =
+    ( [Growth %] - CALCULATE ( [Growth %], ALL ( FactRegional[Country] ) ) ) * 100
+    // format: 0.0" pp"
 
-Revenue (USD m) YTD = TOTALYTD ( [Revenue (USD m)], DimDate[Date] )
-
-Revenue (USD m) Rolling 12M =
-    CALCULATE ( [Revenue (USD m)], DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -12, MONTH ) )
-
-Revenue (USD m) Share % = DIVIDE ( [Revenue (USD m)], CALCULATE ( [Revenue (USD m)], ALLSELECTED ( FactData[Country] ) ) )
-
-Selected Period Label =
-    FORMAT ( MIN ( DimDate[Date] ), "mmm yyyy" ) & " – " & FORMAT ( MAX ( DimDate[Date] ), "mmm yyyy" )
-
-Dynamic Title =
-    "Regional and Country Performance | " & [Selected Period Label]
-
-RAG Status =
-    IF ( [Revenue (USD m) YoY %] >= 0.05, "🟢 On Track", IF ( [Revenue (USD m) YoY %] >= 0, "🟠 Watch", "🔴 Action" ) )
-
-// KPI measures showcased on the scorecard page:
-//   • Constant Currency Growth %
-//   • EBITDA Margin %
-//   • FX Impact
-//   • Market Share %
-//   • Country Ranking
+// Dynamic title example
+Report Title = "Regional and Country Performance — " & SELECTEDVALUE ( DimDate[Year], "All years" )

@@ -1,0 +1,63 @@
+table FactCashFlow
+
+	column Date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Month
+
+	column YearMonth
+		dataType: string
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column Entity
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Entity
+
+	column CashCategory
+		dataType: string
+		summarizeBy: none
+		sourceColumn: CashCategory
+
+	column CashFlow
+		dataType: double
+		summarizeBy: none
+		sourceColumn: CashFlow
+
+	column OpeningCash
+		dataType: double
+		summarizeBy: none
+		sourceColumn: OpeningCash
+
+	column DebtDrawn
+		dataType: double
+		summarizeBy: none
+		sourceColumn: DebtDrawn
+
+	measure 'Operating CF' = CALCULATE ( SUM ( FactCashFlow[CashFlow] ), FactCashFlow[CashCategory] = "Operating" )
+		formatString: $#,##0.0,,"m"
+
+	measure 'Free Cash Flow' = [Operating CF] + CALCULATE ( SUM ( FactCashFlow[CashFlow] ), FactCashFlow[CashCategory] = "Investing" )
+		formatString: $#,##0.0,,"m"
+
+	measure 'Liquidity Headroom' = SUM ( FactCashFlow[OpeningCash] ) + [Free Cash Flow]
+		formatString: $#,##0.0,,"m"
+
+	measure 'Cash Conversion %' = DIVIDE ( [Free Cash Flow], [EBITDA Ref] )
+		formatString: 0.0%
+
+	partition FactCashFlow = m
+		mode: import
+		source =
+			let Source = Csv.Document(File.Contents("..\\..\\data\\fact_data.csv"),[Delimiter=",", Encoding=65001]) in Table.PromoteHeaders(Source)

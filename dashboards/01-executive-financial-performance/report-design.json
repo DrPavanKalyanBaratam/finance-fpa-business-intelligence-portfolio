@@ -1,0 +1,277 @@
+{
+  "dashboard": "Executive Financial Performance",
+  "grain": "Month x Business Unit x Scenario",
+  "factTable": "FactFinancials",
+  "dimensions": [
+    "BusinessUnit",
+    "Scenario"
+  ],
+  "measures": [
+    "Revenue",
+    "EBITDA",
+    "EBITDA Margin %",
+    "Revenue vs Budget %",
+    "Revenue YoY %",
+    "FCF Conversion %",
+    "RAG vs Budget"
+  ],
+  "pages": [
+    {
+      "page": "Executive Overview",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "KPI cards + sparkline + vs budget/PY",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Revenue & EBITDA combo (bars + margin line)",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "BU ranking bar, conditional colour",
+          "x": 656,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Insight callout",
+          "x": 972,
+          "y": 96,
+          "width": 284,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Quarter",
+        "Business Unit",
+        "Scenario"
+      ]
+    },
+    {
+      "page": "P&L Summary",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Income-statement matrix Actual/Budget/PY",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Margin bridge waterfall",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Variance commentary table",
+          "x": 656,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Quarter"
+      ]
+    },
+    {
+      "page": "Business Unit Deep-Dive",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "BU small multiples",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Scatter growth vs margin, bubble=revenue",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "BU drillthrough detail",
+          "x": 656,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Quarter"
+      ]
+    },
+    {
+      "page": "Cash & Outlook",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "FCF waterfall",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Rolling-12M trend",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Forecast landing-zone band",
+          "x": 656,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Quarter"
+      ]
+    },
+    {
+      "page": "Appendix & Definitions",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Measure definitions",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Refresh status",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Reconciliation checks",
+          "x": 656,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Revenue",
+            "EBITDA"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Quarter"
+      ]
+    }
+  ],
+  "whatIfAndParameters": "What-if parameters: revenue growth +/-5%, EBITDA margin +/-200 bps.",
+  "drillthroughAndTooltips": "Drillthrough BU -> P&L Summary; tooltip page: monthly sparkline + vs budget.",
+  "bookmarks": [
+    "Reset filters",
+    "Executive view",
+    "Detail view"
+  ],
+  "accessibility": "Alt text per visual; colour + label RAG (not colour alone); tab order left-to-right"
+}

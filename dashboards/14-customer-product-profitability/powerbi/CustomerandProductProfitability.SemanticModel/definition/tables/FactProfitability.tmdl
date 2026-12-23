@@ -1,0 +1,66 @@
+table FactProfitability
+
+	column Date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Year
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Month
+
+	column YearMonth
+		dataType: string
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column CustomerSegment
+		dataType: string
+		summarizeBy: none
+		sourceColumn: CustomerSegment
+
+	column ProductGroup
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ProductGroup
+
+	column Revenue
+		dataType: double
+		summarizeBy: none
+		sourceColumn: Revenue
+
+	column GrossProfit
+		dataType: double
+		summarizeBy: none
+		sourceColumn: GrossProfit
+
+	column CostToServe
+		dataType: double
+		summarizeBy: none
+		sourceColumn: CostToServe
+
+	measure 'Net Profit' = SUM ( FactProfitability[GrossProfit] ) - SUM ( FactProfitability[CostToServe] )
+		formatString: $#,##0.0,,"m"
+
+	measure 'Net Margin %' = DIVIDE ( [Net Profit], SUM ( FactProfitability[Revenue] ) )
+		formatString: 0.0%
+
+	measure 'CTS %' = DIVIDE ( SUM ( FactProfitability[CostToServe] ), SUM ( FactProfitability[Revenue] ) )
+		formatString: 0.0%
+
+	measure 'ABC Class' = IF ( [Cumulative Share %] <= 0.7, "A", IF ( [Cumulative Share %] <= 0.9, "B", "C" ) )
+		formatString: General
+
+	measure 'Cumulative Share %' = DIVIDE ( SUMX ( FILTER ( ALL ( FactProfitability[ProductGroup] ), [Net Profit] >= EARLIER ( [Net Profit] ) ), [Net Profit] ), CALCULATE ( [Net Profit], ALL ( FactProfitability[ProductGroup] ) ) )
+		formatString: 0.0%
+
+	partition FactProfitability = m
+		mode: import
+		source =
+			let Source = Csv.Document(File.Contents("..\\..\\data\\fact_data.csv"),[Delimiter=",", Encoding=65001]) in Table.PromoteHeaders(Source)

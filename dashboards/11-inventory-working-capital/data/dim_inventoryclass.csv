@@ -1,0 +1,5 @@
+InventoryClass,InventoryClassKey
+Raw Material,1
+WIP,2
+Finished Goods,3
+Spares,4

@@ -7,20 +7,5 @@
       "type": "SharedResources"
     }
   },
-  "objects": {
-    "section": [
-      {
-        "properties": {
-          "verticalAlignment": {
-            "expr": {
-              "Literal": {
-                "Value": "'Top'"
-              }
-            }
-          }
-        }
-      }
-    ]
-  },
   "resourcePackages": []
 }

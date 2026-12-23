@@ -1,0 +1,195 @@
+{
+  "dashboard": "Budget vs Actual Analysis",
+  "grain": "Month x Cost Centre x GL Account x Scenario",
+  "factTable": "FactBudgetActual",
+  "dimensions": [
+    "CostCentre",
+    "GLAccount",
+    "Scenario"
+  ],
+  "measures": [
+    "Actual",
+    "Budget",
+    "Variance $",
+    "Variance %",
+    "Variance Colour",
+    "Run-Rate Outturn"
+  ],
+  "pages": [
+    {
+      "page": "Variance Overview",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Variance bridge waterfall Budget->Actual",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Amount"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Favourable/(adverse) bar by cost centre",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Amount"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "RAG KPI cards",
+          "x": 656,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Amount"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Month",
+        "Cost Centre",
+        "GL Account"
+      ]
+    },
+    {
+      "page": "Heatmap",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Cost centre x GL account variance % heatmap",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Amount"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Conditional-format matrix with data bars",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Amount"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Month"
+      ]
+    },
+    {
+      "page": "Drivers & Commentary",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Top-10 adverse lines",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Amount"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Timing vs permanent donut",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Amount"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Owner commentary",
+          "x": 656,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Amount"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Month"
+      ]
+    },
+    {
+      "page": "Trend & Run-Rate",
+      "width": 1280,
+      "height": 720,
+      "visuals": [
+        {
+          "visual": "Monthly variance trend",
+          "x": 24,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Amount"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Annualised run-rate vs full-year budget",
+          "x": 340,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Amount"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        },
+        {
+          "visual": "Outturn gauge",
+          "x": 656,
+          "y": 96,
+          "width": 300,
+          "height": 150,
+          "fields": [
+            "Amount"
+          ],
+          "formatting": "theme.json; data labels on; conditional RAG where variance"
+        }
+      ],
+      "slicers": [
+        "Year",
+        "Month"
+      ]
+    }
+  ],
+  "whatIfAndParameters": "Bookmarks YTD/QTD/Month; field parameter Variance $ / % / run-rate.",
+  "drillthroughAndTooltips": "Drillthrough cost centre -> journal lines; tooltip: owner + commentary.",
+  "bookmarks": [
+    "Reset filters",
+    "Executive view",
+    "Detail view"
+  ],
+  "accessibility": "Alt text per visual; colour + label RAG (not colour alone); tab order left-to-right"
+}
